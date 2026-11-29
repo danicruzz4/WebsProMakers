@@ -1,0 +1,70 @@
+/* In Waii Massage — traducciones (el inglés está en el HTML) */
+(function () {
+  var add = window.WPM.addStrings;
+  add("en", {
+    "demo.banner": "Website concept by WebsProMakers for In Waii Massage · Draft",
+    "demo.mapNote": "Real location of In Waii Massage.",
+    "demo.samplePrices": "Prices in Thai baht, from the In Waii price list (Nov 2026).",
+    "w.wa.msg": "Hi In Waii! Can I book a Thai Oil Massage, 1.5 hours, for 2 people tomorrow at 19:00?"
+  });
+  add("ms", {
+    "demo.banner": "Konsep laman web oleh WebsProMakers untuk In Waii Massage · Draf",
+    "demo.mapNote": "Lokasi sebenar In Waii Massage.",
+    "demo.samplePrices": "Harga dalam baht Thai, daripada senarai harga In Waii (Nov 2026).",
+    "w.meta": "In Waii Health Massage Hat Yai – Urut Thai, minyak, aroma & kaki",
+    "w.metaDesc": "In Waii Health Massage di Jalan Thammanoon Vithi, Hat Yai: urut Thai, minyak, aromaterapi, office syndrome dan kaki dari 320 baht. Senarai harga penuh, buka setiap hari 11:00–23:00, tempahan WhatsApp.",
+    "w.nav.prices": "Senarai harga", "w.nav.feet": "Rawatan kaki", "w.nav.home": "Ruang kami", "w.nav.book": "Tempah", "w.nav.visit": "Lokasi", "w.cta.book": "Tempah urutan",
+    "w.hero.kicker": "Jalan Thammanoon Vithi · Hat Yai",
+    "w.hero.title": "Jadilah tetamu kami, rasa seperti di rumah sendiri",
+    "w.hero.sub": "Rumah urut yang tenang dan dihias dengan tangan, tuala yang wangi dan tukang urut yang tahu di mana lenguhnya. Urut Thai, minyak, aroma dan kaki dari 320 baht.",
+    "w.hero.prices": "Lihat senarai harga", "w.hero.rating": "4.9 di Google · 142 ulasan",
+    "w.strip.hours": "Buka setiap hari · 11:00 – 23:00", "w.strip.price": "Urut Thai 1 jam · 320 baht", "w.strip.feet": "Rawatan kaki dari 450 baht", "w.strip.place": "Dekat Lee Gardens",
+    "w.home.label": "Ruang kami", "w.home.title": "Terasa seperti rumah, bukan kedai",
+    "w.home.p": "Hiasan lukisan tangan, langsir putih, lampu lembut dan secawan teh semasa anda tiba. Pelanggan menulis tentang bau wangi bilik dan tuala, serta sambutan yang membuat mereka mahu kembali.",
+    "w.home.f1": "Kerusi urut kaki boleh baring dan katil urut tersendiri", "w.home.f2": "Tuala wangi, balm dan minyak", "w.home.f3": "Pemilik sentiasa ada dan membalas setiap ulasan",
+    "w.alt.chairs": "Kerusi urut kaki", "w.alt.tea": "Teh sambutan", "w.alt.towels": "Angsa tuala atas katil", "w.alt.oils": "Minyak dan balm", "w.alt.ritual": "Set rawatan kaki", "w.alt.lounge": "Ruang rehat", "w.alt.beds": "Katil urut", "w.alt.front": "Hadapan kedai",
+    "w.prices.label": "Senarai harga", "w.prices.title": "Pilih rawatan dan tempoh", "w.prices.side": "Harga jelas untuk 1, 1.5 dan 2 jam. Bayaran tunai.",
+    "w.prices.after": "Perkhidmatan selepas waktu operasi dikenakan 100 baht sejam.",
+    "w.feet.label": "The Step Series", "w.feet.title": "Untuk kaki yang penat berjalan seharian",
+    "w.feet.d1": "Urut kaki 1 jam + scrub kaki 30 minit.", "w.feet.d2": "Urut kaki 1 jam + tuam kaki suam 30 minit.", "w.feet.d3": "Urut, scrub dan tuam suam: rawatan penuh dua jam.",
+    "w.gal.label": "Galeri", "w.gal.title": "Di dalam In Waii", "w.gal.note": "Foto: pelanggan dan pemilik di Google Maps.",
+    "w.rev.label": "Ulasan", "w.rev.title": "142 pelanggan, 4.9 bintang",
+    "w.book.label": "Tempah", "w.book.title": "Tempah masa anda",
+    "w.book.sub": "Pilih rawatan dan tempoh, kami sediakan katil atau kerusi untuk anda. Boleh datang terus jika ada tempat.",
+    "w.f.svc": "Rawatan", "w.f.dur": "Tempoh", "w.f.ppl": "Bilangan orang", "w.f.msgPh": "Tekanan, bahagian yang perlu fokus, kecederaan…",
+    "w.f.submit": "Hantar permintaan", "w.f.wa": "Tempah melalui WhatsApp",
+    "w.wa.msg": "Hai In Waii! Boleh saya tempah Thai Oil Massage, 1.5 jam, untuk 2 orang esok pukul 19:00?",
+    "w.visit.label": "Lokasi", "w.visit.title": "66 Jalan Thammanoon Vithi", "w.h1": "Isnin – Ahad", "w.h2": "Selepas waktu operasi", "w.h2v": "+100 baht / jam",
+    "w.contact": "Hubungi", "w.footer": "Urut kesihatan di Hat Yai. Be our guest."
+  });
+  add("th", {
+    "demo.banner": "ตัวอย่างเว็บไซต์โดย WebsProMakers สำหรับร้านอินหวาย นวดเพื่อสุขภาพ · ฉบับร่าง",
+    "demo.mapNote": "ตำแหน่งจริงของร้านอินหวาย",
+    "demo.samplePrices": "ราคาเป็นเงินบาท จากรายการราคาของร้านอินหวาย (พ.ย. 2026)",
+    "w.meta": "อินหวาย นวดเพื่อสุขภาพ หาดใหญ่ – นวดไทย นวดน้ำมัน นวดอโรมา นวดเท้า",
+    "w.metaDesc": "อินหวาย นวดเพื่อสุขภาพ ถนนธรรมนูญวิถี หาดใหญ่ นวดไทย นวดน้ำมัน อโรมา ออฟฟิศซินโดรม และนวดเท้า เริ่ม 320 บาท รายการราคาครบ เปิดทุกวัน 11:00–23:00 จองผ่าน WhatsApp",
+    "w.nav.prices": "ราคา", "w.nav.feet": "นวดเท้า", "w.nav.home": "บรรยากาศ", "w.nav.book": "จองคิว", "w.nav.visit": "ที่ตั้งร้าน", "w.cta.book": "จองนวด",
+    "w.hero.kicker": "ถนนธรรมนูญวิถี · หาดใหญ่",
+    "w.hero.title": "มาเป็นแขกของเรา และทำตัวตามสบายเหมือนอยู่บ้าน",
+    "w.hero.sub": "ร้านนวดบรรยากาศสงบ ตกแต่งด้วยมือ ผ้าขนหนูหอม และหมอนวดที่หาจุดปวดเจอ นวดไทย นวดน้ำมัน อโรมา และนวดเท้า เริ่ม 320 บาท",
+    "w.hero.prices": "ดูรายการราคา", "w.hero.rating": "4.9 บน Google · 142 รีวิว",
+    "w.strip.hours": "เปิดทุกวัน · 11:00 – 23:00", "w.strip.price": "นวดไทย 1 ชม. · 320 บาท", "w.strip.feet": "แพ็กเกจนวดเท้าเริ่ม 450 บาท", "w.strip.place": "ใกล้ลีการ์เด้นส์",
+    "w.home.label": "บรรยากาศ", "w.home.title": "รู้สึกเหมือนบ้าน ไม่ใช่ร้าน",
+    "w.home.p": "รายละเอียดที่วาดด้วยมือ ผ้าม่านสีขาว โคมไฟนวล ๆ และชาอุ่น ๆ ต้อนรับ ลูกค้าพูดถึงกลิ่นหอมของห้องและผ้าขนหนู และการต้อนรับที่ทำให้อยากกลับมาอีก",
+    "w.home.f1": "เก้าอี้นวดเท้าปรับเอนได้ และเตียงนวดส่วนตัว", "w.home.f2": "ผ้าขนหนูหอม ยาหม่อง และน้ำมันนวด", "w.home.f3": "เจ้าของร้านอยู่ที่ร้านและตอบทุกรีวิวเอง",
+    "w.alt.chairs": "เก้าอี้นวดเท้า", "w.alt.tea": "ชาต้อนรับ", "w.alt.towels": "ผ้าขนหนูพับรูปหงส์บนเตียง", "w.alt.oils": "น้ำมันและยาหม่อง", "w.alt.ritual": "ชุดนวดเท้า", "w.alt.lounge": "มุมพักผ่อน", "w.alt.beds": "เตียงนวด", "w.alt.front": "หน้าร้าน",
+    "w.prices.label": "รายการราคา", "w.prices.title": "เลือกบริการและเวลา", "w.prices.side": "ราคาชัดเจนสำหรับ 1, 1.5 และ 2 ชั่วโมง ชำระเงินสด",
+    "w.prices.after": "บริการนอกเวลาทำการ คิดเพิ่มชั่วโมงละ 100 บาท",
+    "w.feet.label": "The Step Series", "w.feet.title": "สำหรับเท้าที่เดินมาทั้งวัน",
+    "w.feet.d1": "นวดเท้า 1 ชม. + สครับเท้า 30 นาที", "w.feet.d2": "นวดเท้า 1 ชม. + ประคบเท้า 30 นาที", "w.feet.d3": "นวด สครับ และประคบอุ่น ครบสองชั่วโมง",
+    "w.gal.label": "แกลเลอรี", "w.gal.title": "ภายในอินหวาย", "w.gal.note": "ภาพจากลูกค้าและเจ้าของร้านบน Google Maps",
+    "w.rev.label": "รีวิว", "w.rev.title": "ลูกค้า 142 คน ให้ 4.9 ดาว",
+    "w.book.label": "จองคิว", "w.book.title": "จองเวลาของคุณ",
+    "w.book.sub": "เลือกบริการและระยะเวลา เราจะเตรียมเตียงหรือเก้าอี้ไว้ให้ Walk-in ได้ถ้ามีที่ว่าง",
+    "w.f.svc": "บริการ", "w.f.dur": "ระยะเวลา", "w.f.ppl": "จำนวนคน", "w.f.msgPh": "น้ำหนักมือ จุดที่อยากเน้น อาการบาดเจ็บ…",
+    "w.f.submit": "ส่งคำขอ", "w.f.wa": "จองทาง WhatsApp",
+    "w.wa.msg": "สวัสดีค่ะ อินหวาย ขอจองนวดไทยน้ำมัน 1.5 ชั่วโมง 2 ท่าน พรุ่งนี้ 19:00 น. ได้ไหมคะ",
+    "w.visit.label": "ที่ตั้งร้าน", "w.visit.title": "66 ถนนธรรมนูญวิถี", "w.h1": "จันทร์ – อาทิตย์", "w.h2": "นอกเวลาทำการ", "w.h2v": "+100 บาท / ชม.",
+    "w.contact": "ติดต่อ", "w.footer": "นวดเพื่อสุขภาพ หาดใหญ่ Be our guest."
+  });
+})();

@@ -1,0 +1,34 @@
+/* Fotos reales sacadas de la ficha de Google Maps del negocio (nov. 2026).
+   Antes de publicar la web definitiva: sustituir por fotos del propio negocio
+   o pedir permiso. "g:" = foto alojada en Google; "u:" = Unsplash. */
+window.WPM_PHOTOS = {
+  "nails_brown": "g:gps-cs-s/ANWiy9QPCwOX65B_Wlw8wY69GhqlA-vEcBjPD5ucvQvF1ncnyRftr4Lvkx3Om9wZT53q9d398TBdeQTc_7p7QjVVS5Av4lyIxCLwCKZeXpnu3J0QVB5qyUsSRd4DBguzTh74yWaiiWzxOS-O370c",
+  "storefront": "g:gps-cs-s/ANWiy9T402fLazozyscxaozO4Lj3ZD3Qm61KnuAPD_JubdVDvOaZq--gZagAca-yxZAyCTiPjYv_KXd5K4r3H2arOEZhgRF9EeUxUri-c-bbNLcSC2p6llg0KB314sOreVXNFsWb4OHxCuduwis",
+  "nailbar": "g:gps-cs-s/ANWiy9S0gK4T_iieedKIM5-KgrM6ymZggRNQRsp0qk721SyipRVdOqAM8io2Dh_1YBYIhLlNkQ87oGkPgogplyBbkiWG-sRwxHb5gMT7MyR5OnG1Yj2BsXKFISYglrixU194LJXf9ucH5WDrjhBE",
+  "colours": "g:gps-cs-s/ANWiy9T_hE-SEOi6T9Io-Ktt8wk6duQbbfm5GCDm99mzW1PawaHPsVf3IahRufOZL8e1ie90XdRK8BQ3GKAEmHqhgkMsNN8U3RIGmP9gUl96lAx9YkmuRENTz2dXPA_BUQ_bJYkUzapBuz-OmktS",
+  "costumes_mirror": "g:grass-cs/AABkmLfiq02yWJ6fDGL5zFy0i2QlNwx6S_1QHHYD6HZBEqHOz3-ziC9PusMMQ4fa_Fjsz8qsp_s20c8kd2dvivTrquZjS4aAvrB8Dh8ROG8Q0qp8kD_iLcHrUThvEDgMhnGbOFXffG6mGIJKSehW",
+  "accessories": "g:grass-cs/AABkmLcHfuuwO4nFByWys1EMs2mNZiE_aJEzqIYMU5t3CU74639bpRkZyYjoxNINeVaT8-1mEPNU-NLWiQxtCTHbkLvqvnUBaHg4eOpVDZR07825D70E-fKyb8EVMp1oKx_ZuyOOb2JpRVn4404",
+  "jewellery": "g:grass-cs/AABkmLf5Lqxfmkt_551DXIiI1HtbEDbM794IePTO9acAdAchpv4ApN-E3ToQqmaiF2lyDkFirX3kLqOGG3Epe-BhTYiFjn93OdfD75BoRFt3h8fKFg8ulUXVwJmtLL1bydLMxAlasgMJfbIyw4T4",
+  "priceboard": "g:grass-cs/AABkmLfVlLNFh6D65jE2ZHfbh1VTpqIgUnBO1JiSwWcGYexNP67FZEuTYMvFGD4FjW44LZ_LvwoAhWffx8EoqKKwbsdwR9y7tnte1KkmJmT-ned047dDLBOSFji3mxcztKXboGtdE4vIql6sQGk",
+  "storefront2": "g:grass-cs/AABkmLeGOIUUH3-px17QvJHB2kW57keKFLS2I_Tnh8EwaUYe8A5qmqdYZKJEIx0lTtxyTxMagtmys4CVs_Wrb7-XwQIisYyzZhS8bE6LDIlqeIgTU4dizn_IFBcuT7ovkWjeQHXAuW3saWQc1T4",
+  "costumes_rack": "g:gps-cs-s/ANWiy9QkTakK5AjDxNM02KuRYPtGcFy0pLhs02BNFUjNeZjhDK1EaBya5_A5Z4ALmLaU3uWdzQAddFMrom90QhWUhEkGe6XiGFbNNk_fQ-NEOekd5SPdK2DBNGxXQZQ0Xa-7iPDRkKzV9VnDP5lf",
+  "nails_dark": "g:gps-cs-s/ANWiy9Tt1wB97LeTfGSgzsV2YLjd58_K9Bf2DmZfIo0Unu6nbamzT56jnQs9AkhPNqSSHWvOfsIZ6YLy9WWTuXsBNmE1FEH1PzaX6D3NMFHc1CfdhvAtJlwM__6g8aWxO02JwST7GkWaHlynN_75",
+  "salon": "g:gps-cs-s/ANWiy9TB49h0zEUDAeH2SmjocAoaTGulx3vGZVDfj8hdJMwEzI1kXUfB8n9ybUSHKFGsVuenvSkAWEWVpYGGWjP0vKgTWRd2c1DAHvusSsNUweGWFF3ndaQUqFZcsyjHAj2A6g9fF-CEKVFPx98k",
+  "sparoom": "g:gps-cs-s/ANWiy9SMAYT0bUBXfzrOtsTd8Ma0KMKL_9d0qqNOrUHnJNWNIzyUhyB4fwOPUUdb3TfAdACMYME-k05zH1NAAWsrbP1rJwblbqTEy1ZDf_YYaQ738YtlpGgUMUGeOI8PhQ5Ui6g4S9IY",
+  "nails_long": "g:gps-cs-s/ANWiy9SgNMVuJX2sBQbiSRTg8kQ3ojweATNSJxqCN2mAoEqMRsZ5nQTXZ_bJC_lnnOE_TkJk4N2XAK7HvE4bjDAvHsilVvaNuwK8kOKeFE4lpEYqgjLiFE7sKLakST1dpdPSzDQKngRZ",
+  "uniform_model": "g:gps-cs-s/ANWiy9T_sTrV14gpDbV_-Bn3W2YG71ivUnGk_uMqsVyO5rHMWxDy2jyLw-EKX1vh408MxxbGCuGXBe4H5XYzQw1cGMqK81Fwsvps77S_a1hA1Msd5BqNVb6R1wWPtOF0gzCUrsj1YRoc5mff8-ZT",
+  "logo_wall": "g:gps-cs-s/ANWiy9QfcH3bUiDwMZRvquXX_xLUapqCeWBrepjFksVTGMj4ubcjXxibQhMkrRcU61FZRJFjWWSev0vlOBoC6vpfHJBxS3uDJ6kQaJvzJeNYNt4XypV7jzvbEWoAKb7AbUyE0qOZYIWA",
+  "interior37": "g:gps-cs-s/ANWiy9RrV2sS8V-M286DcBqBO9J6vinNJ0Heq7IxzHGzfoQ-BZMD5MDF6oaoDA-stjvNhP1mg-Ts_ITfxNlRbudT-mhoTus-Q8QZyY0_QJzfG5SR5Kr7vHgisy8hp-MePzNV7x21skhBzezvOVw",
+  "storefront3": "g:gps-cs-s/ANWiy9QeTQvmsUTyoCtzdOzIc9YGszBzzbe-OcvqMph11kUdS804pupiJi3iT_xAnxvIqoxrbkzaTkozkyQvkKpqrNLdFnZlrRIh1gFYX3KMJNY8UkrQ0q3Ft3wj7CcUa76mNsNdPtkEYA",
+  "spabeds": "g:gps-cs-s/ANWiy9SfH4CsjU0UZB9AiOs8DAQLgYe7NEtnt8VnQ3MUODB1PQ2SSFt4EEeCl4xqZv1T2BLjZOeERWlQf_KnNIsrwPzUXmy_tF2IDS3xQP2S07X0nWICbX3OenPEm4-pDf-yrr8BRXxl",
+  "traditional": "g:gps-cs-s/ANWiy9RjvEVg2LPLLzjHO6me9c4a895qTMyKyriA6olpxDyLeF2o2UEqN3mdve2RRnJXl4atno57cYtfQZRfqW-WzTRQ3rZG0fbow_Gwfe6Bavia6fAq9E2Q03fefRIpd65ppOC4vnWodB-nuns8",
+  "costume_rack2": "g:gps-cs-s/ANWiy9QdYAF-cJ2bsILqUCyfoe-BSxrqurPMgMCBsYXx03nJyfyxLvj44S8uIeTK3neITZt4ED2GnR_euW5gQ8OY0dU9b5s1kbpn-GZr3L0kTXh0F3xJGTQg49yCjceybWwpRJZ6TfQatJOoHICd",
+  "interior44": "g:gps-cs-s/ANWiy9Qp_vdLgxOb1QPVsKyxNTvqPSGpwsM8vSYJzTa6UnIpvTAsjm9olS_ovxL_MI9hyE0yqb3H-ThzS4Fwcw1WiwD_1BNA3bi2AvgfFc-JctuOsauwvd7TRvWXCzZBu22oBdhVcmo3kJLrsis",
+  "mirrors": "g:gps-cs-s/ANWiy9Sk48bs3rw7Kh4KdTKmUQ-SZaQtbwqtDPn0qibdIF_VSkYBKMe2SBXanqOMpJHCVbY5037_tlffquGZQzrqo3FSpOpoDDNjR0GQ1KnVBn_FemqN8rM2eN5ZO5W5ZhjIWprnX8b8AQ",
+  "sparoom2": "g:gps-cs-s/ANWiy9Rx6CLVmDQzf3JUZ69HTsumFgftynWcXXncwPKhIFEgfqrSeSUbCNJIbDg1hVRADdxA2ypeBnGGS6TrqkI_YSTjcd8mKrbq28pASrdGo9fj7Ht5NU1fDc_oqkXryli9WqN5ic5N",
+  "nailtips": "g:gps-cs-s/ANWiy9Rs7mMk7Nd1uRuyZc9K_hKSaSFYAzPLdGKIlNddSpwC7qs1KlVHOWzO_V_I_QU9Kp7GhfUWBtIyZDeiJf3_zapzDXDptoGFHvKoxWtrsvRXQ2-wBl79SlYakGWFd5DCpeOWkGK1W9u2bCU",
+  "massagebeds": "g:gps-cs-s/ANWiy9Tmldg_OJlx8kviTVQ1W_bZWcx5pGgkpZdYKX_tyDqDgTC5zIUURpqBSGiaqLDRKYcnXZn8F1R2Ape2m_7uCdq1_RRsZ7Xdh_XqMKVOqWfvhLV3B8a0_r8TufmPbzuqxOrMFCN9aA",
+  "logo_sofa": "g:gps-cs-s/ANWiy9RLLvtbKN2AB_vEuQg92LO7VF9gjGC4n9YANFMF0NEPREDfb7RoHngXjYhzlvz7EIMDSrsW3Emh39izidoRhR-EL_4UK6JLMjcdPfZDwY1l3u4DZ-tgVChPBup6u4R_T5aL75tw",
+  "room52": "g:gps-cs-s/ANWiy9QKJnF-XTS31vpKtyzEqi_M_2bOw-8REFqxo_6Pu5A9P_s-NVlF1GAZPUw4HWjOx39VA8tEOeDtfyZMakWSBpOdxEvzQTF0qlPFcUP57P09svZ24ZsP8jDbswNHkJlpNGlKwaU",
+  "plants57": "g:gps-cs-s/ANWiy9QVonKBzyI-zLP6fnWo4fADEJmp1-TRajGlvwVL8YwkhYzBMfLrnGeDMtZ3uAVLrlIm12Hz_pcosDNjHPSjVpnu1YH9AEbb2gBxzdZsdLQWz4uXpEOEDKycNPMxvJtPjUo8HHG_"
+};

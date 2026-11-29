@@ -1,0 +1,23 @@
+/* MOAHLAND — lila, ciruela y rosa (colores de su cartel "MOÁHLAND beauty studio") */
+:root {
+  --bg: #fbf7fb; --bg2: #f1e7f2; --card: #fff; --ink: #3b2447; --muted: #6f5d78; --line: rgba(59, 36, 71, .12);
+  --accent: #b05b8c; --accent-ink: #fff; --accent2: #5b3a6b;
+  --f-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif; --f-body: "Jost", "Noto Sans Thai", system-ui, sans-serif;
+  --radius: 22px; --btn-radius: 999px; --ph1: #e7cfe3; --ph2: #8e6aa0; --tag-bg: rgba(176, 91, 140, .14);
+  --hero-shade: linear-gradient(180deg, rgba(59,36,71,.5), rgba(59,36,71,.15) 40%, rgba(59,36,71,.9));
+}
+.logo { letter-spacing: .12em; font-weight: 600; font-size: 26px; }
+.logo small { letter-spacing: .08em; text-transform: none; font-size: 12px; }
+h1, h2, h3 { font-weight: 600; }
+html[data-lang="th"] h1, html[data-lang="th"] h2 { font-family: "Noto Serif Thai", serif; }
+.hero h1 { font-size: clamp(42px, 7vw, 92px); }
+.hero .kicker { color: #f6d6ea; }
+.pics .ph, .gallery .ph { border-radius: 999px 999px var(--radius) var(--radius); }
+.pics .ph:first-child { border-radius: 999px 999px var(--radius) var(--radius); }
+.pics .ph:not(:first-child) { border-radius: var(--radius); }
+.gallery .ph:not(.tall) { border-radius: 14px; }
+.m-tabs button[aria-selected="true"] { background: var(--accent2); }
+.m-photo { border-radius: 50%; }
+.step .ph { border-radius: 0; }
+#uniform { background: linear-gradient(180deg, #fbf7fb, #f6edf6); }
+.review blockquote { font-style: italic; }

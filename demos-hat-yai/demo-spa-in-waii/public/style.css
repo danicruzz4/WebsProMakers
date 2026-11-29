@@ -1,0 +1,16 @@
+/* IN WAII — crema, verde salvia y marrón suave (su carta de precios con flores) */
+:root {
+  --bg: #faf6ef; --bg2: #f1ebe0; --card: #fffdf9; --ink: #4a3b2f; --muted: #7a6a5c; --line: rgba(74, 59, 47, .13);
+  --accent: #6f7d5c; --accent-ink: #fff; --accent2: #6f7d5c;
+  --f-display: "Lora", "Noto Serif Thai", Georgia, serif; --f-body: "Nunito Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --radius: 18px; --btn-radius: 999px; --ph1: #e9dcc8; --ph2: #b7a58b; --tag-bg: rgba(111, 125, 92, .15);
+  --hero-shade: linear-gradient(180deg, rgba(58,45,35,.45), rgba(58,45,35,.1) 40%, rgba(58,45,35,.82));
+}
+.script, .logo .script { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 40px; line-height: .9; }
+.logo small { letter-spacing: .1em; }
+.hero h1 { font-weight: 500; font-size: clamp(42px, 7vw, 88px); }
+.hero .kicker { color: #efe3cf; }
+.section h2 { font-weight: 500; }
+.p-cell { color: var(--accent); }
+.cards .card .price { color: var(--ink); }
+.note-box { border-left-color: #d9a68f; }

@@ -1,0 +1,31 @@
+/* MICHAEL MASSAGE — amarillo del rótulo, negro y rojo (bandera de Sarawak en el escaparate) */
+:root {
+  --bg: #fffdf5; --bg2: #fff4cc; --card: #fff; --ink: #1b1b1b; --muted: #5a5547; --line: rgba(27, 27, 27, .12);
+  --accent: #c8102e; --accent-ink: #fff; --accent2: #1b1b1b; --yellow: #f6c90e;
+  --f-display: "Archivo", "Noto Sans Thai", "Noto Sans SC", system-ui, sans-serif; --f-body: "Inter", "Noto Sans Thai", "Noto Sans SC", system-ui, sans-serif;
+  --radius: 16px; --btn-radius: 999px; --ph1: #f6c90e; --ph2: #c8102e; --tag-bg: rgba(246, 201, 14, .35);
+  --hero-shade: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25) 40%, rgba(0,0,0,.88));
+}
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.02em; }
+.logo { font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.logo small { flex-basis: 100%; margin-left: 46px; margin-top: -6px; }
+.logo .badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--yellow); color: #1b1b1b; font-size: 20px; }
+.hero h1 { font-size: clamp(42px, 7vw, 92px); }
+.hero h1 .hl { color: var(--yellow); display: block; }
+.hero .kicker { color: var(--yellow); }
+.btn { background: var(--yellow); border-color: var(--yellow); color: #1b1b1b; }
+.hero .btn--line, .btn--line { background: transparent; color: inherit; border-color: currentColor; }
+.btn--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.kicker { color: var(--accent); }
+.strip { background: #1b1b1b; }
+.strip ul { color: #f2eee0; }
+.strip svg { color: var(--yellow); }
+.m-tabs button[aria-selected="true"] { background: #1b1b1b; }
+.m-price { font-weight: 800; color: var(--accent); }
+.m-item.no-photo { padding: 18px 0; }
+.langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.langs li { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.langs li:nth-child(-n+4) { background: var(--yellow); border-color: var(--yellow); }
+.cards .card { border-top: 5px solid var(--yellow); }
+.score b { color: var(--ink); }
+.review .stars { color: #e0a800; }

@@ -1,0 +1,18 @@
+/* THE SECOND HATYAI — azul real, crema y naranja (colores de su carta 2026) */
+:root {
+  --bg: #f1ece1; --bg2: #e8e1d2; --card: #fffdf8; --ink: #1f2a6b; --muted: #5b5f7a; --line: rgba(31, 42, 107, .14);
+  --accent: #e8892b; --accent-ink: #fff; --accent2: #2e3f96;
+  --f-display: "Fraunces", "Noto Sans Thai", Georgia, serif; --f-body: "DM Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --radius: 6px; --btn-radius: 4px; --ph1: #c9b79c; --ph2: #2e3f96; --tag-bg: rgba(232, 137, 43, .14);
+  --hero-shade: linear-gradient(180deg, rgba(20, 28, 80, .55), rgba(20, 28, 80, .15) 40%, rgba(20, 28, 80, .88));
+}
+.logo .mark { font-family: "Fraunces", serif; font-style: italic; color: var(--accent); margin-right: 4px; }
+.hd.is-scrolled { background: rgba(241, 236, 225, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hero h1 { font-weight: 500; letter-spacing: -.01em; }
+.section h2 { font-weight: 500; }
+.section h2::after { content: ""; display: block; width: 120px; border-bottom: 3px dotted var(--accent2); margin-top: 18px; opacity: .5; }
+.split .hours { background: var(--card); padding: 4px 18px; border-radius: var(--radius); }
+.m-tabs button[aria-selected="true"] { background: var(--accent2); }
+.m-price { color: var(--accent); }
+.d-line { bottom: 18px; }
+.visit .line a { color: var(--ink); }

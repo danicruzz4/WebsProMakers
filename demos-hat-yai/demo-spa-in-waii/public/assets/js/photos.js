@@ -1,0 +1,37 @@
+/* Fotos reales sacadas de la ficha de Google Maps del negocio (nov. 2026).
+   Antes de publicar la web definitiva: sustituir por fotos del propio negocio
+   o pedir permiso. "g:" = foto alojada en Google; "u:" = Unsplash. */
+window.WPM_PHOTOS = {
+  "facade": "g:grass-cs/AABkmLcUSAPTHA_s5_GpiT4mlLrEwM0iZZNom0SadYKLcutGzhIDQtzZsLka2I0IIAk9AwReex6J-pi57WE7luKqT_heXGs6pXc6vMD6cKZr9W-Ep2s1WpUSVrOz-atvk7NfcaN9oclu1FaL6xAi",
+  "curtains": "g:gps-cs-s/ANWiy9QG642dxkPZJg-Ze8RUYGvG-Yhxu-IEnVj68sdfIOy3xYYzhv5C_wuvvVqfZZJCzWiKgnJ_Sct5aoaOJjPmMBD0AnqRiuZFaGV2K2LHctWMwy6aagWil5CXE2xqmygx8YGooqK_JFT5qYk",
+  "sofa_heart": "g:gps-cs-s/ANWiy9TipXgeq0kVdcLVb9auGvFisql-Y4kYriS84ahyc4lmHGuNwrtv5ufzETsnALuiaOPogdmewN_TQ33n6QZqfS4f4G9PZO9FUVbZOsXwTnSRI2WWi7w_1CkjdI2MlAJEj35vMvrT3OK98UL6",
+  "longroom": "g:gps-cs-s/ANWiy9SwuBflSbzhf6e3NcSK6EiCexMCUn55GpkGuRAl8zC9zyOaZ0oiL6aSny3JqUetb8Y7jVaSvq02Bi2-HvHlNJn-KcxvsZ1OOr29xRjCBaYcwP7ST2zxN0ooeTZKqC77fSjG38w2txNGXi9s",
+  "lanterns": "g:grass-cs/AABkmLdOL-Ou-ZPzMwRa0Kl2avxtgXe8MmtHGe4Do09VEdMrz-UwUYp4Kt2zYIzQaptqRNO0qXQnnN6EPhGtYjDtTMe6pplmPtuxT2U3uAoPQ7NilrnPFCxNZQkmhA_tG94nPAI4oj84gcEP6foQ",
+  "teacup": "g:grass-cs/AABkmLcWw73KruVLZ2O73ZzvfLp7u44KjtZwCB8nmmbn5in-BoBoHFqBobSUhEbLfnpASbHgBQkRQzk9dwVN3eKi5eJW8wz1IyVTvO6skKza_5PKKSnVhrTJLsWLB5tNPtCBht3R1mA",
+  "teaset": "g:grass-cs/AABkmLc_wNIxpNNPXZc6S7Dvd0nphCWOJUxSpyBpfG1zk-aRR2dbggsgTmB4rYvYDcPrSDQJpcu5v7uREhvk6OJOGZxyz5FCTGS-XhyyF3J_kFe5F9lUgRvaYTDn04SAG35WKmGusTeJpCIHdW3X",
+  "lounge14": "g:grass-cs/AABkmLcde0S8JokVMBLu6d8sEP_yeavHYNtIhC7R_jJ3z0tN3teLYin2FG_bzbIXqz3-U9emNUTIm0sfCLxp38ijheF_cE6ZFHNPZ9Ui-XZJU57S6pejlgQhGn0zt-d5pWoKTm-HrE9jTua8C3oB",
+  "footchairs": "g:grass-cs/AABkmLeuCCBYD_Txepntz6NVOnjp6eXMjP0oYSHyAPkK2rdTqRH7IppVei1qlmu9p9s2sk-qNNJDKEFkVxS_tX5Thkh7160R1njt30yI5qmHsRT-SpOvRFaiGW9BfoMYjyjde-PzUHg8OiY5rKU6",
+  "neon_night": "g:grass-cs/AABkmLePY-VMGTjUZqQSv0_c8lVuFFtS40Ccr82dig6b_yaf-hmBRtvPu6zVZNvlFA8OCRRUjrSVqxC5rTItHo7YDu2cvv1bodNlFxi_ZUIOh7yzN1Jcrxpott9UkQt_PbzgfnkRYLHXjbGbvbzN",
+  "facade_glass": "g:grass-cs/AABkmLce8cJBB8EPWQht17ZkpWNicn9HpaHprjHP8GhQb2KK0KY_Elxz42Qyg4eJ1hrrYxUny_32oVl0Lywzhm0Y4_wIbV_KCagdHx8Yde8TF3FztNdmrhXnagB1CrsLS1CAA3PI1Y6rYi5PkSmP",
+  "reception": "g:grass-cs/AABkmLcjTt9QyDG_GLPP28a_xQOl3Iau7tMPeZwvr4ZDBqMFXqfya1tn3usZeJyTozQyBHR0egk-QeF_5CYZernzR4eA_NzYiAWEP5MhaOFZwGOWQgMsHDrKEw0s3q_kpm0mx53M75cLJyANCKqZ",
+  "facade_lit": "g:gps-cs-s/ANWiy9QBDaVXfTXh46oEFjm60Y4qSkM_QqSr5bXZxqMz1ML6vUzpqS7qNxYamtdRdHB43I_71m1b23lFFMExAbTOM3uqcIpapwpITyqHQ2BtKuN9k6ApvAc9LhmDKvnCJiECgOcAiOhtiuRBLV0",
+  "beds": "g:gps-cs-s/ANWiy9QRaLmSee1c-eDFVR0xDmxX3FejkP57xggOtmOvZQrTdJEkTeFJYnB97N2t-FZN3RWUvpytwBfvSQLoMArpPX7f5RktdNGWZWCPorQZkMjOE_TrLmDn7ZmZBq9WQHh5_1Eg8NgeJ6WteUAE",
+  "pricelist": "g:gps-cs-s/ANWiy9RLQ61_VvowWHn36wPmLXN4mytDZLIweuus8IAvpg8RHD4SzDKICFSsQG3qeWNyMVOPsFk0dOcWV9nJUh9Yzr2Jx8-tPd2isjN8Gz9ULvoEl_uiaFqroT6owMOAaH4_9v-dn5C8FaCSYOHK",
+  "tea_rose": "g:gps-cs-s/ANWiy9SnXurwvaAm6BaHloqsaPiWbIEFGIWGQP7QCNIWrEO1ckzu1sSDoCVrVtpz3PJShv8HIy-tt1sYwAlQ7RtDxoGbSoWvnnHnCuomjClF7SRCZ_92F7n0wKOUSnzlBwWL1-9YPnX17oCVnnA6",
+  "swans": "g:gps-cs-s/ANWiy9QSUxhSwMcOHqbPQU15topD87KkLHF-K3jtmtYImjXixVXrq_FaivneWivZqALtbyPIvJYOSB6yX2xu8olvaWC0rBM_buv8eTLVNEHyTSHZt4eLu3b_Jz-CbC5Kt2_7DVKC0yiVm-JKGU_f",
+  "oils_sofa": "g:gps-cs-s/ANWiy9SbKQvZlcUWojIcekXQ-rDSSAGcRvhu9Z5IRvHMr6LCdoRDayDLXRTNVOOS_EEOaAnBTWY9CzNvuV9omVpe8w3qRhTDOhQrEfFz-BWVxWK5ZQAo6_YjMleVeY0sZhJYUk1lmkwn8QHsoX70",
+  "towels_table": "g:gps-cs-s/ANWiy9Rwp8RWERjb8a2pPEKeuMbjgKNaItCpBVH2-zkDH2Uw8UV4f8NPXwGtnLnzkbrIBROwtVov3rUumI9GeeE0hrJ3WEdcwTA7O1gC52IGOiPnDN29Ab1jMbOyhkmROs9uHhRTtt6fJaBRMOY",
+  "umbrella": "g:gps-cs-s/ANWiy9TW7-IsN3tksw2vmxV3CuPn5nVtOI9CgKRMimaeSO0AnGV8Y6dbJ-TyESCX4iu9evYvlf0SbDo4xWYcBKpNmtdmjTO7jb9h6BIqV4GCXgKSEVQS13Jd0m1Um8SvSSH55MezDZep9c6KK8qt",
+  "oils": "g:gps-cs-s/ANWiy9QOS9d6tBI3_ZrA8rQYBYJ3OEP3dEmX_4VhBVErf9ZeOUBVgT0TwHoIsuAfCCbhGQy2HKT5LNDWJS4AcskJpACRpAmDqIkyy6DaCM4Ry-v79xHPe_Hja3QFMHRZzXxAuSZNIwsw9jTH0Js",
+  "footchairs2": "g:gps-cs-s/ANWiy9Rp0u6AfiHf0HM4dsOdrKogr1UBBz078COBQhzQ89J6mxhp9uSJZR2v4DBsQh3xH53PKIXJVX4VfSYSXUfCFajTC_4t6-zxSrHqbxw44f01-J5954WlnSrOBzusVSvLF7iuCmKEN2g5Cuuv",
+  "bedroom41": "g:gps-cs-s/ANWiy9QYNmuQOIrd_HYELsOUX43gF_YaSKcRaSQvxkgz_SWiBAogs6cFmlUW5F46fuPx4Tg9MCzamGkhgGkXnpnubIooAoC13LdqC_b8V2YP1whKK4NZeaZxdkeqNiVccX4bwa7tBUMtgFDOEJs",
+  "lamp44": "g:gps-cs-s/ANWiy9RWLmonxSAoGZun5n5ALWsMO18oRhHsce7pZMQmoCQVI8DpD75sSv-u0jBOMGXoSozd0TSNeFfbgb2FI-esMTU7WyWjbVYQ_hZBC1c_ZIpohxw6zr_DiHWBF1dBkM9DomNtdqJKrwb6fYo",
+  "tea_tray": "g:gps-cs-s/ANWiy9S8xDKMfgvAHr0hwC2WwVsLYscZg2U_cNEKssyQmKReaB5ZFJyU9UPBVgkP6T8jZKCia1oZSLUTf4Yx3eSG0btg592N6v_mmZOQOnQlFJx4mKgViqjQDh6ReOgK1vA3CZyZITXc8BehpV93",
+  "lounge47": "g:gps-cs-s/ANWiy9TN-hIunKBhZbGarp6OparSMr9H-rjo81TSkdcX8YAVdRRbAtv7WaS57oUQcC63xMmLaUl1g1gQm6eH0gKYeRncpAopnmynx5uGwA_NpdQwwFSU3J6HAiwxBLKt84CNZNkXsdtb7Cg6NoX2",
+  "bed50": "g:gps-cs-s/ANWiy9R-JASBbotIIdboqrWMkLWWTYFeeX8KhjuFXMAbpWbI6HbsjH71NztRf3ery0NYpHOCcUD31PAkKJ3BD2JJf0s4tbAN3MoWuwWlm-rzVURmMw6hnOUDtRF2LMA9ehm6HyqhfcdZUYLONLRN",
+  "corner51": "g:gps-cs-s/ANWiy9QPDwESQRAgTmdAy3N1BWjPic507k0-LZBPlJQWB157iBnX5s-PbjOD4kIfZIdddpHR8vbnSIPDj2kvE1Rj_t3Fh5xSGMZxHvBb7k33ZZVOuon_8EbJnci4p43CWAgnus3pYnL9psSun2rw",
+  "flowers52": "g:gps-cs-s/ANWiy9QWKWTizg1-G0kVXxhXpoA5fZg2rFPK0qtn6q1-BVzi3kAaFWywGapc9r8yPTZ2CKwo_-iekTut77pIZ8QasJnKOzET1sfWPGOEN73SW317-2MAgFbX7s6dYan6SQN0m7Km4CvVSHkfimc",
+  "swans2": "g:gps-cs-s/ANWiy9QLzouaYoY47_OhytJ78-vyV7uekJms1axm0rAt6r5GrVTju0nTYidrN-Ro_Z0vUm0Kf-1AZZ-KC89Cf3o2aMT1x43I7bLUAPHBWGj9ykL33FQX4Ok7exEjsbQEbImIq1FVRv6HQv6q1N4",
+  "flatlay57": "g:gps-cs-s/ANWiy9RxguLBllz2EZ8QOnnfekNIT9LB15Az7chhKhYZKHfk6xjVbNm8u7ftu_f42OsF843Zi_0cNoY31TrdEUZoJJf-mv1H4TV1T5DXDODYcopZTeG5uTciffxFUkkfgjHZKh5KUYuonWHtcJeW",
+  "beds58": "g:gps-cs-s/ANWiy9QN8mrvAzHoRNkcFvCyi3yZuKHG5h23ZIOFdEfRujd1moi9lFEccGhYOv9szXV0r1YH_PxjtkmZ6YUAexxgYgJF_cds3K3IK4wyljxYBVA0ByyWsvawswfk5VezyAPzJCMMxWxBWHU8dTI"
+};
