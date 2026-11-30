@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="m.meta">Mookata Paeyim Hat Yai – Thai BBQ &amp; hotpot sets from 189 baht | Website concept</title>
+  <meta name="description" data-i18n-content="m.metaDesc" content="Mookata and hotpot on Prachathipat Rd, Hat Yai. Pork BBQ sets from 189 baht, tom yum broth, premium beef and seafood. Booths, a private room and strong air-conditioning. Opens 16:00.">
+  <meta name="theme-color" content="#1d1410">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kanit:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap">
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Base común de las demos (banner, modal, idiomas, formularios)
+   El estilo propio de cada demo está en /demos/<demo>/style.css
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+.icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+img.is-missing { visibility: hidden; }
+.ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--ph1, #c9b79c), var(--ph2, #7d6b55)); }
+.ph img { width: 100%; height: 100%; object-fit: cover; position: relative; }
+
+/* Demo banner */
+.demo-banner { position: relative; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding: 8px 16px; background: #0e1311; color: #e9efe9; font: 500 13px/1.4 "Inter", system-ui, sans-serif; text-align: center; }
+.demo-banner a { color: #a8d5b9; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.demo-banner a:hover { text-decoration: underline; }
+.demo-banner svg { width: 18px; height: 18px; flex: none; }
+
+/* Language switcher (shared markup) */
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; opacity: .9; }
+.lang-btn .icon { width: 17px; height: 17px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; background: #fff; color: #111; border-radius: 12px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .06); z-index: 150; font-family: "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; }
+.lang-menu button { width: 100%; text-align: left; padding: 10px 12px; border: 0; background: none; border-radius: 8px; cursor: pointer; font-size: 15px; display: flex; justify-content: space-between; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #f2efe9; }
+.lang-menu button[aria-checked="true"] { font-weight: 700; }
+.lang-menu button[aria-checked="true"]::after { content: "✓"; }
+
+/* Forms (shared behaviour; each demo themes them) */
+.d-field { display: flex; flex-direction: column; gap: 6px; }
+.d-field label { font-size: 14px; font-weight: 600; }
+.d-field input, .d-field select, .d-field textarea { width: 100%; min-height: 48px; padding: 11px 13px; font-size: 16px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .18); background: #fff; color: #111; }
+.d-field textarea { min-height: 100px; resize: vertical; }
+.d-field [aria-invalid="true"] { border-color: #c0392b !important; background: #fff7f6; }
+.field-error { font-size: 13px; color: #c0392b; font-weight: 500; }
+.field-error:empty { display: none; }
+.d-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.d-grid .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .d-grid { grid-template-columns: 1fr; } }
+
+/* Demo modal */
+.d-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 18px; background: rgba(10, 12, 11, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+.d-modal.is-open { opacity: 1; }
+.d-modal-card { width: min(480px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #fff; color: #111; border-radius: 20px; padding: 26px; font: 15px/1.55 "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .5); transform: translateY(12px); transition: transform .3s; }
+.d-modal.is-open .d-modal-card { transform: none; }
+.d-modal-card h2 { font: 800 22px/1.2 "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -.01em; display: flex; gap: 10px; align-items: center; }
+.d-modal-card h2 span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #e3f0e8; color: #1d4b3a; letter-spacing: 0; }
+.d-modal-card p { margin-top: 10px; color: #444; }
+.d-modal-msg { margin-top: 14px; background: #dcf8c6; border-radius: 12px 0 12px 12px; padding: 12px 14px; white-space: pre-line; font-size: 14.5px; color: #111; }
+.d-modal-msg.plain { background: #f3f1ec; border-radius: 12px; }
+.d-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #eee; align-items: center; }
+.d-modal-actions small { flex: 1 1 100%; color: #666; font-size: 13px; }
+.d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 1px solid transparent; background: #1d4b3a; color: #fff; }
+.d-btn--ghost { background: transparent; color: #111; border-color: #ccc; }
+
+/* Lightbox */
+.d-lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0, 0, 0, .9); display: grid; place-items: center; padding: 24px; }
+.d-lightbox img { max-height: 86vh; max-width: 100%; border-radius: 8px; object-fit: contain; }
+.d-lightbox button { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: #fff; font-size: 24px; cursor: pointer; }
+
+/* Floating WhatsApp (demo) */
+.d-wa { position: fixed; right: 18px; bottom: 18px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #1fa855; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 30px -8px rgba(31, 168, 85, .7); transition: transform .25s; }
+.d-wa:hover { transform: scale(1.07); }
+.d-wa svg { width: 30px; height: 30px; }
+
+/* Toast */
+.wpm-toast { position: fixed; left: 50%; bottom: 24px; z-index: 500; transform: translate(-50%, 160%); background: #111; color: #fff; padding: 13px 18px; border-radius: 12px; font: 15px/1.4 "Inter", system-ui, sans-serif; max-width: calc(100% - 32px); transition: transform .35s; text-align: center; }
+.wpm-toast.is-on { transform: translate(-50%, 0); }
+
+/* Mobile nav helper */
+.d-burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid currentColor; background: transparent; cursor: pointer; place-items: center; }
+.d-burger span, .d-burger span::before, .d-burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ""; transition: transform .25s, background .25s; }
+.d-burger span::before { position: absolute; top: -6px; }
+.d-burger span::after { position: absolute; top: 6px; }
+.nav-open .d-burger span { background: transparent; }
+.nav-open .d-burger span::before { transform: translateY(6px) rotate(45deg); }
+.nav-open .d-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Reveal */
+.js-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js-ready [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Maqueta común de las webs de Hat Yai
+   Cada web cambia colores y tipografías en su style.css (bloque :root)
+   ========================================================================== */
+:root {
+  --bg: #f6f1e8; --bg2: #ece5d8; --card: #fff; --ink: #1d1d1d; --muted: #5d5a55; --line: rgba(0, 0, 0, .12);
+  --accent: #c4552d; --accent-ink: #fff; --accent2: #2e3f96; --hero-ink: #fff;
+  --f-display: Georgia, "Noto Serif Thai", serif; --f-body: system-ui, "Noto Sans Thai", "Noto Sans SC", sans-serif;
+  --radius: 14px; --ph1: #c9b79c; --ph2: #7d6b55; --hd-h: 74px;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--f-body); }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1.08; }
+[lang="th"] body, html[data-lang="th"] body { line-height: 1.75; }
+html[data-lang="th"] h1, html[data-lang="th"] h2, html[data-lang="th"] h3 { line-height: 1.3; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--btn-radius, 999px); background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border: 1px solid var(--accent); cursor: pointer; transition: transform .25s, filter .25s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn--line { background: transparent; border-color: currentColor; color: inherit; }
+.btn--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.btn--lineapp { background: #06c755; border-color: #06c755; color: #fff; }
+.btn svg { width: 20px; height: 20px; }
+.kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+html[data-lang="th"] .kicker, html[data-lang="zh"] .kicker { letter-spacing: .04em; }
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section h2 { font-size: clamp(34px, 5vw, 58px); margin-top: 12px; }
+.lead { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 40em; }
+.alt { background: var(--bg2); }
+
+/* header */
+.hd { position: sticky; top: 0; z-index: 100; transition: background .3s, box-shadow .3s; color: var(--hd-ink, var(--hero-ink)); }
+.hd.is-scrolled { background: var(--hd-bg, var(--bg)); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.hd-in { display: flex; align-items: center; gap: 20px; height: var(--hd-h); }
+.logo { font-family: var(--f-display); font-size: 28px; font-weight: 600; text-decoration: none; white-space: nowrap; line-height: 1; }
+.logo small { display: block; font-family: var(--f-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; margin-top: 4px; font-weight: 500; }
+.hd nav { margin-left: auto; }
+.hd nav ul { display: flex; gap: 24px; }
+.hd nav a { text-decoration: none; font-size: 15px; opacity: .85; }
+.hd nav a:hover { opacity: 1; }
+.hd .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.hd .lang-btn { color: inherit; }
+
+/* hero */
+.hero { position: relative; margin-top: calc(-1 * var(--hd-h)); min-height: min(92vh, 820px); display: grid; align-items: end; padding: calc(var(--hd-h) + 60px) 0 64px; isolation: isolate; color: var(--hero-ink); }
+.hero > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-shade, linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, rgba(0,0,0,.8))); }
+.hero h1 { font-size: clamp(46px, 8vw, 104px); max-width: 11em; margin-top: 14px; }
+.hero p.sub { font-size: clamp(17px, 1.6vw, 20px); max-width: 34em; margin-top: 18px; opacity: .92; }
+.hero .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero .kicker { color: var(--hero-kicker, #fff); opacity: .9; }
+.rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; }
+.rating .stars { color: #f6c343; letter-spacing: 2px; }
+.strip { border-bottom: 1px solid var(--line); background: var(--strip-bg, var(--bg)); }
+.strip ul { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; padding: 20px 0; color: var(--muted); font-size: 15px; }
+.strip li { display: flex; align-items: center; gap: 10px; }
+.strip svg { color: var(--accent); }
+
+/* about / split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 84px); align-items: center; }
+.split p { color: var(--muted); margin-top: 18px; font-size: 17px; }
+.ticks { margin-top: 24px; display: grid; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; }
+.ticks svg { color: var(--accent); margin-top: 2px; }
+.pics { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; aspect-ratio: 1/1; }
+.pics .ph:first-child { grid-row: span 2; }
+.pics .ph { border-radius: var(--radius); }
+
+/* highlights (cards) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 36px; }
+.card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.card .ph { aspect-ratio: 4/3; }
+.card .c-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-size: 21px; }
+.card p { color: var(--muted); font-size: 14.5px; }
+.card .price { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--accent); font-size: 18px; }
+
+/* menu / price list */
+.menu-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.menu-head p { color: var(--muted); max-width: 30em; }
+.menu-head a { color: inherit; }
+.m-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; margin-bottom: 18px; }
+.m-tabs::-webkit-scrollbar { display: none; }
+.m-tabs button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 15px; cursor: pointer; min-height: 42px; }
+.m-tabs button[aria-selected="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.m-intro { color: var(--muted); margin-bottom: 14px; }
+.m-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 44px; }
+.m-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.m-item.no-photo { grid-template-columns: 1fr auto; }
+.m-photo { width: 84px; height: 84px; border-radius: 12px; }
+.m-text h4 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.m-text small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.m-text p { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+.m-tag { font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--tag-bg, rgba(0,0,0,.07)); color: var(--accent); letter-spacing: .02em; }
+.m-price { font-family: var(--f-display); font-size: 21px; color: var(--accent); white-space: nowrap; align-self: start; padding-top: 2px; }
+.m-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+.p-table { display: grid; background: var(--card); border-radius: var(--radius); padding: 6px 20px; box-shadow: 0 1px 0 var(--line); }
+.p-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 84px); gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.p-row:last-child { border-bottom: 0; }
+.p-head { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 0 8px; }
+.p-head span { text-align: right; }
+.p-name h4 { font-size: 19px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.p-name small { color: var(--muted); font-size: 13px; }
+.p-name p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.p-cell { text-align: right; font-weight: 700; color: var(--accent); font-size: 17px; }
+.note-box { margin-top: 22px; padding: 16px 18px; border-radius: var(--radius); background: var(--card); border-left: 4px solid var(--accent); color: var(--muted); font-size: 15px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 10px; margin-top: 34px; }
+.gallery .ph { border-radius: 10px; cursor: zoom-in; }
+.gallery .ph.wide { grid-column: span 2; }
+.gallery .ph.tall { grid-row: span 2; }
+.g-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* reviews */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 34px; }
+.review { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 0 var(--line); }
+.review .stars { color: #f0b429; letter-spacing: 2px; }
+.review blockquote { margin: 10px 0 0; font-family: var(--f-display); font-size: 21px; line-height: 1.35; }
+.review cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); font-size: 14px; }
+.score { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
+.score b { font-family: var(--f-display); font-size: 64px; line-height: 1; color: var(--accent); }
+.score span { color: var(--muted); }
+
+/* booking */
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+.book-side p { color: var(--muted); margin-top: 16px; }
+.book-side .ph { margin-top: 28px; aspect-ratio: 4/3; border-radius: var(--radius); }
+.book form { background: var(--card); color: #1d1d1d; padding: clamp(22px, 4vw, 38px); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 60px -40px rgba(0,0,0,.45); }
+.book .acts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+
+/* steps (cómo llegar / cómo funciona) */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; counter-reset: st; }
+.step { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.step .ph { aspect-ratio: 4/3; }
+.step div.s-body { padding: 18px; }
+.step h3 { font-size: 20px; display: flex; gap: 10px; align-items: center; }
+.step h3::before { counter-increment: st; content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body); flex: none; }
+.step p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 5vw, 70px); }
+.hours { margin-top: 24px; }
+.hours div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.hours b { font-weight: 600; white-space: nowrap; }
+.visit small { color: var(--muted); display: block; margin-top: 12px; }
+.visit h3 { font-size: 24px; margin-top: 30px; }
+.visit .line { display: flex; gap: 10px; align-items: center; color: var(--muted); margin-top: 10px; }
+.visit .line a { color: var(--ink); }
+.visit .line svg { color: var(--accent); }
+.map { border-radius: var(--radius); overflow: hidden; min-height: 400px; background: var(--bg2); position: relative; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* footer */
+.ft { border-top: 1px solid var(--line); padding: 36px 0 90px; color: var(--muted); font-size: 14px; }
+.ft-in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.social { display: flex; gap: 10px; }
+.social a { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.social svg { width: 18px; height: 18px; }
+.d-line { position: fixed; right: 18px; bottom: 86px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #06c755; color: #fff; display: grid; place-items: center; cursor: pointer; font: 800 13px/1 system-ui, sans-serif; box-shadow: 0 12px 30px -8px rgba(6, 199, 85, .7); }
+
+@media (max-width: 900px) {
+  .d-burger { display: grid; }
+  .hd nav { position: fixed; inset: 0 0 0 auto; width: min(320px, 85vw); background: var(--bg); color: var(--ink); padding: 100px 28px 28px; transform: translateX(100%); transition: transform .3s; z-index: -1; }
+  .nav-open .hd nav { transform: none; box-shadow: -20px 0 60px rgba(0, 0, 0, .35); }
+  .hd nav ul { flex-direction: column; gap: 4px; }
+  .hd nav a { display: block; font-size: 22px; padding: 12px 0; font-family: var(--f-display); }
+  .hd .btn.hide-m { display: none; }
+  .split, .book, .visit { grid-template-columns: 1fr; }
+  .m-list { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .m-item { grid-template-columns: 70px 1fr; }
+  .m-photo { width: 70px; height: 70px; }
+  .m-item .m-price { grid-column: 2; justify-self: start; font-size: 19px; }
+  .m-item.no-photo .m-price { grid-column: auto; justify-self: end; }
+  .logo { font-size: 23px; }
+  .lang-btn { padding: 0 9px; }
+  .hero .acts .btn { flex: 1 1 100%; }
+  .p-table { padding: 4px 14px; }
+  .p-row { grid-template-columns: 1fr 1fr 1fr; }
+  .p-row .p-name { grid-column: 1 / -1; }
+  .p-head { display: none; }
+  .p-cell { text-align: left; font-size: 16px; }
+  .p-cell::before { content: attr(data-col); display: block; font: 500 11px var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .gallery .ph.wide { grid-column: span 2; }
+}
+.review { margin: 0; }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .card h3 { font-size: 17px; } .card .c-body { padding: 12px; } .card p { font-size: 13.5px; } }
+
+</style>
+  <style>
+/* PAEYIM — brasa: carbón, rojo chile, amarillo farolillo */
+:root { --bg: #1d1410; --bg2: #26190f; --card: #2e2017; --ink: #fbefe2; --muted: #d4b9a0; --line: rgba(251,239,226,.13);
+  --accent: #e8452c; --accent-ink: #fff; --accent2: #ffc53d; --hd-bg: rgba(29,20,16,.95);
+  --f-display: "Archivo Black", "Kanit", "Noto Sans Thai", Impact, sans-serif; --f-body: "Kanit", "Noto Sans Thai", system-ui, sans-serif;
+  --radius: 14px; --btn-radius: 999px; --ph1: #7a2a18; --ph2: #1d1410; --tag-bg: rgba(255,197,61,.18);
+  --hero-shade: linear-gradient(180deg, rgba(29,20,16,.55), rgba(29,20,16,.2) 40%, rgba(29,20,16,.95)); }
+.logo { font-family: var(--f-display); font-size: 25px; letter-spacing: .02em; font-weight: 400; }
+.hero h1, .section h2 { font-weight: 400; }
+html[data-lang="th"] .hero h1, html[data-lang="th"] .section h2 { font-family: "Kanit", "Noto Sans Thai", sans-serif; font-weight: 600; }
+.kicker { color: var(--accent2); }
+.strip svg { color: var(--accent2); }
+.card .price { color: var(--accent2); }
+.m-tabs button { background: transparent; color: var(--muted); }
+.m-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.book form { background: #fbefe2; color: #1d1410; }
+.social a, .visit .line a { color: var(--ink); }
+.step { background: var(--card); }
+
+</style>
+</head>
+<body>
+<div class="demo-banner"><span data-i18n="demo.banner">Website concept by WebsProMakers for Mookata Paeyim · Draft</span><a href="https://webspromakers.pages.dev/#work"><svg class="icon" aria-hidden="true"><use href="#d-back"/></svg><span data-i18n="demo.back">Back to WebsProMakers</span></a></div>
+<header class="hd" data-demo-header>
+  <div class="wrap hd-in">
+    <a class="logo" href="#top">PAEYIM <span lang="th" style="color:var(--accent2)">แป๊ะยิ้ม</span><small>Mookata BBQ & hotpot · Hat Yai</small></a>
+    <nav data-demo-nav aria-label="Main"><ul>
+      <li><a href="#sets" data-i18n="m.3">Sets</a></li>
+      <li><a href="#menu" data-i18n="m.4">Menu</a></li>
+      <li><a href="#how" data-i18n="m.5">How it works</a></li>
+      <li><a href="#book" data-i18n="m.6">Book</a></li>
+      <li><a href="#visit" data-i18n="m.7">Find us</a></li>
+    </ul></nav>
+    <div class="lang" data-lang-switch><button class="lang-btn" type="button" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-lang-current>EN</span></button></div>
+    <a class="btn hide-m" href="#book" data-i18n="m.cta">Book a table</a>
+    <button class="d-burger" type="button" aria-expanded="false" data-i18n-aria="demo.menu" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="ph"><img data-photo="spread" data-w="1800" alt="" loading="eager"></div>
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.9">Mookata & hotpot · Prachathipat Rd · Hat Yai</p>
+      <h1 data-i18n="m.10">Grill on top. Tom yum below.</h1>
+      <p class="sub" data-i18n="m.11">Thai BBQ and hotpot on one pan. Pork sets from 189 baht, a bilingual picture menu and air-conditioning that keeps the smoke off your clothes.</p>
+      <div class="acts">
+        <a class="btn" href="#sets" data-i18n="m.12">See the sets</a>
+        <a class="btn btn--line" href="#book" data-i18n="m.13">Book on LINE</a>
+      </div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <span data-i18n="m.14">4.7 on Google · 192 reviews</span></p>
+    </div>
+  </section>
+  <div class="strip"><ul class="wrap">
+    <li><svg class="icon" aria-hidden="true"><use href="#d-clock"/></svg><span data-i18n="m.15">Every day from 16:00</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-star"/></svg><span data-i18n="m.16">Sets from ฿189</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-users"/></svg><span data-i18n="m.17">Booths & private room</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="m.18">Strong air-con, good ventilation</span></li>
+  </ul></div>
+  <section class="section" id="sets">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.19">Sets</p>
+      <h2 data-i18n="m.20">Pick a set, we bring the fire</h2>
+      <p class="lead" data-i18n="m.21">Every set comes with clear broth. Switch to tom yum for +50 baht.</p>
+      <div class="cards" data-lightbox>
+        <article class="card" data-reveal><div class="ph"><img data-photo="pork_plate" data-w="600" alt="1 · Small Pork BBQ Set"></div><div class="c-body"><h3>1 · Small Pork BBQ Set</h3><p data-i18n="m.22">The entry set, pork with broth and vegetables.</p><b class="price">฿189</b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="table_set" data-w="600" alt="2 · Big Pork BBQ Set"></div><div class="c-body"><h3>2 · Big Pork BBQ Set</h3><p data-i18n="m.23">A bigger plate of pork for the table.</p><b class="price">฿259</b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="pan_tray" data-w="600" alt="3 · Double Pork Set"></div><div class="c-body"><h3>3 · Double Pork Set</h3><p data-i18n="m.24">The one regulars recommend.</p><b class="price">฿359</b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="birthday_set" data-w="600" alt="4 · Special Birthday Set"></div><div class="c-body"><h3>4 · Special Birthday Set</h3><p data-i18n="m.25">Comes with candles. Tell us the name when you book.</p><b class="price">฿359</b></div></article>
+      </div>
+      <p class="g-note" data-i18n="m.26">Not sure how much to order? Ask the staff for the right set for your group.</p>
+    </div>
+  </section>
+  <section class="section alt" id="how">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.27">First time?</p>
+      <h2 data-i18n="m.28">How mookata works</h2>
+      <div class="steps">
+        <div class="step" data-reveal data-lightbox><div class="ph"><img data-photo="grill_empty" data-w="600" data-i18n-alt="m.29" alt="1. The pan arrives hot"></div><div class="s-body"><h3 data-i18n="m.30">1. The pan arrives hot</h3><p data-i18n="m.31">A dome to grill in the middle, a moat of broth around it.</p></div></div>
+        <div class="step" data-reveal data-lightbox><div class="ph"><img data-photo="pork_cooked" data-w="600" data-i18n-alt="m.32" alt="2. Grill and boil"></div><div class="s-body"><h3 data-i18n="m.33">2. Grill and boil</h3><p data-i18n="m.34">Meat on the dome; vegetables, noodles and eggs in the broth.</p></div></div>
+        <div class="step" data-reveal data-lightbox><div class="ph"><img data-photo="greens" data-w="600" data-i18n-alt="m.35" alt="3. Refill and repeat"></div><div class="s-body"><h3 data-i18n="m.36">3. Refill and repeat</h3><p data-i18n="m.37">Ask for more broth when it runs low. Add à la carte plates any time.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="menu-head"><div><p class="kicker" data-i18n="m.38">Menu</p><h2 data-i18n="m.39">Sets, à la carte and drinks</h2></div><p data-i18n="m.40">Pork, Australian beef, chicken and seafood.</p></div>
+      <div id="menu-root" data-lightbox></div>
+      <p class="m-note" data-i18n="demo.samplePrices">Prices in Thai baht, from the Paeyim menu on Google (Nov 2026). “Ask us” = price not on the photographed menu.</p>
+    </div>
+  </section>
+  <section class="section alt" id="place">
+    <div class="wrap split">
+      <div class="pics" data-reveal data-lightbox><div class="ph"><img data-photo="interior" data-w="700" data-i18n-alt="m.48" alt="Dining room"></div><div class="ph"><img data-photo="grill" data-w="500" data-i18n-alt="m.49" alt="Grill"></div><div class="ph"><img data-photo="birthday_candles" data-w="500" data-i18n-alt="m.50" alt="Birthday set"></div></div>
+      <div data-reveal>
+        <p class="kicker" data-i18n="m.41">The place</p>
+        <h2 data-i18n="m.42">Lanterns outside, cool air inside</h2>
+        <p data-i18n="m.43">Eat under the lanterns on the patio or in the air-conditioned room with booths. For birthdays and big groups there is a private room. It fills up around 18:00: book on LINE.</p>
+        <ul class="ticks"><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="m.44">Staff speak English and Mandarin</span></li><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="m.45">Takeaway and delivery</span></li><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="m.46">LGBTQ+ friendly</span></li></ul>
+        <div style="margin-top:26px"><button class="btn" type="button" data-demo="line" data-demo-msg="m.msg" data-i18n="m.47">Book on LINE</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.51">Gallery</p>
+      <h2 data-i18n="m.52">At the table</h2>
+      <div class="gallery" data-lightbox>
+        <div class="ph wide tall"><img data-photo="spread" data-w="900" data-i18n-alt="m.53" alt="Full table"></div>
+        <div class="ph"><img data-photo="prawns" data-w="500" data-i18n-alt="m.54" alt="Prawns"></div>
+        <div class="ph"><img data-photo="salmon_yum" data-w="500" data-i18n-alt="m.55" alt="Salmon yum"></div>
+        <div class="ph"><img data-photo="noodles" data-w="500" data-i18n-alt="m.56" alt="Noodles"></div>
+        <div class="ph"><img data-photo="fries" data-w="500" data-i18n-alt="m.57" alt="Fries"></div>
+        <div class="ph wide"><img data-photo="yum_salad" data-w="500" data-i18n-alt="m.58" alt="Spicy salad"></div>
+        <div class="ph"><img data-photo="ice_cream" data-w="500" data-i18n-alt="m.59" alt="Ice cream"></div>
+        <div class="ph"><img data-photo="pork_plate" data-w="500" data-i18n-alt="m.60" alt="Pork plate"></div>
+        <div class="ph wide"><img data-photo="table_set" data-w="500" data-i18n-alt="m.61" alt="Set on the table"></div>
+        <div class="ph wide"><img data-photo="pan_tray" data-w="500" data-i18n-alt="m.62" alt="Pan and tray"></div>
+      </div>
+      <p class="g-note" data-i18n="m.63">Photos: guests and owner on Google Maps.</p>
+    </div>
+  </section>
+  <section class="section alt" id="reviews">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.64">Reviews</p>
+      <h2 data-i18n="m.65">192 reviews on Google</h2>
+      <div class="score"><b>4.7</b><span data-i18n="m.66">out of 5</span></div>
+      <div class="reviews">
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Clear menu featuring helpful illustrations and bilingual descriptions.”</blockquote><cite>Alvin L. · Google</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Relaxing environment, good value for money.”</blockquote><cite>Google review</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Love the tom yum soup and various meat options.”</blockquote><cite>Google review</cite></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="book">
+    <div class="wrap book">
+      <div class="book-side" data-reveal><p class="kicker" data-i18n="m.67">Book</p><h2 data-i18n="m.68">Your table, your set, ready when you arrive</h2><p data-i18n="m.69">Book a booth or the private room and pre-choose your sets. We confirm on LINE or by phone.</p><div class="ph"><img data-photo="interior" data-w="800" data-i18n-alt="m.70" alt="Dining room"></div></div>
+      <form data-demo-form data-reveal>
+        <div class="d-grid">
+          <div class="d-field"><label for="r-name" data-i18n="f.name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
+          <div class="d-field"><label for="r-phone" data-i18n="m.71">Phone / LINE ID</label><input id="r-phone" name="phone" required autocomplete="tel"></div>
+          <div class="d-field"><label for="r-date" data-i18n="f.date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div class="d-field"><label for="r-time" data-i18n="f.time">Time</label><select id="r-time" name="time" required><option value="" data-i18n="f.choose">Choose…</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+          <div class="d-field"><label for="r-guests" data-i18n="f.guests">Guests</label><select id="r-guests" name="guests" required><option value="" data-i18n="f.choose">Choose…</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15+</option></select></div>
+          <div class="d-field"><label for="r-zone" data-i18n="m.72">Seating</label><select id="r-zone" name="zone"><option data-i18n="m.73">Air-con room</option><option data-i18n="m.74">Booth</option><option data-i18n="m.75">Patio</option><option data-i18n="m.76">Private room</option></select></div>
+          <div class="d-field"><label for="r-broth" data-i18n="m.77">Broth</label><select id="r-broth" name="broth"><option data-i18n="m.78">Clear</option><option data-i18n="m.79">Tom yum (+50)</option></select></div>
+          <div class="d-field full"><label for="r-msg" data-i18n="f.message">Message (optional)</label><textarea id="r-msg" name="message" data-i18n-ph="m.80" placeholder="2 Double Pork Sets, birthday for Ploy…"></textarea></div>
+        </div>
+        <div class="acts">
+          <button class="btn" type="submit" data-i18n="m.81">Request a table</button>
+          <button class="btn btn--lineapp" type="button" data-demo="line" data-demo-msg="m.msg"><span data-i18n="m.82">LINE</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="section alt" id="visit">
+    <div class="wrap visit">
+      <div data-reveal>
+        <p class="kicker" data-i18n="m.83">Find us</p>
+        <h2 data-i18n="m.84">144/9 Prachathipat Rd</h2>
+        <div class="hours"><div><span data-i18n="m.85">Every day</span><b><span data-i18n="m.86">From 16:00</span></b></div><div><span data-i18n="m.87">Busiest</span><b><span data-i18n="m.88">From 18:00</span></b></div></div>
+        <small data-i18n="m.89">Come before 18:00 or book to skip the wait.</small>
+        <h3 data-i18n="m.90">Contact</h3>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span>144/9 Prachathipat Rd, Hat Yai, Songkhla 90110</span></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="#" data-demo="call">062 051 6405</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-wa"/></svg><a href="#" data-demo="line" data-demo-msg="m.msg">LINE · lin.ee/hRDYnCI</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-fb"/></svg><a href="#" data-demo="social" data-demo-text="Facebook · paeyim2021">Facebook · paeyim2021</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg><a data-map-link="Mookata Paeyim BBQ & Hotpot, 144/9 Prachathipat Rd, Hat Yai" data-i18n="demo.openMaps">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <div class="map"><iframe data-map="Mookata Paeyim BBQ & Hotpot, 144/9 Prachathipat Rd, Hat Yai" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <small data-i18n="demo.mapNote">Real location of Mookata Paeyim.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span><b class="logo" style="font-size:22px">PAEYIM <span lang="th" style="color:var(--accent2)">แป๊ะยิ้ม</span></b> · <span data-i18n="m.91">Mookata BBQ & hotpot, Hat Yai.</span></span>
+    <div class="social"><a href="#" data-demo="social" data-demo-text="Facebook · paeyim2021" aria-label="fb"><svg class="icon" aria-hidden="true"><use href="#d-fb"/></svg></a></div>
+  </div>
+</footer>
+<button class="d-line" type="button" data-demo="line" data-demo-msg="m.msg" aria-label="LINE" style="bottom:18px">LINE</button>
+<script>
+/* assets/js/config.js */
+/* WEBSPROMAKERS — Configuración de la demo de Mookata Paeyim. */
+window.WPM_CONFIG = {
+  "companyName": "Mookata Paeyim",
+  "agencyUrl": "https://webspromakers.pages.dev",
+  "siteUrl": "https://webspromakers.pages.dev",
+  "contact": {
+    "whatsapp": "",
+    "phone": "",
+    "email": "",
+    "location": "Hat Yai, Songkhla"
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": ""
+  },
+  "forms": {
+    "web3formsAccessKey": ""
+  },
+  "analytics": {
+    "gaMeasurementId": ""
+  },
+  "map": {
+    "query": "Mookata Paeyim BBQ & Hotpot, 144/9 Prachathipat Rd, Hat Yai"
+  },
+  "languages": [
+    {
+      "code": "en",
+      "label": "English",
+      "short": "EN"
+    },
+    {
+      "code": "th",
+      "label": "ภาษาไทย",
+      "short": "TH"
+    },
+    {
+      "code": "ms",
+      "label": "Bahasa Melayu",
+      "short": "BM"
+    }
+  ]
+};
+
+</script>
+<script>
+/* assets/js/photos.js */
+/* Fotos de la ficha de Google Maps del negocio (nov. 2026). Pedir permiso o fotos propias antes de publicar. */
+window.WPM_PHOTOS = {
+  "interior": "g:grass-cs/AABkmLfJHMeCXwJ6cbNe9z73CWzU2mEuCX6yPTA5wMVssKvMPkTdIN9ka05Q2v0XMPY8_HRZApveuNG0Dtx7Ojlu4wpJptQiHfoXOb1Tf7qsGntYM0OMnhIe0SZg8ivavb7Tfv-YlRqM",
+  "menu_drinks": "g:grass-cs/AABkmLc6SflJjBiBJcOCMvmB3yslBx3hvf8ttYOhBSjd2r9P8zN9eCnFn9k6EBRNjFSjWSjVNWN2SL0QnBHm84GlAGM7Dir7zY6faxdSM4jBv3nOw4bXQiegVFOkySm_SMeYYiFVL9xyGmzXRF8",
+  "menu_full": "g:grass-cs/AABkmLdPvz6jd1spdbHjJ7mehGOCanVjiHG3FOtzJFgmtT3q1IL2eWXCHNJ2ztnjPjih1_dowoDRG2Kfw3ylVih-1xayr1Gz661-VDTSjYXXMNxpyzEpgWGJdtOS23LTWjRNpujaroIuvw0rCPa9",
+  "menu_hotpot": "g:grass-cs/AABkmLewapC99WQQ3pc3PxCs1uDX20A4UR0QtTSGdyauv0LcyovJ9AV-lcgjQjeBT0Swu295RDW7VBpqPk6QBXLT7TykuMN0NDDJdzH91ZDSBxTP2pBGHBDslWcKiBWTRQ-ELBnYORH7",
+  "menu_packs": "g:grass-cs/AABkmLd1utVQ4Px0EKbGccveMPkWQwVU4x4wkpy-jZ2ZqNzd8jWg6OvCB79ZIzSPIJwf4j_4T1i98B02mKcxU4GGaeFz947A-WVa5opiLMIX2hmTHZ2m4ebirMrSZHLDsX-3NSHco-xr",
+  "table_set": "g:grass-cs/AABkmLeQdYcInCEJfquDDViAu-Wm3iP-wQot2DkvcA8vd0G2HQHtiSQlRRYiEeuDmDFg7FJUcU9aYIrRllQIKSiVAccC1L39cB-mUvW6UrEevd2Xcp45kNwKJahduj2GdIs6moX5DdvPGQUKO-8",
+  "ice_cream": "g:grass-cs/AABkmLfscPfhh9bKLsgZ3EtUjDWDFVVbsKZNTR4vH0ZyFV-32_BecTtcfyYj5Iv9UoL1FsBFee7KYDZO1R6IfiezLghIMDWA6YYTWAH-v_ZIlK2zYe1enl42E47kVLiz9TXab-h8Wtk",
+  "grill": "g:grass-cs/AABkmLe4wMANK-Vex3Gdq3dLhgAq7HfBPDUUmBGhLxHq_AHj45tbY4N1R6ODb_zcjdnx3Rdd_jZW4Y6i9hIjCcem2lOvf7V9h5Ewlt925rXDoGrHdh1MrO2mOB9oIfaeeaIedSbkdciG8Q",
+  "pan_tray": "g:grass-cs/AABkmLe9mdvKSV4MLOlDekG6Naqnag4LKox1N8cMmWJUXFn_OAsLW9PqZHLXPzaHnM67QBBz7xs8_8IsCj4fUc1Ssuz9CeWlAmth2091G78hfVYXTlPRPbMfZ6mHABLpcWroZwTqHs0G2v1fsP4",
+  "grill_empty": "g:grass-cs/AABkmLcBXrS_W_GQhqrTQbsdCtix5LiJjMEUHVPiPjW61RkdjaisN0e06C5ZeTFLW5-OyoAFoaoUZ38yMlXnUUSbnjsmlAcn0EgKfXb3WxiCbRFN8lZdn-m-VQLJIsDEsi90G9NumpRn",
+  "pork_plate": "g:grass-cs/AABkmLdI8GHV4Zaxp2-tFqCOl_bBvtE-xLhuijLQb_WA-OFWZNMWPi6cePUxpBqh3Jza18bMntadE-0GyERoGP9WqTx0I1Kh9xRfGe5DYAmUgI4U0_tsZKW0wOsnzrSYcNzoAWbMTF0",
+  "pork_cooked": "g:grass-cs/AABkmLe-KG0aT0_t3DKI2AHEd97ua-1Q11T7Yq6yXIPAERyG-OShTb78BeiTN3_M1eljfHWnjlX6XVDOHJI6qq5OTspFL8oZJ6J6ZXD3TSlnepbtPOQq2TcBULkCC5feGqD4IAPBJvqf",
+  "yum_salad": "g:grass-cs/AABkmLfJqGh0b9jpYpQLdSX8o5n3NRDahxE1yXEpnJLBDH8to8B4nhu38puwXosOJjsXSgIGs7i38FN6NXFjCCyJ6N000477aSP6EgwVEwh0drRRgMejKL41kGYwZ35zHyu66G-5BVCKjA",
+  "fries": "g:grass-cs/AABkmLcBPIjZTIiB4ECfcLDTcsTj9na6KhvyMCsvsXkHAXz6nUU28sFe0tMWwFPHRiw2gS-YppBApLYYnmPOIS17tDBQB6Pds-thbJGDUnDzBneSPQhBRM0jkR59FlEK6s3cv4baSpIL",
+  "greens": "g:grass-cs/AABkmLflyVQ5mKOpb9HSeYSP5WPV2g85uWGsXlUWUVZ1JH-tZbzRnA5vj1M6aIwJxXbMPVxtrZSI9DjGPvPFuwRDxe0-r670D_6vz4bvQVBydX94_WEwFoqxQVf7crFJdI5s6wo5Ub-7",
+  "noodles": "g:grass-cs/AABkmLe79pV8wg9Z4ntEgcOKjR3yTgnncRkZV3VBELQCaV6TbnaD8s39tf-ATuNNI7zgZ4Qa7-hx6CS5wrkKw3TufaBtLm2ONDxMvI4YE4iKARxLbC9_mDEzy2YQ7sEppIwMUJtZZz8",
+  "prawns": "g:grass-cs/AABkmLeHh4Z1cQOTL4HYIW2n4h7x5sJM-4MhZ63fLP6q-9x-YwISlFCWdvxKza4ZkKHf0ftCflasc1fT0wSzcsN-uAL2k4BaicR7UseL2-h6LSawcbv2Aecqx1aoXc5eo4sTs2LqjadS",
+  "spread": "g:grass-cs/AABkmLdfN0jXLuoSms2tsNSvD3woxtp2-GZi3f_tOp331gA4FbF0PMyHHfbzO_TD3gXJveBA-NUFnK3ZZrWLCWp0jPcKCQXvxDveh6SKXoE-R41cZwZhZZEMufHCi7cQVinLrggP9lec",
+  "salmon_yum": "g:grass-cs/AABkmLd0DsBz9wXClUuO6gdrdMyUhPt5HMxRX6yChey6JuZbopsM0XpFVOrz2OG8E4DCLYZbAgi0d13w_byFQZT_t9tTcQRtkIMjIVaAeEWdTpR66YcYLA-McH-k2zy0MHAf308whJ0Q",
+  "birthday_set": "g:grass-cs/AABkmLceVQnMGpNDNdvBJKYXQeCWdXhK0KC0V5XXX2wxCP4F0WMuc4H_iTIN3Ly55M_fJUrt2aALtKmoTPfLnw3tw-zVZP_NmxuUw55nH9ac88j6j4xc8pEIs3ffA9Er-q4nE1gyasOumfu8f0dh",
+  "birthday_candles": "g:grass-cs/AABkmLf3z5pILL5g4ZRpO66h4tPoExb00CsQ1WjlsKMjzR_YNqM5PsnFOZQmOyGRpQ6_DEpkgLxoDaBjnJkQ9ASDYYH4sNeT9D_jMvElmvrXKUaAmRi1NwxTGgvEhuSKua6M_CwOeDM"
+};
+
+</script>
+<script>
+/* assets/js/core.js */
+/* ==========================================================================
+   WEBSPROMAKERS — CORE (idiomas, fotos, datos de contacto, validación)
+   Se usa en la web principal y en todas las demos.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CFG = window.WPM_CONFIG || {};
+  var LANGS = (CFG.languages || [{ code: "en", label: "English", short: "EN" }]);
+  var CODES = LANGS.map(function (l) { return l.code; });
+  var DEFAULT = CODES[0];
+  var STORE_KEY = "wpm-lang";
+  var HTML_LANG = { en: "en", ms: "ms", es: "es", zh: "zh-CN", th: "th" };
+
+  var dict = {};       // dict[lang][key]
+  var en = {};         // English snapshot taken from the HTML
+  var current = DEFAULT;
+
+  /* ---------- small helpers ---------- */
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function get(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o && o[k] != null ? o[k] : undefined; }, obj);
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- i18n ---------- */
+  function addStrings(lang, obj) {
+    dict[lang] = dict[lang] || {};
+    for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) dict[lang][k] = obj[k];
+  }
+  function t(key, lang) {
+    lang = lang || current;
+    var v = dict[lang] && dict[lang][key];
+    if (v == null) v = (dict.en && dict.en[key]) != null ? dict.en[key] : en[key];
+    return v == null ? key : v;
+  }
+  var ATTRS = [["data-i18n-ph", "placeholder"], ["data-i18n-aria", "aria-label"], ["data-i18n-alt", "alt"], ["data-i18n-title", "title"], ["data-i18n-content", "content"]];
+
+  function snapshot() {
+    $all("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in en)) en[k] = el.textContent.trim(); });
+    $all("[data-i18n-html]").forEach(function (el) { var k = el.getAttribute("data-i18n-html"); if (!(k in en)) en[k] = el.innerHTML.trim(); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { var k = el.getAttribute(a[0]); if (!(k in en)) en[k] = el.getAttribute(a[1]) || ""; });
+    });
+  }
+
+  function apply(lang) {
+    if (CODES.indexOf(lang) < 0) lang = DEFAULT;
+    current = lang;
+    document.documentElement.lang = HTML_LANG[lang] || lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { el.setAttribute(a[1], t(el.getAttribute(a[0]))); });
+    });
+    // Re-translate visible validation messages
+    $all("[data-err-key]").forEach(function (el) { el.textContent = t(el.getAttribute("data-err-key")); });
+    $all("[data-lang-current]").forEach(function (el) {
+      var l = LANGS.filter(function (x) { return x.code === lang; })[0];
+      el.textContent = l ? l.short : lang.toUpperCase();
+    });
+    $all("[data-lang-option]").forEach(function (el) {
+      el.setAttribute("aria-checked", el.getAttribute("data-lang-option") === lang ? "true" : "false");
+    });
+    store(STORE_KEY, lang);
+    document.dispatchEvent(new CustomEvent("wpm:lang", { detail: { lang: lang } }));
+  }
+
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && CODES.indexOf(q) >= 0) return q;
+    var s = store(STORE_KEY);
+    if (s && CODES.indexOf(s) >= 0) return s;
+    return DEFAULT;
+  }
+
+  /* ---------- language switcher ---------- */
+  function buildSwitchers() {
+    $all("[data-lang-switch]").forEach(function (box) {
+      var btn = box.querySelector("button");
+      var menu = document.createElement("ul");
+      menu.className = "lang-menu";
+      menu.setAttribute("role", "menu");
+      menu.hidden = true;
+      LANGS.forEach(function (l) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "menuitemradio");
+        b.setAttribute("data-lang-option", l.code);
+        b.setAttribute("lang", HTML_LANG[l.code] || l.code);
+        b.textContent = l.label;
+        b.addEventListener("click", function () { apply(l.code); close(); btn.focus(); });
+        li.appendChild(b); menu.appendChild(li);
+      });
+      box.appendChild(menu);
+      function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        $all(".lang-menu").forEach(function (m) { m.hidden = true; });
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) { var first = menu.querySelector('[aria-checked="true"]') || menu.querySelector("button"); first && first.focus(); }
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); btn.focus(); }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          var items = $all("button", menu), i = items.indexOf(document.activeElement);
+          if (i < 0) return;
+          e.preventDefault();
+          items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+        }
+      });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    });
+  }
+
+  /* ---------- photos ---------- */
+  function photoUrl(val, w) {
+    if (!val) return "";
+    if (val.indexOf("u:") === 0) return "https://images.unsplash.com/photo-" + val.slice(2) + "?auto=format&fit=crop&w=" + w + "&q=70";
+    if (val.indexOf("g:") === 0) return "https://lh3.googleusercontent.com/" + val.slice(2) + "=w" + w + "-k-no";
+    return val;
+  }
+  function loadPhotos(root) {
+    var P = window.WPM_PHOTOS || {};
+    $all("img[data-photo]", root).forEach(function (img) {
+      if (img.getAttribute("src")) return;
+      var val = P[img.getAttribute("data-photo")];
+      var w = parseInt(img.getAttribute("data-w") || "800", 10);
+      if (!val) { img.classList.add("is-missing"); return; }
+      img.addEventListener("error", function () { img.classList.add("is-missing"); }, { once: true });
+      img.decoding = "async";
+      if (!img.hasAttribute("loading")) img.loading = "lazy";
+      if (val.indexOf("u:") === 0 || val.indexOf("g:") === 0) img.srcset = photoUrl(val, w) + " 1x, " + photoUrl(val, Math.min(w * 2, 2400)) + " 2x";
+      img.src = photoUrl(val, w);
+    });
+  }
+
+  /* ---------- config-driven contact details ---------- */
+  function waLink(number, text) {
+    return "https://wa.me/" + String(number).replace(/[^\d]/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  function bindConfig() {
+    var c = CFG.contact || {}, s = CFG.social || {};
+    $all("[data-cfg-text]").forEach(function (el) {
+      var v = get(CFG, el.getAttribute("data-cfg-text"));
+      if (v) { el.textContent = v; el.removeAttribute("data-i18n"); el.classList.remove("is-empty"); }
+      else { el.setAttribute("data-i18n", "common.soon"); el.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-mail]").forEach(function (a) {
+      if (c.email) a.href = "mailto:" + c.email; else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-tel]").forEach(function (a) {
+      if (c.phone) a.href = "tel:" + c.phone.replace(/[^\d+]/g, ""); else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-social]").forEach(function (a) {
+      var url = s[a.getAttribute("data-social")];
+      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true;
+    });
+    $all("[data-social-group]").forEach(function (g) {
+      if (!$all("[data-social]:not([hidden])", g).length) g.classList.add("is-empty");
+    });
+    $all("[data-map]").forEach(function (f) {
+      var q = f.getAttribute("data-map") || (CFG.map && CFG.map.query) || "Langkawi";
+      f.src = "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+    });
+    $all("[data-map-link]").forEach(function (a) {
+      var q = a.getAttribute("data-map-link") || (CFG.map && CFG.map.query) || "Langkawi";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+    $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+  // WhatsApp links of the agency (main site). Demos use their own demo modal.
+  function bindWhatsApp() {
+    var num = (CFG.contact || {}).whatsapp;
+    $all("[data-wa]").forEach(function (a) {
+      function refresh() {
+        if (num) { a.href = waLink(num, t(a.getAttribute("data-wa") || "wa.default")); a.target = "_blank"; a.rel = "noopener"; }
+        else { a.href = "#contact"; a.removeAttribute("target"); }
+      }
+      refresh();
+      document.addEventListener("wpm:lang", refresh);
+      if (!num) a.addEventListener("click", function () { toast(t("toast.waSoon")); });
+    });
+  }
+
+  /* ---------- analytics (only if configured) ---------- */
+  function analytics() {
+    var id = CFG.analytics && CFG.analytics.gaMeasurementId;
+    if (!id) return;
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "wpm-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 4200);
+  }
+
+  /* ---------- form validation ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_RE = /^\+?[\d\s\-().]{7,20}$/;
+  function fieldError(field) {
+    var v = (field.value || "").trim();
+    if (field.required && !v) return field.tagName === "SELECT" ? "val.select" : "val.required";
+    if (v && field.type === "email" && !EMAIL_RE.test(v)) return "val.email";
+    if (v && field.getAttribute("data-validate") === "phone" && !PHONE_RE.test(v)) return "val.phone";
+    if (v && field.type === "number") {
+      var n = Number(v), min = field.min !== "" ? Number(field.min) : null, max = field.max !== "" ? Number(field.max) : null;
+      if (isNaN(n) || (min !== null && n < min) || (max !== null && n > max)) return "val.number";
+    }
+    if (v && field.type === "date" && field.min && v < field.min) return "val.date";
+    if (v && field.type === "date" && field.getAttribute("data-closed-days")) {
+      var wd = new Date(v + "T12:00:00").getDay();
+      if (field.getAttribute("data-closed-days").split(",").indexOf(String(wd)) >= 0) return "val.closed";
+    }
+    if (field.getAttribute("data-after")) {
+      var other = field.form && field.form.querySelector("#" + field.getAttribute("data-after"));
+      if (v && other && other.value && v <= other.value) return "val.after";
+    }
+    if (field.minLength > 0 && v && v.length < field.minLength) return "val.short";
+    return null;
+  }
+  function showError(field, key) {
+    var id = field.id + "-err", box = document.getElementById(id);
+    if (!box) {
+      box = document.createElement("p");
+      box.id = id; box.className = "field-error";
+      field.parentNode.appendChild(box);
+    }
+    if (key) {
+      box.textContent = t(key); box.setAttribute("data-err-key", key);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", id);
+    } else {
+      box.textContent = ""; box.removeAttribute("data-err-key");
+      field.removeAttribute("aria-invalid");
+    }
+  }
+  function validateForm(form) {
+    var first = null;
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (f.type === "hidden" || f.disabled || f.name === "botcheck") return;
+      var k = fieldError(f);
+      showError(f, k);
+      if (k && !first) first = f;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function liveValidate(form) {
+    form.setAttribute("novalidate", "");
+    $all("input, select, textarea", form).forEach(function (f) {
+      var ev = f.tagName === "SELECT" || f.type === "date" ? "change" : "blur";
+      f.addEventListener(ev, function () { if (f.value || f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+      f.addEventListener("input", function () { if (f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+    });
+    // Dates cannot be in the past
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    $all('input[type="date"]', form).forEach(function (d) { d.min = today.toISOString().slice(0, 10); });
+  }
+  function formData(form) {
+    var out = {};
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (!f.name || f.type === "hidden" || f.name === "botcheck") return;
+      var label = form.querySelector('label[for="' + f.id + '"]');
+      var val = f.tagName === "SELECT" && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : f.value;
+      out[f.name] = { label: label ? label.textContent.replace(/\*/g, "").trim() : f.name, value: (val || "").trim() };
+    });
+    return out;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function reveal() {
+    var els = $all("[data-reveal]");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (e) { e.classList.add("is-in"); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    snapshot();
+    bindConfig();
+    buildSwitchers();
+    bindWhatsApp();
+    loadPhotos();
+    apply(initialLang());
+    reveal();
+    analytics();
+    document.documentElement.classList.add("js-ready");
+  }
+
+  window.WPM = {
+    config: CFG, addStrings: addStrings, t: t, apply: apply, lang: function () { return current; },
+    toast: toast, validateForm: validateForm, liveValidate: liveValidate, formData: formData,
+    waLink: waLink, loadPhotos: loadPhotos, $all: $all, boot: boot
+  };
+})();
+
+</script>
+<script>
+/* assets/js/demo.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Motor común de las demos
+   - Textos comunes en 4 idiomas
+   - Modal "esto es una demo" (WhatsApp, redes, llamadas, formularios)
+   - Pestañas, filtros, galería, menú móvil
+   Cada demo registra su propio contenido con DEMO.onRender(fn)
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings, t = W.t, $all = W.$all;
+
+  add("en", {
+    "demo.banner": "Concept demo by WebsProMakers · Fictitious business",
+    "demo.back": "Back to WebsProMakers",
+    "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp",
+    "demo.title.form": "Request ready",
+    "demo.title.social": "Social media",
+    "demo.title.call": "Phone call",
+    "demo.title.email": "Email",
+    "demo.wa": "On a real website, this button opens WhatsApp with the business and this message ready to send:",
+    "demo.social": "On a real website, this icon opens the business’s social media profile.",
+    "demo.call": "On a real website, this button calls the business directly with one tap.",
+    "demo.email": "On a real website, this opens an email to the business.",
+    "demo.form": "This is a demo, so nothing has been sent. On a real website, the business would receive this request by email or WhatsApp:",
+    "demo.cta": "Would you like this for your business?",
+    "demo.ctaBtn": "Talk to WebsProMakers",
+    "demo.close": "Close",
+    "demo.menu": "Menu",
+    "demo.mapNote": "The map shows the area. This business is fictitious.",
+    "demo.samplePrices": "Sample prices for demonstration.",
+    "demo.openMaps": "Open in Google Maps",
+    "f.name": "Name", "f.phone": "Phone / WhatsApp", "f.email": "Email", "f.date": "Date", "f.time": "Time", "f.guests": "Guests",
+    "f.message": "Message (optional)", "f.checkin": "Check-in", "f.checkout": "Check-out", "f.room": "Room type", "f.choose": "Choose…",
+    "f.adults": "Adults", "f.children": "Children", "f.tour": "Tour", "f.hotel": "Hotel for pick-up (optional)",
+    "val.required": "Please fill in this field.", "val.select": "Please choose an option.", "val.email": "Please enter a valid email address.",
+    "val.phone": "Please enter a valid phone number, e.g. +60 12 345 6789.", "val.number": "Please enter a valid number.",
+    "val.date": "Please choose a date from today onwards.", "val.after": "This date must be after the first one.", "val.short": "Please write a little more."
+  });
+  add("ms", {
+    "demo.banner": "Demo konsep oleh WebsProMakers · Perniagaan rekaan",
+    "demo.back": "Kembali ke WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Permintaan sedia", "demo.title.social": "Media sosial", "demo.title.call": "Panggilan telefon", "demo.title.email": "E-mel",
+    "demo.wa": "Di laman web sebenar, butang ini membuka WhatsApp dengan perniagaan dan mesej ini sedia untuk dihantar:",
+    "demo.social": "Di laman web sebenar, ikon ini membuka profil media sosial perniagaan.",
+    "demo.call": "Di laman web sebenar, butang ini terus menghubungi perniagaan dengan satu sentuhan.",
+    "demo.email": "Di laman web sebenar, ini membuka e-mel kepada perniagaan.",
+    "demo.form": "Ini ialah demo, jadi tiada apa-apa dihantar. Di laman web sebenar, perniagaan akan menerima permintaan ini melalui e-mel atau WhatsApp:",
+    "demo.cta": "Mahukan ini untuk perniagaan anda?", "demo.ctaBtn": "Hubungi WebsProMakers", "demo.close": "Tutup", "demo.menu": "Menu",
+    "demo.mapNote": "Peta menunjukkan kawasan. Perniagaan ini rekaan.", "demo.samplePrices": "Harga contoh untuk demonstrasi.", "demo.openMaps": "Buka di Google Maps",
+    "f.name": "Nama", "f.phone": "Telefon / WhatsApp", "f.email": "E-mel", "f.date": "Tarikh", "f.time": "Masa", "f.guests": "Tetamu",
+    "f.message": "Mesej (pilihan)", "f.checkin": "Daftar masuk", "f.checkout": "Daftar keluar", "f.room": "Jenis bilik", "f.choose": "Pilih…",
+    "f.adults": "Dewasa", "f.children": "Kanak-kanak", "f.tour": "Lawatan", "f.hotel": "Hotel untuk dijemput (pilihan)",
+    "val.required": "Sila isi ruangan ini.", "val.select": "Sila pilih satu pilihan.", "val.email": "Sila masukkan alamat e-mel yang sah.",
+    "val.phone": "Sila masukkan nombor telefon yang sah, cth. +60 12 345 6789.", "val.number": "Sila masukkan nombor yang sah.",
+    "val.date": "Sila pilih tarikh mulai hari ini.", "val.after": "Tarikh ini mesti selepas tarikh pertama.", "val.short": "Sila tulis sedikit lagi."
+  });
+  add("es", {
+    "demo.banner": "Demo conceptual de WebsProMakers · Negocio ficticio",
+    "demo.back": "Volver a WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Solicitud lista", "demo.title.social": "Redes sociales", "demo.title.call": "Llamada", "demo.title.email": "Email",
+    "demo.wa": "En una web real, este botón abre WhatsApp con el negocio y este mensaje listo para enviar:",
+    "demo.social": "En una web real, este icono abre el perfil del negocio en redes sociales.",
+    "demo.call": "En una web real, este botón llama al negocio con un solo toque.",
+    "demo.email": "En una web real, esto abre un email dirigido al negocio.",
+    "demo.form": "Esto es una demo, así que no se ha enviado nada. En una web real, el negocio recibiría esta solicitud por email o WhatsApp:",
+    "demo.cta": "¿Quieres esto para tu negocio?", "demo.ctaBtn": "Habla con WebsProMakers", "demo.close": "Cerrar", "demo.menu": "Menú",
+    "demo.mapNote": "El mapa muestra la zona. Este negocio es ficticio.", "demo.samplePrices": "Precios de ejemplo para la demostración.", "demo.openMaps": "Abrir en Google Maps",
+    "f.name": "Nombre", "f.phone": "Teléfono / WhatsApp", "f.email": "Email", "f.date": "Fecha", "f.time": "Hora", "f.guests": "Personas",
+    "f.message": "Mensaje (opcional)", "f.checkin": "Entrada", "f.checkout": "Salida", "f.room": "Tipo de habitación", "f.choose": "Elige…",
+    "f.adults": "Adultos", "f.children": "Niños", "f.tour": "Excursión", "f.hotel": "Hotel de recogida (opcional)",
+    "val.required": "Rellena este campo.", "val.select": "Elige una opción.", "val.email": "Introduce un email válido.",
+    "val.phone": "Introduce un teléfono válido, p. ej. +60 12 345 6789.", "val.number": "Introduce un número válido.",
+    "val.date": "Elige una fecha a partir de hoy.", "val.after": "Esta fecha debe ser posterior a la primera.", "val.short": "Escribe un poco más, por favor."
+  });
+  add("zh", {
+    "demo.banner": "WebsProMakers 概念演示 · 虚构商家",
+    "demo.back": "返回 WebsProMakers", "demo.isDemo": "演示",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "申请已生成", "demo.title.social": "社交媒体", "demo.title.call": "电话", "demo.title.email": "电子邮件",
+    "demo.wa": "在真实网站上，此按钮会打开与商家的 WhatsApp 对话，并附上这条待发送的消息：",
+    "demo.social": "在真实网站上，此图标会打开商家的社交媒体主页。",
+    "demo.call": "在真实网站上，此按钮可一键直接拨打商家电话。",
+    "demo.email": "在真实网站上，这会打开发给商家的电子邮件。",
+    "demo.form": "这是演示，因此没有发送任何内容。在真实网站上，商家会通过电子邮件或 WhatsApp 收到以下申请：",
+    "demo.cta": "想为您的生意也做一个吗？", "demo.ctaBtn": "联系 WebsProMakers", "demo.close": "关闭", "demo.menu": "菜单",
+    "demo.mapNote": "地图显示的是所在区域。此商家为虚构。", "demo.samplePrices": "价格仅为演示示例。", "demo.openMaps": "在 Google 地图中打开",
+    "f.name": "姓名", "f.phone": "电话 / WhatsApp", "f.email": "电子邮箱", "f.date": "日期", "f.time": "时间", "f.guests": "人数",
+    "f.message": "留言（选填）", "f.checkin": "入住", "f.checkout": "退房", "f.room": "房型", "f.choose": "请选择…",
+    "f.adults": "成人", "f.children": "儿童", "f.tour": "行程", "f.hotel": "接送酒店（选填）",
+    "val.required": "请填写此项。", "val.select": "请选择一个选项。", "val.email": "请输入有效的电子邮箱。",
+    "val.phone": "请输入有效的电话号码，例如 +60 12 345 6789。", "val.number": "请输入有效的数字。",
+    "val.date": "请选择今天或之后的日期。", "val.after": "此日期必须晚于第一个日期。", "val.short": "请再多写一点。"
+  });
+
+  /* ---------- shared icon sprite ---------- */
+  var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<symbol id="d-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.6 9.6 0 0 0-8.3 14.5L2.3 21.8l5.3-1.4A9.6 9.6 0 1 0 12 2.2zm0 17.6a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.1-1.3-.6-.6-1-1.2-1.3-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/></symbol>' +
+    '<symbol id="d-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.2a7 7 0 0 1 14 0c0 5.1-7 11.2-7 11.2z"/><circle cx="12" cy="10.2" r="2.5"/></symbol>' +
+    '<symbol id="d-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/></symbol>' +
+    '<symbol id="d-call" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5L8 9.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>' +
+    '<symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>' +
+    '<symbol id="d-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>' +
+    '<symbol id="d-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol>' +
+    '<symbol id="d-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.3 4.2 5 4.5"/></symbol>' +
+    '<symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></symbol>' +
+    '<symbol id="d-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
+    '<symbol id="d-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>' +
+    '<symbol id="d-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>' +
+    '<symbol id="d-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>' +
+    '<symbol id="d-size" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></symbol>' +
+    '<symbol id="d-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 14h18v5M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6"/><circle cx="7" cy="10.5" r="2"/></symbol>' +
+    '<symbol id="d-pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>' +
+    '<symbol id="d-coffee" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>' +
+    '<symbol id="d-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/></symbol>' +
+    '<symbol id="d-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-3M6 19v-3"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/></symbol>' +
+    '<symbol id="d-spa" viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3-8-7 3 0 6 1.5 8 4 2-2.5 5-4 8-4 0 4-3 7-8 7zM12 18c-2-3-2-7 0-10 2 3 2 7 0 10z"/></symbol>' +
+    '<symbol id="d-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8 8.5 5H6M12.5 16 15 8"/></symbol>' +
+    '<symbol id="d-broom" viewBox="0 0 24 24"><path d="M14 4l6 6M12 6l6 6-7 7a3 3 0 0 1-4 0l-2-2a3 3 0 0 1 0-4z"/></symbol>' +
+    '<symbol id="d-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>' +
+    '<symbol id="d-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>' +
+    '<symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>' +
+    '<symbol id="d-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>' +
+    '<symbol id="d-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8"/></symbol>' +
+    '<symbol id="d-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>' +
+    '</defs></svg>';
+
+  /* ---------- helpers ---------- */
+  function L(o) { if (o == null) return ""; if (typeof o === "string") return o; return o[W.lang()] || o.en || ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var renderers = [];
+
+  /* ---------- modal ---------- */
+  var lastFocus;
+  function modal(kind, body, isMsg) {
+    close();
+    lastFocus = document.activeElement;
+    var m = document.createElement("div");
+    m.className = "d-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "d-modal-title");
+    m.innerHTML = '<div class="d-modal-card"><h2 id="d-modal-title">' + esc(t("demo.title." + kind)) + " <span>" + esc(t("demo.isDemo")) + "</span></h2>" +
+      "<p>" + esc(t("demo." + kind)) + "</p>" +
+      (body ? '<div class="d-modal-msg' + (isMsg ? "" : " plain") + '">' + esc(body) + "</div>" : "") +
+      '<div class="d-modal-actions"><small>' + esc(t("demo.cta")) + '</small><a class="d-btn" href="' + esc((W.config.agencyUrl || "https://webspromakers.pages.dev") + "/#contact") + '">' + esc(t("demo.ctaBtn")) + '</a><button type="button" class="d-btn d-btn--ghost" data-close>' + esc(t("demo.close")) + "</button></div></div>";
+    document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add("is-open"); });
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) close(); });
+    m.querySelector("[data-close]").focus();
+  }
+  function close() {
+    var m = document.querySelector(".d-modal, .d-lightbox");
+    if (m) { m.remove(); if (lastFocus) lastFocus.focus(); }
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  /* ---------- delegated actions ---------- */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-demo]");
+    if (el) {
+      e.preventDefault();
+      var kind = el.getAttribute("data-demo");
+      var text = el.getAttribute("data-demo-text") || (el.getAttribute("data-demo-msg") ? t(el.getAttribute("data-demo-msg")) : "");
+      modal(kind, text, kind === "wa" || kind === "line");
+      return;
+    }
+    var img = e.target.closest("[data-lightbox] img");
+    if (img && !img.classList.contains("is-missing")) {
+      lastFocus = document.activeElement;
+      var lb = document.createElement("div");
+      lb.className = "d-lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      var src = img.currentSrc || img.src;
+      lb.innerHTML = '<img alt=""><button type="button" aria-label="' + esc(t("demo.close")) + '">×</button>';
+      lb.querySelector("img").src = src.replace(/w=\d+/, "w=1600").replace(/=w\d+(-k-no)?$/, "=w1600-k-no");
+      lb.querySelector("img").alt = img.alt;
+      lb.addEventListener("click", close);
+      document.body.appendChild(lb);
+      lb.querySelector("button").focus();
+    }
+  });
+
+  /* ---------- forms ---------- */
+  function bindForms() {
+    $all("form[data-demo-form]").forEach(function (form) {
+      W.liveValidate(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!W.validateForm(form)) return;
+        var data = W.formData(form);
+        var lines = Object.keys(data).filter(function (k) { return data[k].value; }).map(function (k) { return data[k].label + ": " + data[k].value; });
+        modal("form", lines.join("\n"), false);
+      });
+    });
+  }
+
+  /* ---------- tabs & filters ---------- */
+  function bindTabs() {
+    $all("[data-tabs]").forEach(function (box) {
+      var btns = $all("[data-tab]", box);
+      function show(id) {
+        btns.forEach(function (b) { var on = b.getAttribute("data-tab") === id; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+        $all("[data-panel]", box).forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== id; });
+      }
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+        b.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          var n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+          n.focus(); n.click();
+        });
+      });
+      if (btns[0]) show(btns[0].getAttribute("data-tab"));
+    });
+  }
+
+  /* ---------- header & mobile nav ---------- */
+  function bindNav() {
+    var header = document.querySelector("[data-demo-header]");
+    var burger = document.querySelector(".d-burger");
+    if (header) {
+      var onS = function () { header.classList.toggle("is-scrolled", window.scrollY > 30); };
+      onS(); window.addEventListener("scroll", onS, { passive: true });
+    }
+    if (burger) {
+      burger.addEventListener("click", function () {
+        var open = !document.body.classList.contains("nav-open");
+        document.body.classList.toggle("nav-open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $all("[data-demo-nav] a").forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); }); });
+    }
+  }
+
+  function renderAll() { renderers.forEach(function (fn) { fn(W.lang()); }); W.loadPhotos(); }
+
+  function start() {
+    document.body.insertAdjacentHTML("afterbegin", SPRITE);
+    renderAll();           // first render in default language so the English snapshot is complete
+    W.boot();              // translations, photos, language switcher
+    bindForms(); bindTabs(); bindNav();
+    document.addEventListener("wpm:lang", renderAll);
+    renderAll();
+  }
+
+  window.DEMO = {
+    L: L, esc: esc, modal: modal,
+    onRender: function (fn) { renderers.push(fn); },
+    rebindForms: bindForms
+  };
+  if (document.readyState === "complete") start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+</script>
+<script>
+/* assets/js/site-kit.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Kit para demos de negocios reales (Hat Yai)
+   - Textos comunes en tailandés (th) + botón LINE
+   - Dibuja cartas / listas de precios con pestañas: window.SITE.renderTabs()
+   Datos de cada web: site-data.js · Textos: i18n.js
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings;
+
+  add("en", { "demo.title.line": "LINE", "demo.line": "On the real website, this button opens LINE with the business and this message ready to send:" });
+  add("ms", { "demo.title.line": "LINE", "demo.line": "Di laman web sebenar, butang ini membuka LINE dengan perniagaan dan mesej ini sedia untuk dihantar:" });
+  add("zh", { "demo.title.line": "LINE", "demo.line": "在真实网站上，此按钮会打开与商家的 LINE 对话，并附上这条待发送的消息：" });
+  add("th", {
+    "demo.back": "กลับไปที่ WebsProMakers", "demo.isDemo": "เดโม",
+    "demo.title.wa": "WhatsApp", "demo.title.line": "LINE", "demo.title.form": "คำขอพร้อมแล้ว", "demo.title.social": "โซเชียลมีเดีย", "demo.title.call": "โทรศัพท์", "demo.title.email": "อีเมล",
+    "demo.wa": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด WhatsApp ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.line": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด LINE ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.social": "บนเว็บไซต์จริง ไอคอนนี้จะเปิดหน้าโซเชียลมีเดียของร้าน",
+    "demo.call": "บนเว็บไซต์จริง ปุ่มนี้จะโทรหาร้านได้ในคลิกเดียว",
+    "demo.email": "บนเว็บไซต์จริง ปุ่มนี้จะเปิดอีเมลถึงร้าน",
+    "demo.form": "นี่คือเดโม จึงยังไม่มีการส่งข้อมูลใด ๆ บนเว็บไซต์จริง ร้านจะได้รับคำขอนี้ทางอีเมลหรือ WhatsApp/LINE:",
+    "demo.cta": "อยากได้เว็บไซต์แบบนี้ให้ร้านของคุณไหม?", "demo.ctaBtn": "คุยกับ WebsProMakers", "demo.close": "ปิด", "demo.menu": "เมนู",
+    "demo.openMaps": "เปิดใน Google Maps",
+    "f.name": "ชื่อ", "f.phone": "โทรศัพท์ / WhatsApp", "f.email": "อีเมล", "f.date": "วันที่", "f.time": "เวลา", "f.guests": "จำนวนคน",
+    "f.message": "ข้อความ (ไม่บังคับ)", "f.choose": "เลือก…",
+    "val.required": "กรุณากรอกช่องนี้", "val.select": "กรุณาเลือกหนึ่งตัวเลือก", "val.email": "กรุณากรอกอีเมลให้ถูกต้อง",
+    "val.phone": "กรุณากรอกเบอร์โทรให้ถูกต้อง เช่น +66 81 234 5678", "val.number": "กรุณากรอกตัวเลขให้ถูกต้อง",
+    "val.date": "กรุณาเลือกวันที่ตั้งแต่วันนี้เป็นต้นไป", "val.after": "วันที่นี้ต้องอยู่หลังวันที่แรก", "val.short": "กรุณาเขียนเพิ่มอีกนิด"
+  });
+
+  function money(p) { if (p === "?") return window.DEMO.L(window.SITE_ASK || { en: "Ask us", th: "สอบถาม", ms: "Tanya kami", zh: "请咨询" }); if (typeof p === "number") return "฿" + p.toLocaleString("en-US"); p = String(p); return /^\d/.test(p) ? "฿" + p : p; }
+
+  /* Pestañas + lista.
+     data: [{ id, name:{en,th,ms}, cols:[{en..}] (opcional, para precios por duración), note:{..}, items:[
+       { n:"Nombre", sub:"ชื่อไทย", d:{en,th,ms}, p:290 | "390 / 420" | [320,480,600], photo:"clave", tag:"star" } ] }]
+     tags: { star:{en,..}, ... } */
+  function renderTabs(root, data, tags) {
+    var D = window.DEMO, L = D.L, esc = D.esc;
+    if (!root) return;
+    var active = root.getAttribute("data-active") || data[0].id;
+    var cat = data.filter(function (c) { return c.id === active; })[0] || data[0];
+    var hasCols = cat.cols && cat.cols.length;
+    var html = '<div class="m-tabs" role="tablist">' + data.map(function (c) {
+      return '<button type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (c.id === cat.id) + '">' + esc(L(c.name)) + "</button>";
+    }).join("") + "</div>";
+    if (cat.intro) html += '<p class="m-intro">' + esc(L(cat.intro)) + "</p>";
+    if (hasCols) {
+      html += '<div class="p-table" role="table"><div class="p-row p-head" role="row"><span role="columnheader"></span>' +
+        cat.cols.map(function (c) { return '<span role="columnheader">' + esc(L(c)) + "</span>"; }).join("") + "</div>" +
+        cat.items.map(function (it) {
+          var ps = Array.isArray(it.p) ? it.p : [it.p];
+          return '<div class="p-row" role="row"><div role="cell" class="p-name"><h4>' + esc(it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+            (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+            ps.map(function (p, i) { return '<b role="cell" class="p-cell" data-col="' + esc(L(cat.cols[i])) + '">' + (p == null || p === "-" ? "–" : money(p)) + "</b>"; }).join("") + "</div>";
+        }).join("") + "</div>";
+    } else {
+      html += '<div class="m-list" role="tabpanel">' + cat.items.map(function (it) {
+        return '<article class="m-item' + (it.photo ? "" : " no-photo") + '">' +
+          (it.photo ? '<div class="m-photo ph"><img data-photo="' + it.photo + '" data-w="300" alt="' + esc(it.n) + '"></div>' : "") +
+          '<div class="m-text"><h4>' + esc(it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+          (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+          '<b class="m-price">' + money(it.p) + "</b></article>";
+      }).join("") + "</div>";
+    }
+    if (cat.note) html += '<p class="m-note">' + esc(L(cat.note)) + "</p>";
+    root.innerHTML = html;
+    if (!root._bound) {
+      root._bound = true;
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        root.setAttribute("data-active", b.getAttribute("data-cat"));
+        renderTabs(root, data, tags);
+        W.loadPhotos(root);
+        var nb = root.querySelector('[data-cat="' + b.getAttribute("data-cat") + '"]');
+        nb && nb.focus();
+      });
+    }
+  }
+
+  window.SITE = { renderTabs: renderTabs, money: money };
+})();
+
+</script>
+<script>
+/* site-data.js */
+/* Mookata Paeyim — carta / precios (THB). Datos reales de Google Maps y su carta, nov. 2026. "?" = precio a confirmar. */
+window.SITE_TAGS = {"star": {"en": "Recommended", "th": "แนะนำ", "ms": "Disyorkan"}};
+window.SITE_MENU = [
+ {
+  "id": "sets",
+  "name": {
+   "en": "Sets",
+   "th": "ชุดหมูกระทะ",
+   "ms": "Set"
+  },
+  "items": [
+   {
+    "n": "1. Small Pork BBQ Set",
+    "sub": "ชุดหมูกระทะเล็ก",
+    "p": 189,
+    "photo": "pork_plate"
+   },
+   {
+    "n": "2. Big Pork BBQ Set",
+    "sub": "ชุดหมูกระทะใหญ่",
+    "p": 259,
+    "photo": "table_set"
+   },
+   {
+    "n": "3. Double Pork Set",
+    "sub": "ชุดหมูคู่",
+    "p": 359,
+    "photo": "pan_tray",
+    "tag": "star"
+   },
+   {
+    "n": "4. Special Birthday Set",
+    "sub": "ชุดวันเกิด",
+    "p": 359,
+    "photo": "birthday_set"
+   },
+   {
+    "n": "Switch to Tom Yum broth",
+    "sub": "เปลี่ยนเป็นน้ำซุปต้มยำ",
+    "p": "+50"
+   }
+  ]
+ },
+ {
+  "id": "meat",
+  "name": {
+   "en": "À la carte",
+   "th": "สั่งเพิ่ม",
+   "ms": "À la carte"
+  },
+  "items": [
+   {
+    "n": "Pork: belly, neck, bacon, gochujang or black-pepper marinated",
+    "sub": "หมูสามชั้น สันคอ เบคอน หมูหมัก",
+    "p": "?",
+    "photo": "pork_cooked"
+   },
+   {
+    "n": "Premium Australian beef (Wagyu brisket, A3…)",
+    "sub": "เนื้อออสเตรเลียพรีเมียม",
+    "p": "?"
+   },
+   {
+    "n": "Chicken: sesame, black pepper, gochujang",
+    "sub": "ไก่หมัก",
+    "p": "?"
+   },
+   {
+    "n": "Seafood: prawns, squid, sea bass, mussels, river prawn",
+    "sub": "อาหารทะเล",
+    "p": "?",
+    "photo": "prawns"
+   },
+   {
+    "n": "Vegetables & meatballs",
+    "sub": "ผักและลูกชิ้น",
+    "p": "?",
+    "photo": "greens"
+   }
+  ]
+ },
+ {
+  "id": "sides",
+  "name": {
+   "en": "Sides",
+   "th": "ของทานเล่น",
+   "ms": "Sampingan"
+  },
+  "items": [
+   {
+    "n": "Spicy yum salads",
+    "sub": "ยำ",
+    "p": "?",
+    "photo": "yum_salad"
+   },
+   {
+    "n": "Salmon yum",
+    "sub": "ยำแซลมอน",
+    "p": "?",
+    "photo": "salmon_yum"
+   },
+   {
+    "n": "French fries",
+    "sub": "เฟรนช์ฟรายส์",
+    "p": "?",
+    "photo": "fries"
+   },
+   {
+    "n": "Garlic fried rice · noodles",
+    "sub": "ข้าวผัดกระเทียม · เส้น",
+    "p": "?",
+    "photo": "noodles"
+   },
+   {
+    "n": "Ice cream",
+    "sub": "ไอศกรีม",
+    "p": "?",
+    "photo": "ice_cream"
+   }
+  ]
+ },
+ {
+  "id": "drinks",
+  "name": {
+   "en": "Drinks",
+   "th": "เครื่องดื่ม",
+   "ms": "Minuman"
+  },
+  "items": [
+   {
+    "n": "Coke (small / large)",
+    "p": "15 / 45"
+   },
+   {
+    "n": "Coke Zero",
+    "p": 25
+   },
+   {
+    "n": "Sprite · Fanta",
+    "p": 15
+   },
+   {
+    "n": "Thai tea · green milk tea",
+    "sub": "ชาไทย · ชาเขียวนม",
+    "p": 30
+   },
+   {
+    "n": "Lemon tea · lemon soda · orange juice",
+    "p": 25
+   },
+   {
+    "n": "Longan juice",
+    "sub": "น้ำลำไย",
+    "p": 30
+   },
+   {
+    "n": "Coconut",
+    "sub": "มะพร้าว",
+    "p": 50
+   },
+   {
+    "n": "Water (small / large) · ice",
+    "p": "15 / 30 · 20"
+   },
+   {
+    "n": "Soda",
+    "p": 20
+   }
+  ]
+ },
+ {
+  "id": "beer",
+  "name": {
+   "en": "Beer & spirits",
+   "th": "เบียร์และเหล้า",
+   "ms": "Bir & minuman keras"
+  },
+  "items": [
+   {
+    "n": "Leo · Chang",
+    "p": 80
+   },
+   {
+    "n": "Singha",
+    "p": 90
+   },
+   {
+    "n": "Heineken",
+    "p": 100
+   },
+   {
+    "n": "Hoegaarden",
+    "p": 150
+   },
+   {
+    "n": "Soju",
+    "p": 120
+   },
+   {
+    "n": "Hong Thong (small / large)",
+    "p": "250 / 450"
+   },
+   {
+    "n": "Regency (small / large)",
+    "p": "500 / 750"
+   }
+  ]
+ }
+];
+
+</script>
+<script>
+/* i18n.js */
+/* Mookata Paeyim — traducciones (el inglés está en el HTML) */
+(function () {
+  var add = window.WPM.addStrings;
+  add("en", {
+  "demo.banner": "Website concept by WebsProMakers for Mookata Paeyim · Draft",
+  "demo.mapNote": "Real location of Mookata Paeyim.",
+  "demo.samplePrices": "Prices in Thai baht, from the Paeyim menu on Google (Nov 2026). “Ask us” = price not on the photographed menu.",
+  "m.msg": "Hi Paeyim! Table for 6 tonight at 19:00, please. We'd like 2 Double Pork Sets with tom yum broth."
+});
+  add("th", {
+  "m.msg": "สวัสดีค่ะ ขอจองโต๊ะ 6 ท่าน คืนนี้ 19:00 น. สั่งชุดหมูคู่ 2 ชุด น้ำซุปต้มยำค่ะ",
+  "m.meta": "หมูกระทะแป๊ะยิ้ม หาดใหญ่ – ชุดหมูกระทะและสุกี้ เริ่ม 189 บาท",
+  "m.metaDesc": "หมูกระทะและสุกี้ ถนนประชาธิปัตย์ หาดใหญ่ ชุดหมูกระทะเริ่ม 189 บาท น้ำซุปต้มยำ เนื้อพรีเมียม และอาหารทะเล มีบูธ ห้องส่วนตัว แอร์เย็น เปิด 16:00 น.",
+  "m.3": "ชุดหมูกระทะ",
+  "m.4": "เมนู",
+  "m.5": "วิธีกิน",
+  "m.6": "จองโต๊ะ",
+  "m.7": "ที่ตั้งร้าน",
+  "m.cta": "จองโต๊ะ",
+  "m.9": "หมูกระทะและสุกี้ · ถนนประชาธิปัตย์ · หาดใหญ่",
+  "m.10": "ย่างด้านบน ต้มยำด้านล่าง",
+  "m.11": "หมูกระทะและสุกี้ในกระทะเดียว ชุดหมูเริ่ม 189 บาท เมนูมีรูปสองภาษา และแอร์เย็น ระบายควันดี เสื้อไม่ติดกลิ่น",
+  "m.12": "ดูชุดหมูกระทะ",
+  "m.13": "จองผ่าน LINE",
+  "m.14": "4.7 บน Google · 192 รีวิว",
+  "m.15": "ทุกวัน 16:00 น. เป็นต้นไป",
+  "m.16": "ชุดเริ่ม ฿189",
+  "m.17": "บูธและห้องส่วนตัว",
+  "m.18": "แอร์เย็น ระบายควันดี",
+  "m.19": "ชุดหมูกระทะ",
+  "m.20": "เลือกชุด เราจัดเตาให้",
+  "m.21": "ทุกชุดมาพร้อมน้ำซุปใส เปลี่ยนเป็นต้มยำ +50 บาท",
+  "m.22": "ชุดเริ่มต้น หมูพร้อมน้ำซุปและผัก",
+  "m.23": "หมูจานใหญ่สำหรับทั้งโต๊ะ",
+  "m.24": "ชุดที่ขาประจำแนะนำ",
+  "m.25": "มาพร้อมเทียน แจ้งชื่อตอนจอง",
+  "m.26": "ไม่แน่ใจว่าสั่งเท่าไหร่ดี ถามพนักงานได้เลย",
+  "m.27": "มาครั้งแรก?",
+  "m.28": "กินหมูกระทะยังไง",
+  "m.29": "1. เตามาร้อน ๆ",
+  "m.30": "1. เตามาร้อน ๆ",
+  "m.31": "โดมตรงกลางไว้ย่าง ร่องรอบ ๆ ใส่น้ำซุป",
+  "m.32": "2. ย่างและต้ม",
+  "m.33": "2. ย่างและต้ม",
+  "m.34": "เนื้อย่างบนโดม ผัก เส้น และไข่ลงน้ำซุป",
+  "m.35": "3. เติมแล้วกินต่อ",
+  "m.36": "3. เติมแล้วกินต่อ",
+  "m.37": "น้ำซุปหมดขอเติมได้ สั่งเพิ่มได้ตลอด",
+  "m.38": "เมนู",
+  "m.39": "ชุด อาหารตามสั่ง และเครื่องดื่ม",
+  "m.40": "หมู เนื้อออสเตรเลีย ไก่ และอาหารทะเล",
+  "m.41": "ร้านของเรา",
+  "m.42": "โคมไฟด้านนอก แอร์เย็นด้านใน",
+  "m.43": "นั่งใต้โคมไฟลานด้านนอก หรือในห้องแอร์ที่มีบูธ งานวันเกิดและกลุ่มใหญ่มีห้องส่วนตัว ประมาณ 18:00 น. คนเต็ม จองผ่าน LINE ได้",
+  "m.44": "พนักงานพูดภาษาอังกฤษและจีนได้",
+  "m.45": "สั่งกลับบ้านและเดลิเวอรี",
+  "m.46": "LGBTQ+ friendly",
+  "m.47": "จองผ่าน LINE",
+  "m.48": "ห้องอาหาร",
+  "m.49": "เตาหมูกระทะ",
+  "m.50": "ชุดวันเกิด",
+  "m.51": "แกลเลอรี",
+  "m.52": "บนโต๊ะ",
+  "m.53": "โต๊ะเต็ม",
+  "m.54": "กุ้ง",
+  "m.55": "ยำแซลมอน",
+  "m.56": "เส้น",
+  "m.57": "เฟรนช์ฟรายส์",
+  "m.58": "ยำ",
+  "m.59": "ไอศกรีม",
+  "m.60": "จานหมู",
+  "m.61": "ชุดบนโต๊ะ",
+  "m.62": "กระทะและถาด",
+  "m.63": "ภาพจากลูกค้าและเจ้าของร้านบน Google Maps",
+  "m.64": "รีวิว",
+  "m.65": "192 รีวิวบน Google",
+  "m.66": "จาก 5",
+  "m.67": "จองโต๊ะ",
+  "m.68": "โต๊ะพร้อม ชุดพร้อม เมื่อคุณมาถึง",
+  "m.69": "จองบูธหรือห้องส่วนตัว เลือกชุดไว้ก่อน เรายืนยันทาง LINE หรือโทรศัพท์",
+  "m.70": "ห้องอาหาร",
+  "m.71": "โทรศัพท์ / LINE ID",
+  "m.72": "ที่นั่ง",
+  "m.73": "ห้องแอร์",
+  "m.74": "บูธ",
+  "m.75": "ลานด้านนอก",
+  "m.76": "ห้องส่วนตัว",
+  "m.77": "น้ำซุป",
+  "m.78": "น้ำใส",
+  "m.79": "ต้มยำ (+50)",
+  "m.80": "ชุดหมูคู่ 2 ชุด วันเกิดน้องพลอย…",
+  "m.81": "ส่งคำขอจองโต๊ะ",
+  "m.82": "LINE",
+  "m.83": "ที่ตั้งร้าน",
+  "m.84": "144/9 ถนนประชาธิปัตย์",
+  "m.85": "ทุกวัน",
+  "m.86": "16:00 น. เป็นต้นไป",
+  "m.87": "คนเยอะสุด",
+  "m.88": "ตั้งแต่ 18:00 น.",
+  "m.89": "มาก่อน 18:00 น. หรือจองไว้ จะได้ไม่ต้องรอ",
+  "m.90": "ติดต่อ",
+  "m.91": "หมูกระทะและสุกี้ หาดใหญ่",
+  "demo.banner": "ตัวอย่างเว็บไซต์โดย WebsProMakers สำหรับ หมูกระทะแป๊ะยิ้ม · ฉบับร่าง",
+  "demo.mapNote": "ตำแหน่งจริงของร้าน หมูกระทะแป๊ะยิ้ม",
+  "demo.samplePrices": "ราคาเป็นเงินบาท จากเมนูของร้านบน Google (พ.ย. 2026) “สอบถาม” = ไม่มีราคาในภาพเมนู"
+});
+  add("ms", {
+  "m.msg": "Hai Paeyim! Meja untuk 6 orang malam ini pukul 19:00. Kami nak 2 Double Pork Set dengan sup tom yam.",
+  "m.meta": "Mookata Paeyim Hat Yai – Set BBQ Thai & hotpot dari 189 baht",
+  "m.metaDesc": "Mookata dan hotpot di Jalan Prachathipat, Hat Yai. Set BBQ dari 189 baht, sup tom yam, daging premium dan makanan laut. Gerai, bilik peribadi dan penghawa dingin kuat. Buka 16:00.",
+  "m.3": "Set",
+  "m.4": "Menu",
+  "m.5": "Cara makan",
+  "m.6": "Tempah",
+  "m.7": "Lokasi",
+  "m.cta": "Tempah meja",
+  "m.9": "Mookata & hotpot · Jalan Prachathipat · Hat Yai",
+  "m.10": "Panggang di atas. Tom yam di bawah.",
+  "m.11": "BBQ Thai dan hotpot dalam satu kuali. Set daging dari 189 baht, menu bergambar dwibahasa dan penghawa dingin yang jauhkan bau asap dari baju.",
+  "m.12": "Lihat set",
+  "m.13": "Tempah di LINE",
+  "m.14": "4.7 di Google · 192 ulasan",
+  "m.15": "Setiap hari dari 16:00",
+  "m.16": "Set dari ฿189",
+  "m.17": "Gerai & bilik peribadi",
+  "m.18": "Penghawa dingin kuat, pengudaraan baik",
+  "m.19": "Set",
+  "m.20": "Pilih set, kami bawa api",
+  "m.21": "Setiap set dengan sup jernih. Tukar ke tom yam +50 baht.",
+  "m.22": "Set asas, daging dengan sup dan sayur.",
+  "m.23": "Pinggan daging lebih besar untuk meja.",
+  "m.24": "Set yang disyorkan pelanggan tetap.",
+  "m.25": "Dengan lilin. Beritahu nama semasa tempah.",
+  "m.26": "Tak pasti berapa nak pesan? Tanya staf set yang sesuai.",
+  "m.27": "Kali pertama?",
+  "m.28": "Cara makan mookata",
+  "m.29": "1. Kuali tiba panas",
+  "m.30": "1. Kuali tiba panas",
+  "m.31": "Kubah di tengah untuk panggang, parit sup di sekeliling.",
+  "m.32": "2. Panggang dan rebus",
+  "m.33": "2. Panggang dan rebus",
+  "m.34": "Daging atas kubah; sayur, mi dan telur dalam sup.",
+  "m.35": "3. Tambah dan ulang",
+  "m.36": "3. Tambah dan ulang",
+  "m.37": "Minta sup lagi bila kurang. Tambah pinggan à la carte bila-bila masa.",
+  "m.38": "Menu",
+  "m.39": "Set, à la carte dan minuman",
+  "m.40": "Daging, daging lembu Australia, ayam dan makanan laut.",
+  "m.41": "Kedai kami",
+  "m.42": "Tanglung di luar, sejuk di dalam",
+  "m.43": "Makan di bawah tanglung di laman atau dalam bilik berhawa dingin dengan gerai. Untuk hari jadi dan kumpulan besar ada bilik peribadi. Penuh sekitar 18:00: tempah di LINE.",
+  "m.44": "Staf boleh berbahasa Inggeris dan Mandarin",
+  "m.45": "Bungkus dan penghantaran",
+  "m.46": "Mesra LGBTQ+",
+  "m.47": "Tempah di LINE",
+  "m.48": "Ruang makan",
+  "m.49": "Pemanggang",
+  "m.50": "Set hari jadi",
+  "m.51": "Galeri",
+  "m.52": "Di meja",
+  "m.53": "Meja penuh",
+  "m.54": "Udang",
+  "m.55": "Yam salmon",
+  "m.56": "Mi",
+  "m.57": "Kentang goreng",
+  "m.58": "Salad pedas",
+  "m.59": "Aiskrim",
+  "m.60": "Pinggan daging",
+  "m.61": "Set di meja",
+  "m.62": "Kuali dan dulang",
+  "m.63": "Foto: pelanggan dan pemilik di Google Maps.",
+  "m.64": "Ulasan",
+  "m.65": "192 ulasan di Google",
+  "m.66": "daripada 5",
+  "m.67": "Tempah",
+  "m.68": "Meja dan set siap bila anda tiba",
+  "m.69": "Tempah gerai atau bilik peribadi dan pilih set awal. Kami sahkan di LINE atau telefon.",
+  "m.70": "Ruang makan",
+  "m.71": "Telefon / ID LINE",
+  "m.72": "Tempat duduk",
+  "m.73": "Bilik berhawa dingin",
+  "m.74": "Gerai",
+  "m.75": "Laman",
+  "m.76": "Bilik peribadi",
+  "m.77": "Sup",
+  "m.78": "Jernih",
+  "m.79": "Tom yam (+50)",
+  "m.80": "2 Double Pork Set, hari jadi Ploy…",
+  "m.81": "Minta tempahan meja",
+  "m.82": "LINE",
+  "m.83": "Lokasi",
+  "m.84": "144/9 Jalan Prachathipat",
+  "m.85": "Setiap hari",
+  "m.86": "Dari 16:00",
+  "m.87": "Paling sibuk",
+  "m.88": "Dari 18:00",
+  "m.89": "Datang sebelum 18:00 atau tempah untuk elak menunggu.",
+  "m.90": "Hubungi",
+  "m.91": "Mookata BBQ & hotpot, Hat Yai.",
+  "demo.banner": "Konsep laman web oleh WebsProMakers untuk Mookata Paeyim · Draf",
+  "demo.mapNote": "Lokasi sebenar Mookata Paeyim.",
+  "demo.samplePrices": "Harga dalam baht Thai, daripada menu Paeyim di Google (Nov 2026). “Tanya kami” = harga tiada dalam gambar menu."
+});
+})();
+
+</script>
+<script>
+/* page.js */
+/* Dibuja la carta (datos en site-data.js) */
+(function () {
+  var root = document.getElementById("menu-root");
+  window.DEMO.onRender(function () { window.SITE.renderTabs(root, window.SITE_MENU, window.SITE_TAGS); });
+})();
+
+</script>
+</body>
+</html>

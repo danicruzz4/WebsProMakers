@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="b.meta">Blackbridge Halal Steakhouse Hat Yai – Wagyu, Black Angus &amp; Indian | Website concept</title>
+  <meta name="description" data-i18n-content="b.metaDesc" content="Halal steakhouse on Rajyindee Soi 3, Hat Yai: Wagyu and Black Angus steaks, burgers, pizza and Indian dishes. Full menu with prices, table booking for groups, free parking.">
+  <meta name="theme-color" content="#17120e">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Oswald:wght@500;600&family=Lato:wght@400;700&family=Noto+Sans+Thai:wght@400;600&display=swap">
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Base común de las demos (banner, modal, idiomas, formularios)
+   El estilo propio de cada demo está en /demos/<demo>/style.css
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+.icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+img.is-missing { visibility: hidden; }
+.ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--ph1, #c9b79c), var(--ph2, #7d6b55)); }
+.ph img { width: 100%; height: 100%; object-fit: cover; position: relative; }
+
+/* Demo banner */
+.demo-banner { position: relative; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding: 8px 16px; background: #0e1311; color: #e9efe9; font: 500 13px/1.4 "Inter", system-ui, sans-serif; text-align: center; }
+.demo-banner a { color: #a8d5b9; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.demo-banner a:hover { text-decoration: underline; }
+.demo-banner svg { width: 18px; height: 18px; flex: none; }
+
+/* Language switcher (shared markup) */
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; opacity: .9; }
+.lang-btn .icon { width: 17px; height: 17px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; background: #fff; color: #111; border-radius: 12px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .06); z-index: 150; font-family: "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; }
+.lang-menu button { width: 100%; text-align: left; padding: 10px 12px; border: 0; background: none; border-radius: 8px; cursor: pointer; font-size: 15px; display: flex; justify-content: space-between; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #f2efe9; }
+.lang-menu button[aria-checked="true"] { font-weight: 700; }
+.lang-menu button[aria-checked="true"]::after { content: "✓"; }
+
+/* Forms (shared behaviour; each demo themes them) */
+.d-field { display: flex; flex-direction: column; gap: 6px; }
+.d-field label { font-size: 14px; font-weight: 600; }
+.d-field input, .d-field select, .d-field textarea { width: 100%; min-height: 48px; padding: 11px 13px; font-size: 16px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .18); background: #fff; color: #111; }
+.d-field textarea { min-height: 100px; resize: vertical; }
+.d-field [aria-invalid="true"] { border-color: #c0392b !important; background: #fff7f6; }
+.field-error { font-size: 13px; color: #c0392b; font-weight: 500; }
+.field-error:empty { display: none; }
+.d-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.d-grid .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .d-grid { grid-template-columns: 1fr; } }
+
+/* Demo modal */
+.d-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 18px; background: rgba(10, 12, 11, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+.d-modal.is-open { opacity: 1; }
+.d-modal-card { width: min(480px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #fff; color: #111; border-radius: 20px; padding: 26px; font: 15px/1.55 "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .5); transform: translateY(12px); transition: transform .3s; }
+.d-modal.is-open .d-modal-card { transform: none; }
+.d-modal-card h2 { font: 800 22px/1.2 "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -.01em; display: flex; gap: 10px; align-items: center; }
+.d-modal-card h2 span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #e3f0e8; color: #1d4b3a; letter-spacing: 0; }
+.d-modal-card p { margin-top: 10px; color: #444; }
+.d-modal-msg { margin-top: 14px; background: #dcf8c6; border-radius: 12px 0 12px 12px; padding: 12px 14px; white-space: pre-line; font-size: 14.5px; color: #111; }
+.d-modal-msg.plain { background: #f3f1ec; border-radius: 12px; }
+.d-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #eee; align-items: center; }
+.d-modal-actions small { flex: 1 1 100%; color: #666; font-size: 13px; }
+.d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 1px solid transparent; background: #1d4b3a; color: #fff; }
+.d-btn--ghost { background: transparent; color: #111; border-color: #ccc; }
+
+/* Lightbox */
+.d-lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0, 0, 0, .9); display: grid; place-items: center; padding: 24px; }
+.d-lightbox img { max-height: 86vh; max-width: 100%; border-radius: 8px; object-fit: contain; }
+.d-lightbox button { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: #fff; font-size: 24px; cursor: pointer; }
+
+/* Floating WhatsApp (demo) */
+.d-wa { position: fixed; right: 18px; bottom: 18px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #1fa855; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 30px -8px rgba(31, 168, 85, .7); transition: transform .25s; }
+.d-wa:hover { transform: scale(1.07); }
+.d-wa svg { width: 30px; height: 30px; }
+
+/* Toast */
+.wpm-toast { position: fixed; left: 50%; bottom: 24px; z-index: 500; transform: translate(-50%, 160%); background: #111; color: #fff; padding: 13px 18px; border-radius: 12px; font: 15px/1.4 "Inter", system-ui, sans-serif; max-width: calc(100% - 32px); transition: transform .35s; text-align: center; }
+.wpm-toast.is-on { transform: translate(-50%, 0); }
+
+/* Mobile nav helper */
+.d-burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid currentColor; background: transparent; cursor: pointer; place-items: center; }
+.d-burger span, .d-burger span::before, .d-burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ""; transition: transform .25s, background .25s; }
+.d-burger span::before { position: absolute; top: -6px; }
+.d-burger span::after { position: absolute; top: 6px; }
+.nav-open .d-burger span { background: transparent; }
+.nav-open .d-burger span::before { transform: translateY(6px) rotate(45deg); }
+.nav-open .d-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Reveal */
+.js-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js-ready [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Maqueta común de las webs de Hat Yai
+   Cada web cambia colores y tipografías en su style.css (bloque :root)
+   ========================================================================== */
+:root {
+  --bg: #f6f1e8; --bg2: #ece5d8; --card: #fff; --ink: #1d1d1d; --muted: #5d5a55; --line: rgba(0, 0, 0, .12);
+  --accent: #c4552d; --accent-ink: #fff; --accent2: #2e3f96; --hero-ink: #fff;
+  --f-display: Georgia, "Noto Serif Thai", serif; --f-body: system-ui, "Noto Sans Thai", "Noto Sans SC", sans-serif;
+  --radius: 14px; --ph1: #c9b79c; --ph2: #7d6b55; --hd-h: 74px;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--f-body); }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1.08; }
+[lang="th"] body, html[data-lang="th"] body { line-height: 1.75; }
+html[data-lang="th"] h1, html[data-lang="th"] h2, html[data-lang="th"] h3 { line-height: 1.3; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--btn-radius, 999px); background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border: 1px solid var(--accent); cursor: pointer; transition: transform .25s, filter .25s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn--line { background: transparent; border-color: currentColor; color: inherit; }
+.btn--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.btn--lineapp { background: #06c755; border-color: #06c755; color: #fff; }
+.btn svg { width: 20px; height: 20px; }
+.kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+html[data-lang="th"] .kicker, html[data-lang="zh"] .kicker { letter-spacing: .04em; }
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section h2 { font-size: clamp(34px, 5vw, 58px); margin-top: 12px; }
+.lead { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 40em; }
+.alt { background: var(--bg2); }
+
+/* header */
+.hd { position: sticky; top: 0; z-index: 100; transition: background .3s, box-shadow .3s; color: var(--hd-ink, var(--hero-ink)); }
+.hd.is-scrolled { background: var(--hd-bg, var(--bg)); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.hd-in { display: flex; align-items: center; gap: 20px; height: var(--hd-h); }
+.logo { font-family: var(--f-display); font-size: 28px; font-weight: 600; text-decoration: none; white-space: nowrap; line-height: 1; }
+.logo small { display: block; font-family: var(--f-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; margin-top: 4px; font-weight: 500; }
+.hd nav { margin-left: auto; }
+.hd nav ul { display: flex; gap: 24px; }
+.hd nav a { text-decoration: none; font-size: 15px; opacity: .85; }
+.hd nav a:hover { opacity: 1; }
+.hd .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.hd .lang-btn { color: inherit; }
+
+/* hero */
+.hero { position: relative; margin-top: calc(-1 * var(--hd-h)); min-height: min(92vh, 820px); display: grid; align-items: end; padding: calc(var(--hd-h) + 60px) 0 64px; isolation: isolate; color: var(--hero-ink); }
+.hero > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-shade, linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, rgba(0,0,0,.8))); }
+.hero h1 { font-size: clamp(46px, 8vw, 104px); max-width: 11em; margin-top: 14px; }
+.hero p.sub { font-size: clamp(17px, 1.6vw, 20px); max-width: 34em; margin-top: 18px; opacity: .92; }
+.hero .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero .kicker { color: var(--hero-kicker, #fff); opacity: .9; }
+.rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; }
+.rating .stars { color: #f6c343; letter-spacing: 2px; }
+.strip { border-bottom: 1px solid var(--line); background: var(--strip-bg, var(--bg)); }
+.strip ul { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; padding: 20px 0; color: var(--muted); font-size: 15px; }
+.strip li { display: flex; align-items: center; gap: 10px; }
+.strip svg { color: var(--accent); }
+
+/* about / split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 84px); align-items: center; }
+.split p { color: var(--muted); margin-top: 18px; font-size: 17px; }
+.ticks { margin-top: 24px; display: grid; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; }
+.ticks svg { color: var(--accent); margin-top: 2px; }
+.pics { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; aspect-ratio: 1/1; }
+.pics .ph:first-child { grid-row: span 2; }
+.pics .ph { border-radius: var(--radius); }
+
+/* highlights (cards) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 36px; }
+.card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.card .ph { aspect-ratio: 4/3; }
+.card .c-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-size: 21px; }
+.card p { color: var(--muted); font-size: 14.5px; }
+.card .price { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--accent); font-size: 18px; }
+
+/* menu / price list */
+.menu-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.menu-head p { color: var(--muted); max-width: 30em; }
+.menu-head a { color: inherit; }
+.m-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; margin-bottom: 18px; }
+.m-tabs::-webkit-scrollbar { display: none; }
+.m-tabs button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 15px; cursor: pointer; min-height: 42px; }
+.m-tabs button[aria-selected="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.m-intro { color: var(--muted); margin-bottom: 14px; }
+.m-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 44px; }
+.m-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.m-item.no-photo { grid-template-columns: 1fr auto; }
+.m-photo { width: 84px; height: 84px; border-radius: 12px; }
+.m-text h4 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.m-text small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.m-text p { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+.m-tag { font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--tag-bg, rgba(0,0,0,.07)); color: var(--accent); letter-spacing: .02em; }
+.m-price { font-family: var(--f-display); font-size: 21px; color: var(--accent); white-space: nowrap; align-self: start; padding-top: 2px; }
+.m-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+.p-table { display: grid; background: var(--card); border-radius: var(--radius); padding: 6px 20px; box-shadow: 0 1px 0 var(--line); }
+.p-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 84px); gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.p-row:last-child { border-bottom: 0; }
+.p-head { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 0 8px; }
+.p-head span { text-align: right; }
+.p-name h4 { font-size: 19px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.p-name small { color: var(--muted); font-size: 13px; }
+.p-name p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.p-cell { text-align: right; font-weight: 700; color: var(--accent); font-size: 17px; }
+.note-box { margin-top: 22px; padding: 16px 18px; border-radius: var(--radius); background: var(--card); border-left: 4px solid var(--accent); color: var(--muted); font-size: 15px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 10px; margin-top: 34px; }
+.gallery .ph { border-radius: 10px; cursor: zoom-in; }
+.gallery .ph.wide { grid-column: span 2; }
+.gallery .ph.tall { grid-row: span 2; }
+.g-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* reviews */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 34px; }
+.review { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 0 var(--line); }
+.review .stars { color: #f0b429; letter-spacing: 2px; }
+.review blockquote { margin: 10px 0 0; font-family: var(--f-display); font-size: 21px; line-height: 1.35; }
+.review cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); font-size: 14px; }
+.score { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
+.score b { font-family: var(--f-display); font-size: 64px; line-height: 1; color: var(--accent); }
+.score span { color: var(--muted); }
+
+/* booking */
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+.book-side p { color: var(--muted); margin-top: 16px; }
+.book-side .ph { margin-top: 28px; aspect-ratio: 4/3; border-radius: var(--radius); }
+.book form { background: var(--card); color: #1d1d1d; padding: clamp(22px, 4vw, 38px); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 60px -40px rgba(0,0,0,.45); }
+.book .acts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+
+/* steps (cómo llegar / cómo funciona) */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; counter-reset: st; }
+.step { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.step .ph { aspect-ratio: 4/3; }
+.step div.s-body { padding: 18px; }
+.step h3 { font-size: 20px; display: flex; gap: 10px; align-items: center; }
+.step h3::before { counter-increment: st; content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body); flex: none; }
+.step p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 5vw, 70px); }
+.hours { margin-top: 24px; }
+.hours div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.hours b { font-weight: 600; white-space: nowrap; }
+.visit small { color: var(--muted); display: block; margin-top: 12px; }
+.visit h3 { font-size: 24px; margin-top: 30px; }
+.visit .line { display: flex; gap: 10px; align-items: center; color: var(--muted); margin-top: 10px; }
+.visit .line a { color: var(--ink); }
+.visit .line svg { color: var(--accent); }
+.map { border-radius: var(--radius); overflow: hidden; min-height: 400px; background: var(--bg2); position: relative; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* footer */
+.ft { border-top: 1px solid var(--line); padding: 36px 0 90px; color: var(--muted); font-size: 14px; }
+.ft-in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.social { display: flex; gap: 10px; }
+.social a { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.social svg { width: 18px; height: 18px; }
+.d-line { position: fixed; right: 18px; bottom: 86px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #06c755; color: #fff; display: grid; place-items: center; cursor: pointer; font: 800 13px/1 system-ui, sans-serif; box-shadow: 0 12px 30px -8px rgba(6, 199, 85, .7); }
+
+@media (max-width: 900px) {
+  .d-burger { display: grid; }
+  .hd nav { position: fixed; inset: 0 0 0 auto; width: min(320px, 85vw); background: var(--bg); color: var(--ink); padding: 100px 28px 28px; transform: translateX(100%); transition: transform .3s; z-index: -1; }
+  .nav-open .hd nav { transform: none; box-shadow: -20px 0 60px rgba(0, 0, 0, .35); }
+  .hd nav ul { flex-direction: column; gap: 4px; }
+  .hd nav a { display: block; font-size: 22px; padding: 12px 0; font-family: var(--f-display); }
+  .hd .btn.hide-m { display: none; }
+  .split, .book, .visit { grid-template-columns: 1fr; }
+  .m-list { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .m-item { grid-template-columns: 70px 1fr; }
+  .m-photo { width: 70px; height: 70px; }
+  .m-item .m-price { grid-column: 2; justify-self: start; font-size: 19px; }
+  .m-item.no-photo .m-price { grid-column: auto; justify-self: end; }
+  .logo { font-size: 23px; }
+  .lang-btn { padding: 0 9px; }
+  .hero .acts .btn { flex: 1 1 100%; }
+  .p-table { padding: 4px 14px; }
+  .p-row { grid-template-columns: 1fr 1fr 1fr; }
+  .p-row .p-name { grid-column: 1 / -1; }
+  .p-head { display: none; }
+  .p-cell { text-align: left; font-size: 16px; }
+  .p-cell::before { content: attr(data-col); display: block; font: 500 11px var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .gallery .ph.wide { grid-column: span 2; }
+}
+.review { margin: 0; }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .card h3 { font-size: 17px; } .card .c-body { padding: 12px; } .card p { font-size: 13.5px; } }
+
+</style>
+  <style>
+/* BLACKBRIDGE — saloon: negro, cuero marrón, latón */
+:root { --bg: #17120e; --bg2: #211a14; --card: #2a2119; --ink: #f2e6d4; --muted: #c2ae94; --line: rgba(242,230,212,.14);
+  --accent: #c8913f; --accent-ink: #17120e; --accent2: #8a4b2a; --hd-bg: rgba(23,18,14,.95);
+  --f-display: "Oswald", "Noto Sans Thai", Impact, sans-serif; --f-body: "Lato", "Noto Sans Thai", system-ui, sans-serif;
+  --radius: 6px; --btn-radius: 4px; --ph1: #5a3a22; --ph2: #17120e; --tag-bg: rgba(200,145,63,.18);
+  --hero-shade: linear-gradient(180deg, rgba(23,18,14,.6), rgba(23,18,14,.25) 40%, rgba(23,18,14,.95)); }
+.hd.is-scrolled { color: var(--ink); }
+.logo { font-family: "Rye", serif; font-weight: 400; letter-spacing: .04em; font-size: 26px; }
+.hero h1 { text-transform: uppercase; letter-spacing: .01em; }
+html[data-lang="th"] .hero h1 { text-transform: none; }
+.section h2 { text-transform: uppercase; }
+html[data-lang="th"] .section h2 { text-transform: none; }
+.kicker { color: var(--accent); }
+.m-tabs button { background: transparent; color: var(--muted); }
+.m-tabs button[aria-selected="true"] { background: var(--accent); color: #17120e; border-color: var(--accent); }
+.book form { background: #f2e6d4; }
+.map iframe { filter: sepia(.35) contrast(.95); }
+.social a, .visit .line a { color: var(--ink); }
+.split .hours { background: var(--card); padding: 4px 18px; border-radius: var(--radius); }
+
+</style>
+</head>
+<body>
+<div class="demo-banner"><span data-i18n="demo.banner">Website concept by WebsProMakers for Blackbridge Halal Steakhouse · Draft</span><a href="https://webspromakers.pages.dev/#work"><svg class="icon" aria-hidden="true"><use href="#d-back"/></svg><span data-i18n="demo.back">Back to WebsProMakers</span></a></div>
+<header class="hd" data-demo-header>
+  <div class="wrap hd-in">
+    <a class="logo" href="#top">BLACKBRIDGE<small>Halal Steakhouse · Hat Yai</small></a>
+    <nav data-demo-nav aria-label="Main"><ul>
+      <li><a href="#menu" data-i18n="b.3">Menu</a></li>
+      <li><a href="#steaks" data-i18n="b.4">Steaks</a></li>
+      <li><a href="#groups" data-i18n="b.5">Groups</a></li>
+      <li><a href="#book" data-i18n="b.6">Book</a></li>
+      <li><a href="#visit" data-i18n="b.7">Find us</a></li>
+    </ul></nav>
+    <div class="lang" data-lang-switch><button class="lang-btn" type="button" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-lang-current>EN</span></button></div>
+    <a class="btn hide-m" href="#book" data-i18n="b.cta">Book a table</a>
+    <button class="d-burger" type="button" aria-expanded="false" data-i18n-aria="demo.menu" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="ph"><img data-photo="room" data-w="1800" alt="" loading="eager"></div>
+    <div class="wrap">
+      <p class="kicker" data-i18n="b.9">100% halal · Rajyindee Soi 3 · Hat Yai</p>
+      <h1 data-i18n="b.10">Wagyu, Black Angus and fire. Halal.</h1>
+      <p class="sub" data-i18n="b.11">A saloon-style steakhouse with antiques on the ceiling, dry-aged beef, smash burgers and an Indian kitchen. Book ahead and pre-order for your group.</p>
+      <div class="acts">
+        <a class="btn" href="#menu" data-i18n="b.12">See the menu</a>
+        <a class="btn btn--line" href="#book" data-i18n="b.13">Book & pre-order</a>
+      </div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <span data-i18n="b.14">4.6 on Google · 517 reviews</span></p>
+    </div>
+  </section>
+  <div class="strip"><ul class="wrap">
+    <li><svg class="icon" aria-hidden="true"><use href="#d-clock"/></svg><span data-i18n="b.15">Daily · 11:00 – 22:00</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="b.16">Halal kitchen</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-users"/></svg><span data-i18n="b.17">Groups & families welcome</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span data-i18n="b.18">Free parking lot</span></li>
+  </ul></div>
+  <section class="section" id="steaks">
+    <div class="wrap">
+      <p class="kicker" data-i18n="b.19">The steaks</p>
+      <h2 data-i18n="b.20">Cuts from Australia, cooked to your level</h2>
+      <p class="lead" data-i18n="b.21">Rare, medium rare, medium or medium-well: tell us how you like it. Add truffle or garlic sauce with caviar.</p>
+      <div class="cards" data-lightbox>
+        <article class="card" data-reveal><div class="ph"><img data-photo="wagyu_ribeye" data-w="600" alt="Carrara Wagyu Rib Eye 300 g"></div><div class="c-body"><h3>Carrara Wagyu Rib Eye 300 g</h3><p data-i18n="b.22">MBS 4-5. Rich marbling, soft and juicy.</p><b class="price">฿1,499</b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="steak_sliced" data-w="600" alt="Riverina Black Angus Rib Eye 400 g"></div><div class="c-body"><h3>Riverina Black Angus Rib Eye 400 g</h3><p data-i18n="b.23">MBS 3. For 1–2 people who like a deeper beef flavour.</p><b class="price">฿1,389</b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="angus_tomahawk" data-w="600" alt="Reserve Angus Picanha 250 g"></div><div class="c-body"><h3>Reserve Angus Picanha 250 g</h3><p data-i18n="b.24">Grain-fed 120 days, with its fat cap.</p><b class="price">฿720</b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="dryaged_rice" data-w="600" alt="Dry Aged Beef Rice with Picanha"></div><div class="c-body"><h3>Dry Aged Beef Rice with Picanha</h3><p data-i18n="b.25">A guest favourite: picanha slices over seasoned rice.</p><b class="price">฿399</b></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="section alt" id="menu">
+    <div class="wrap">
+      <div class="menu-head"><div><p class="kicker" data-i18n="b.26">Menu</p><h2 data-i18n="b.27">Steaks, burgers, pizza & Indian</h2></div><p data-i18n="b.28">Over 100 dishes, from a 69-baht naan to a 1,789-baht smoked short rib.</p></div>
+      <div id="menu-root" data-lightbox></div>
+      <p class="m-note" data-i18n="demo.samplePrices">Prices in Thai baht, from the Blackbridge menu on Google (Nov 2026).</p>
+    </div>
+  </section>
+  <section class="section" id="groups">
+    <div class="wrap split">
+      <div class="pics" data-reveal data-lightbox><div class="ph"><img data-photo="room2" data-w="700" data-i18n-alt="b.35" alt="Dining room"></div><div class="ph"><img data-photo="platter" data-w="500" data-i18n-alt="b.36" alt="Sharing platter"></div><div class="ph"><img data-photo="steak_set" data-w="500" data-i18n-alt="b.37" alt="Steak with sauces"></div></div>
+      <div data-reveal>
+        <p class="kicker" data-i18n="b.29">Groups & celebrations</p>
+        <h2 data-i18n="b.30">Book ahead, pre-order, eat as soon as you sit</h2>
+        <p data-i18n="b.31">Steaks take time to do well. For groups, send your order with the booking and we start the grill before you arrive. Ideal for families, friends travelling from Malaysia and birthdays.</p>
+        <ul class="ticks"><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="b.32">Kids menu and high chairs</span></li><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="b.33">Free parking lot and free Wi-Fi</span></li><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="b.34">Cards and mobile payments accepted</span></li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="section alt" id="india">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="kicker" data-i18n="b.38">Indian à la carte</p>
+        <h2 data-i18n="b.39">Naan, biryani and butter chicken next to your steak</h2>
+        <p data-i18n="b.40">Masala chai, panipuri, tandoori chicken and a mutton curry: a second kitchen most steakhouses do not have.</p>
+        <div class="hours"><div><span data-i18n="b.41">Butter chicken</span><b>฿259</b></div><div><span data-i18n="b.42">Truffle cheese naan</span><b>฿159</b></div><div><span data-i18n="b.43">Mutton biryani</span><b>฿899</b></div><div><span data-i18n="b.44">Masala chai</span><b>฿129</b></div></div>
+      </div>
+      <div class="pics" data-reveal data-lightbox><div class="ph"><img data-photo="indian_set" data-w="700" data-i18n-alt="b.45" alt="Indian dishes"></div><div class="ph"><img data-photo="curry" data-w="500" data-i18n-alt="b.46" alt="Curry"></div><div class="ph"><img data-photo="panipuri" data-w="500" data-i18n-alt="b.47" alt="Panipuri"></div></div>
+    </div>
+  </section>
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <p class="kicker" data-i18n="b.48">Gallery</p>
+      <h2 data-i18n="b.49">Inside the saloon</h2>
+      <div class="gallery" data-lightbox>
+        <div class="ph wide tall"><img data-photo="interior" data-w="900" data-i18n-alt="b.50" alt="Dining room"></div>
+        <div class="ph"><img data-photo="tomahawk" data-w="500" data-i18n-alt="b.51" alt="Tomahawk"></div>
+        <div class="ph"><img data-photo="bar" data-w="500" data-i18n-alt="b.52" alt="Bar"></div>
+        <div class="ph"><img data-photo="wagyu_pizza" data-w="500" data-i18n-alt="b.53" alt="Wagyu pizza"></div>
+        <div class="ph"><img data-photo="cutlery" data-w="500" data-i18n-alt="b.54" alt="Dollar-bill menu"></div>
+        <div class="ph wide"><img data-photo="facade" data-w="500" data-i18n-alt="b.55" alt="Front of the restaurant"></div>
+        <div class="ph"><img data-photo="burger_fries" data-w="500" data-i18n-alt="b.56" alt="Burger and fries"></div>
+        <div class="ph"><img data-photo="truffle_soup" data-w="500" data-i18n-alt="b.57" alt="Truffle soup"></div>
+        <div class="ph wide"><img data-photo="wall" data-w="500" data-i18n-alt="b.58" alt="Antique wall"></div>
+        <div class="ph wide"><img data-photo="onion_tray" data-w="500" data-i18n-alt="b.59" alt="Onion rings"></div>
+      </div>
+      <p class="g-note" data-i18n="b.60">Photos: guests and owner on Google Maps.</p>
+    </div>
+  </section>
+  <section class="section alt" id="reviews">
+    <div class="wrap">
+      <p class="kicker" data-i18n="b.61">Reviews</p>
+      <h2 data-i18n="b.62">517 reviews on Google</h2>
+      <div class="score"><b>4.6</b><span data-i18n="b.63">out of 5</span></div>
+      <div class="reviews">
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Top-tier halal Western food. The steak was unbelievably tender.”</blockquote><cite>Akemi N. · Google</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“The food only took around 15 minutes and there’s so much variety.”</blockquote><cite>Hugh E. · Google</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Muslim friendly and halal, the steak and salmon were good.”</blockquote><cite>Amirul A. R. · Google</cite></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="book">
+    <div class="wrap book">
+      <div class="book-side" data-reveal><p class="kicker" data-i18n="b.64">Book & pre-order</p><h2 data-i18n="b.65">Your table, your steak, ready on time</h2><p data-i18n="b.66">Tell us the time, the number of guests and, if you like, the dishes. We confirm by phone or WhatsApp.</p><div class="ph"><img data-photo="room" data-w="800" data-i18n-alt="b.67" alt="Dining room"></div></div>
+      <form data-demo-form data-reveal>
+        <div class="d-grid">
+          <div class="d-field"><label for="r-name" data-i18n="f.name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
+          <div class="d-field"><label for="r-phone" data-i18n="f.phone">Phone / WhatsApp</label><input id="r-phone" name="phone" type="tel" data-validate="phone" required autocomplete="tel"></div>
+          <div class="d-field"><label for="r-date" data-i18n="f.date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div class="d-field"><label for="r-time" data-i18n="f.time">Time</label><select id="r-time" name="time" required><option value="" data-i18n="f.choose">Choose…</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+          <div class="d-field"><label for="r-guests" data-i18n="f.guests">Guests</label><select id="r-guests" name="guests" required><option value="" data-i18n="f.choose">Choose…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>10+</option></select></div>
+          <div class="d-field"><label for="r-pre" data-i18n="b.68">Pre-order</label><select id="r-pre" name="pre"><option data-i18n="b.69">No, we order at the table</option><option data-i18n="b.70">Yes, steaks (see message)</option><option data-i18n="b.71">Yes, full group menu</option></select></div>
+          <div class="d-field full"><label for="r-msg" data-i18n="f.message">Message (optional)</label><textarea id="r-msg" name="message" data-i18n-ph="b.72" placeholder="Dishes, doneness, birthday, kids…"></textarea></div>
+        </div>
+        <div class="acts">
+          <button class="btn" type="submit" data-i18n="b.73">Request a table</button>
+          <button class="btn btn--wa" type="button" data-demo="wa" data-demo-msg="b.msg"><svg aria-hidden="true"><use href="#d-wa"/></svg><span data-i18n="b.74">WhatsApp</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="section alt" id="visit">
+    <div class="wrap visit">
+      <div data-reveal>
+        <p class="kicker" data-i18n="b.75">Find us</p>
+        <h2 data-i18n="b.76">52 Rajyindee Soi 3</h2>
+        <div class="hours"><div><span data-i18n="b.77">Every day</span><b>11:00 – 22:00</b></div><div><span data-i18n="b.78">Last orders</span><b>21:30</b></div></div>
+        <small data-i18n="b.79">Plenty of free parking in front of the black building.</small>
+        <h3 data-i18n="b.80">Contact</h3>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span>52 Rajyindee Soi 3, Hat Yai, Songkhla 90110</span></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="#" data-demo="call">061 951 1277</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-wa"/></svg><a href="#" data-demo="wa" data-demo-msg="b.msg">WhatsApp</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-fb"/></svg><a href="#" data-demo="social" data-demo-text="Facebook · Blackbridge Halal Steakhouse & Restaurant">Facebook · Blackbridge Halal Steakhouse & Restaurant</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg><a data-map-link="Blackbridge Halal Steakhouse & Restaurant, 52 Rajyindee Soi 3, Hat Yai" data-i18n="demo.openMaps">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <div class="map"><iframe data-map="Blackbridge Halal Steakhouse & Restaurant, 52 Rajyindee Soi 3, Hat Yai" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <small data-i18n="demo.mapNote">Real location of Blackbridge Halal Steakhouse.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span><b class="logo" style="font-size:22px">BLACKBRIDGE</b> · <span data-i18n="b.81">Halal steakhouse & restaurant, Hat Yai.</span></span>
+    <div class="social"><a href="#" data-demo="social" data-demo-text="Facebook · Blackbridge Halal Steakhouse & Restaurant" aria-label="fb"><svg class="icon" aria-hidden="true"><use href="#d-fb"/></svg></a></div>
+  </div>
+</footer>
+<button class="d-wa" type="button" data-demo="wa" data-demo-msg="b.msg" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#d-wa"/></svg></button>
+<script>
+/* assets/js/config.js */
+/* WEBSPROMAKERS — Configuración de la demo de Blackbridge Halal Steakhouse. */
+window.WPM_CONFIG = {
+  "companyName": "Blackbridge Halal Steakhouse",
+  "agencyUrl": "https://webspromakers.pages.dev",
+  "siteUrl": "https://webspromakers.pages.dev",
+  "contact": {
+    "whatsapp": "",
+    "phone": "",
+    "email": "",
+    "location": "Hat Yai, Songkhla"
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": ""
+  },
+  "forms": {
+    "web3formsAccessKey": ""
+  },
+  "analytics": {
+    "gaMeasurementId": ""
+  },
+  "map": {
+    "query": "Blackbridge Halal Steakhouse & Restaurant, 52 Rajyindee Soi 3, Hat Yai"
+  },
+  "languages": [
+    {
+      "code": "en",
+      "label": "English",
+      "short": "EN"
+    },
+    {
+      "code": "th",
+      "label": "ภาษาไทย",
+      "short": "TH"
+    },
+    {
+      "code": "ms",
+      "label": "Bahasa Melayu",
+      "short": "BM"
+    }
+  ]
+};
+
+</script>
+<script>
+/* assets/js/photos.js */
+/* Fotos de la ficha de Google Maps del negocio (nov. 2026). Pedir permiso o fotos propias antes de publicar. */
+window.WPM_PHOTOS = {
+  "interior": "g:grass-cs/AABkmLft1Yf_6e_yI6kmYmPIibLNhRcYi5ul67d4uyxkyQpzW6SSi_eyGt2HZzZLG7ld5ObFAUonDDhqmA_a8JIUvHwbfbhhebInGT6k8v1zAaSwhp3dWqwrfRTWKgVP8gNxvG42XNVM",
+  "menu_b": "g:grass-cs/AABkmLfeSUiyAIS2i1B8H8BbsiEI1bDS5_fY7aqrKS0H98QefHeLUhgKiQRO22U_Dro5_XjNhgBXJ2HA-ei_A5nPvZOO4nmPEbBWOsvTLUYM9KON19QbHORtu5f8l7P43C_n80W_Qvns1g",
+  "menu_c": "g:grass-cs/AABkmLdHd4_dq966_RM9c0vAJHdjcZIdDyNZdDke1Q6IMonRbOVhY-Q9MTn1hkPjkNpNUIHxguiPRPMz_GrJHfZcbjA6uGSYStrc57zyBrcAeiDMdHOqE35Z1Vco2ljcp5N5upoR22U",
+  "dryaged_rice": "g:grass-cs/AABkmLcFhhU2Z3cbgRo2cS_K3xC_pNPacwKQS1SCva4dzC7l39ioqsPSSbLy-sfgn42ZR-w8XjaWbHfWjuhT8P5n9PfIcj1G_ncRgo1t1jGngueQ2WSZWsCYuAAdSdoCQL5551ZbuUY",
+  "wagyu_pizza": "g:grass-cs/AABkmLf8a_7KkNOizoBfMHximAR3hHLze1U8sKavcnKfmHDpqyeAK7VUjURveHbjhUHizInb155Eg7Sqt0Ihiny9ZDcrjVmOU3qWxs6WzqRzhK5bdHTxlDBoAybGj6Z0wEVurgpq1Ywv",
+  "truffle_fettu": "g:grass-cs/AABkmLfQSlC-x86Hek3alYDinU2IYDD-GrAGxlo3TiiFXOcoza0rd0EgLd2L0sddcHDnd0i1vdoMX5WAeIMVy77hrNRpBfQaLxk5IQnRuruuX4Q5rZJKPv67Mi3d8cXW2TqG1nJ61qVR6g",
+  "carbonara_wagyu": "g:grass-cs/AABkmLfmGg5QtbOhuG-DGxgvZsiv8D-zhPVcxRtV-HFvE24megXaWBEnH8asoSJxPtMI27CX18O2mrUXkooKWl6asLr9a48oWGBetN4PzE-38YjHXlaB56h7GUuEIP2rv2pefhijZJJnKw",
+  "truffle_soup": "g:grass-cs/AABkmLdjpk0O-qSsVsXjTeiDbEJpCe2zHStXYgTVz640cayWpTA7dAtXysHUzrQVCVC37EtYPlY04XtjNcuVsJ1lIaB2okEyJbccI8SvtJwOCYhVFbv3Zt6DLkvq_Zu92SMk1QUf4I4",
+  "smoked_burger": "g:grass-cs/AABkmLfalGJZsAvtA3c4hEvCGpICYsQmtZ7P5qS1fpS6dzVP7o6HPFCIIC1SsKgnGfcUkqYRPDWgr1lz0XgNmhMTsnEvY3Ge5U0Dh53do7kdBrnXt8p23vc2Nk21gU9AJCaXi-O-ZvLzcw",
+  "panipuri": "g:grass-cs/AABkmLd4-sfhYYevYhIDy_yOHUo_LpeDLl8sTWr1KiL4BSHXz-769V0QqhKZ4xRapHaxmBCdCD1nY-oSXj93AGxTxlEc4n8ey6fWMJatN7Ka1T-VmDTCO7eKcH6nyGhO0dk_Jr7_yP4p",
+  "onion_tray": "g:grass-cs/AABkmLfGtLeSLSHaMja54oowN7tkwz2QCxhVM4wuNugm9w26uU2OyygceVCepmjdU0qYnzEoKV6MF_sThEZLWUhsIWD8U92EYQ3O6fGvNRFEIXqWddANRdUJ8jWP27LAdOsJv1perN0t",
+  "gulab": "g:grass-cs/AABkmLd208gonolCabAcbwZYMmWb_UGpx3naQpKz_bQYBl3GM16BYR6b822wGen7UlZ3GJJkWC9uOluRK9w7AdymQZgkszVDHA6uALZYoOSPE3tZyIrqL-ABD2n-BJQ8CPAjjtqb6wO98Q",
+  "tomahawk": "g:grass-cs/AABkmLcyIe5lDLDSngc0NiL2UOXtskjjPzvvU57tCZqyZA_2P7zlSMBzHVavBFcmEWSwlCsUnzNX4Uaz7YjUIflcHmYLgSHMLIHkh1CE2pbOdM0WY2nz4GtcoJ-smlyv5gEebSj6fk1F",
+  "caesar": "g:grass-cs/AABkmLeLanfSK_WjeOyB7Jy81TyiZPhTbuiE36RdxZhcKcjbM-tALktRRN5kkVp5GAE4q4TyDI6aHdmf69GH6aigw7L5a6NQlaaAmHAnlQMADriMfJA6xTg8URep91OGeeBauQiP-wP-",
+  "dirty_coffee": "g:grass-cs/AABkmLfIQxd3Qk_8njaWD3bXMt20K25LU-sPXw1SZ2MyiBzQhceVKOJkGBE_RYu1OOvdVJqdphp__o1zbPHGdXktkwabDnvoOSdWH1lfw6c-wIXMbx6Yg0Dagd2eNBmr0q3aSQkEcDaw",
+  "fries_tray": "g:grass-cs/AABkmLcQGVlME_i3JZiGOPExHELQ4XaESrMbaIeSe1MdBLJItAMrI-_5xEzEW6QTN7q8Vc3lAbsfS2SboJAQ1YL9JSKYP6dEUT0tz0-ljzJuGuZkiV84yNoIv2iFiZtvvZ2MbpPTUOSUwA",
+  "truffle_pizza": "g:grass-cs/AABkmLc5qsvksjceS4RJzav-L4Wc3l066bxlMXFADw-Ybr6UGuatd569L8CNGIPy8pwsUZvaXmP8F1xhawJzVEFT20XB32Ge4FsBjrGDaJvW6147g4Ht3D5rQ6tIkEwbnnmawVjRyypp",
+  "chicken_mamba": "g:grass-cs/AABkmLddG6-SV2lHa8RrUEqrKGVa6Hrm0WPbM5mEHC4WAGpA87Vqmi1c6s3CCOprWf9FGLShdwc6977ehaXTNN_Yq8Saxc3YWNB3BGznLU-5i9h2LGQIVfpC3eEkTIBHNDRdhjfgbxk",
+  "wagyu_ribeye": "g:grass-cs/AABkmLfn4uw9o_290pbUylb-gpmftLqKC4gGQmqs6ZK6xerYMnlGzJByNPgJzc96OrqH3a3rhbWLmPyewQUyDXcyzYMWAeS0FM1Sr8XBv2_5wkpI3EaTObgeaTuQaTUq6LNuLEWrP0lv",
+  "angus_tomahawk": "g:grass-cs/AABkmLfxPsONUu0xtea0jCWrIse4BHOLBnwx1UbDJ6hp2wYu5QgXECS8X1vie_g8wKwW6H3c1NVxVe9r65kLe0taM8JKqYaw86TkVnQjCEc0jHRhFRn4EVrfw1znpt7zmcl741bbdX3S3Q",
+  "wings_rings": "g:grass-cs/AABkmLeC3IWA93U_CzRZ4wCggqnsVJAmYHn2RepfPdWYR2MAV2VZH9COMbk2bjEkqnhNgxv2NeQQ_LAztlYKgw-MaJDo1x8dyHMoA-CRVS8CUyd7DKZtPW87etX2czXod6ay2o25k9lr",
+  "sliced_beef": "g:grass-cs/AABkmLc6Bt2zTcP-iQwnB2uRku8WJBx-5TW0ubtJpBAXjb7PKuQipoo59cvok2dZH9f7A5OIKG2xTs2IytoZ-mUcTjUFU9BWH7SXTdUUcyTtJaSL-tWM25i-Wcd7c_E5twR2SJVchKoWGlk-tUPd",
+  "room": "g:gps-cs-s/ANWiy9S7i7DABFbiK4QOlMmpSiu6BEdxeN4BCji2TSg0J0h69giKYoPI7vo17kq7GfcSp-wuGOmZi6j3FvUH51jwXKvW0jKhjqXUxe1powHUNDNMWxM8rmZadZoKWLavSLGixGC0Ko-qi4UkbiY",
+  "ribs": "g:gps-cs-s/ANWiy9T_CVxUDXcNnXjA39Ds9peTYrkhqbtPWQb4Ll5Hts-VNmcjMgCyDccpTCXXybZJnAWCovgMkr_i6bLoi6_-z2bKjKOk5139WGWQ2A8JXAKPaJZisKMG7-aCv6KH54kxLMVDFUgj",
+  "curry": "g:gps-cs-s/ANWiy9S2W87m_HQ-Sya8D9ojRFo3U2mDjentiz4n87mMzYc1wLBn1VXdZ-8lzxZT7ZGXrJovia4wuoSDxoFfML-RuquHZNTsd4XR3iYUC4U_xMJyQlEfMJVaEkkd80gBkMA9I8V1cv9NFg",
+  "room2": "g:gps-cs-s/ANWiy9QuKLaYdfRfINa_ySPUFHtTtCnJujlmCqn0XwF2vnsJFnG3JzDQSxlJrA0nPt7AVnF63-F65aWrDGK_3MwB-co2ZA-sMpJVOmN1MzGhsunJCmpbkOyICd3ldTbiRsJYClg_6B4T82ZOeUQ",
+  "indian_set": "g:gps-cs-s/ANWiy9QBMsG7ESdDbU8yxMcaiGYJ2pTDqbTiQu53Js6djPvJuVNBCk8z7HOf5UUYdLAknt02T8Bg0quOEZawsS6_iMSthbdSykhM1pA-UitX_p48sDXFP8QqLCDQdIM0Sjmi6aGRuzCOAlcD3tg",
+  "steak_sliced": "g:gps-cs-s/ANWiy9SJBtCNOGZofnYYVh7LME13-387W857PGB6zQKOON4MV18BlgJnAg194JlQIGQqr553k1XcWL1ahWdSKtpjrvkb6SYFn1a0PVfZIfkk9JMSIOam9h97ZJBISO3sd7omhIE_95Oh",
+  "burger": "g:gps-cs-s/ANWiy9SzP8gkRDQlNEU-Yw-NZu9KJ7zc2u17dvqLp9ZQ2qp_JZ4pXvFNrED1iSvnAQ7xsjPfnDN8XcFRGEQNrcBeFjhYE2AqougvAh_xbGg36ndsypa1TfJ3XBbYJnj0d7gqJ7XHQZaQDg",
+  "platter": "g:gps-cs-s/ANWiy9ShXA15IXv9ijsIoFPpQMnPBMfXqo9AgdFd5nATtG8nbDrfklvFWVjRJXcdZlAJfufiyg2Wpz9xD8y82NxO39hC6sUvNEKJx94dZK3jxyWC1SdSZ7QmZ-Wm2g5ASpQB0caS9h2e4SbOoIU",
+  "steak_set": "g:gps-cs-s/ANWiy9Tm_wx78NhfYyhSdzLQ_PjqFuRUz0o3kSwYevTg2hQd0EqYsMsYYpKxmbCTrR4iaSD5jKvpjh_laMeFOQ54E1Gi9_xThT0hLWGsvR3K90bpuxufan9TMj0jblqF8nD_r_2AmL_5AEGNfLrf",
+  "bar": "g:gps-cs-s/ANWiy9TpQgOkOYm25nj6fHhjystmdCngnsjGi9jZduvB9EhsT2XJJbSgygtzSqU37hstdCjQjx1begWIWZezPEFHbA1bMc8TWgmhx48QrGhDrR3s2_3BU_0sw1DbUcqESmz7j4kfKJA5QH9gVS2_",
+  "burger_fries": "g:gps-cs-s/ANWiy9RbLI2APJRxzvz3DYX7bzOwiSqUx74XK2ZPX3JOEnNoNKFo810j_4hJL-xpkWwj2aAnfcd32bILpND3nlFvC_EjmM16vNBY2WDDv3j919hLyJb5nGXeTSqQgwCgXSTMZI--x1AvHzsyN8qx",
+  "facade": "g:gps-cs-s/ANWiy9RMMrLKiNJAurAmPHF4o5kaFBu_BoVcFPMSlTLHlscU3fsQLLww4KpUuq4N0w4LpWi1x3uGnWOeZczV3eZTVcRLXwVEwECyFLypGtOzeqTJJdH6_Qkt3sINqMaWUWmO0BiXVa3_60Fexk8",
+  "cutlery": "g:gps-cs-s/ANWiy9RAptonDYVDxCY-Nwo49WUj5FjCPg2H0cNzq_KbgjIYqEH4lCdUsd4EeBv1FEJapVpWifINKhWt9aap2M5mGAb6JhuqH53wRGNJTRy_-owJYnhISoV1EfLPePt6_DIICY2I5Ph2",
+  "steak_dark": "g:gps-cs-s/ANWiy9SGCdePzaFOt-bcqZDWh6Jx4n5yQlwsIkYeYle0GFrFXmS4AuThtIWJGAmwHYq4qkg-UNaitoR-Dht5WOu-DJon19LntZc2z9gI9DOG_MPY1E4Ng_2qvxgfP5ydoKB7LIZuRMce",
+  "roast": "g:gps-cs-s/ANWiy9QZqZEqBG4Ujl78V8q2ncbjYOXWiis2xZJJtPuOfAgu5l0Q4SH3k2iyGmRSqJ4bfkAkN_hSb1anjGcHXStwouGcbZO8nJcjicTuRYn3h4pgwikG8hUCC2U7Jnan87eV76QXxFssltcdVKsy",
+  "wall": "g:gps-cs-s/ANWiy9Qf5WJM8aUjaNgT7vHK5hX8PEwc3lW1z2AKJoCcuYt98hR8LD73rYkC_YMeLq7FuEBsftXMpQlaioqQyjzJ75v7SzlwVRLkGned42FCg-rqZHwpEvUcmhjtD2Q2-LTNlg3S3EBO-vZOfwQ"
+};
+
+</script>
+<script>
+/* assets/js/core.js */
+/* ==========================================================================
+   WEBSPROMAKERS — CORE (idiomas, fotos, datos de contacto, validación)
+   Se usa en la web principal y en todas las demos.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CFG = window.WPM_CONFIG || {};
+  var LANGS = (CFG.languages || [{ code: "en", label: "English", short: "EN" }]);
+  var CODES = LANGS.map(function (l) { return l.code; });
+  var DEFAULT = CODES[0];
+  var STORE_KEY = "wpm-lang";
+  var HTML_LANG = { en: "en", ms: "ms", es: "es", zh: "zh-CN", th: "th" };
+
+  var dict = {};       // dict[lang][key]
+  var en = {};         // English snapshot taken from the HTML
+  var current = DEFAULT;
+
+  /* ---------- small helpers ---------- */
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function get(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o && o[k] != null ? o[k] : undefined; }, obj);
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- i18n ---------- */
+  function addStrings(lang, obj) {
+    dict[lang] = dict[lang] || {};
+    for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) dict[lang][k] = obj[k];
+  }
+  function t(key, lang) {
+    lang = lang || current;
+    var v = dict[lang] && dict[lang][key];
+    if (v == null) v = (dict.en && dict.en[key]) != null ? dict.en[key] : en[key];
+    return v == null ? key : v;
+  }
+  var ATTRS = [["data-i18n-ph", "placeholder"], ["data-i18n-aria", "aria-label"], ["data-i18n-alt", "alt"], ["data-i18n-title", "title"], ["data-i18n-content", "content"]];
+
+  function snapshot() {
+    $all("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in en)) en[k] = el.textContent.trim(); });
+    $all("[data-i18n-html]").forEach(function (el) { var k = el.getAttribute("data-i18n-html"); if (!(k in en)) en[k] = el.innerHTML.trim(); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { var k = el.getAttribute(a[0]); if (!(k in en)) en[k] = el.getAttribute(a[1]) || ""; });
+    });
+  }
+
+  function apply(lang) {
+    if (CODES.indexOf(lang) < 0) lang = DEFAULT;
+    current = lang;
+    document.documentElement.lang = HTML_LANG[lang] || lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { el.setAttribute(a[1], t(el.getAttribute(a[0]))); });
+    });
+    // Re-translate visible validation messages
+    $all("[data-err-key]").forEach(function (el) { el.textContent = t(el.getAttribute("data-err-key")); });
+    $all("[data-lang-current]").forEach(function (el) {
+      var l = LANGS.filter(function (x) { return x.code === lang; })[0];
+      el.textContent = l ? l.short : lang.toUpperCase();
+    });
+    $all("[data-lang-option]").forEach(function (el) {
+      el.setAttribute("aria-checked", el.getAttribute("data-lang-option") === lang ? "true" : "false");
+    });
+    store(STORE_KEY, lang);
+    document.dispatchEvent(new CustomEvent("wpm:lang", { detail: { lang: lang } }));
+  }
+
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && CODES.indexOf(q) >= 0) return q;
+    var s = store(STORE_KEY);
+    if (s && CODES.indexOf(s) >= 0) return s;
+    return DEFAULT;
+  }
+
+  /* ---------- language switcher ---------- */
+  function buildSwitchers() {
+    $all("[data-lang-switch]").forEach(function (box) {
+      var btn = box.querySelector("button");
+      var menu = document.createElement("ul");
+      menu.className = "lang-menu";
+      menu.setAttribute("role", "menu");
+      menu.hidden = true;
+      LANGS.forEach(function (l) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "menuitemradio");
+        b.setAttribute("data-lang-option", l.code);
+        b.setAttribute("lang", HTML_LANG[l.code] || l.code);
+        b.textContent = l.label;
+        b.addEventListener("click", function () { apply(l.code); close(); btn.focus(); });
+        li.appendChild(b); menu.appendChild(li);
+      });
+      box.appendChild(menu);
+      function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        $all(".lang-menu").forEach(function (m) { m.hidden = true; });
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) { var first = menu.querySelector('[aria-checked="true"]') || menu.querySelector("button"); first && first.focus(); }
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); btn.focus(); }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          var items = $all("button", menu), i = items.indexOf(document.activeElement);
+          if (i < 0) return;
+          e.preventDefault();
+          items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+        }
+      });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    });
+  }
+
+  /* ---------- photos ---------- */
+  function photoUrl(val, w) {
+    if (!val) return "";
+    if (val.indexOf("u:") === 0) return "https://images.unsplash.com/photo-" + val.slice(2) + "?auto=format&fit=crop&w=" + w + "&q=70";
+    if (val.indexOf("g:") === 0) return "https://lh3.googleusercontent.com/" + val.slice(2) + "=w" + w + "-k-no";
+    return val;
+  }
+  function loadPhotos(root) {
+    var P = window.WPM_PHOTOS || {};
+    $all("img[data-photo]", root).forEach(function (img) {
+      if (img.getAttribute("src")) return;
+      var val = P[img.getAttribute("data-photo")];
+      var w = parseInt(img.getAttribute("data-w") || "800", 10);
+      if (!val) { img.classList.add("is-missing"); return; }
+      img.addEventListener("error", function () { img.classList.add("is-missing"); }, { once: true });
+      img.decoding = "async";
+      if (!img.hasAttribute("loading")) img.loading = "lazy";
+      if (val.indexOf("u:") === 0 || val.indexOf("g:") === 0) img.srcset = photoUrl(val, w) + " 1x, " + photoUrl(val, Math.min(w * 2, 2400)) + " 2x";
+      img.src = photoUrl(val, w);
+    });
+  }
+
+  /* ---------- config-driven contact details ---------- */
+  function waLink(number, text) {
+    return "https://wa.me/" + String(number).replace(/[^\d]/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  function bindConfig() {
+    var c = CFG.contact || {}, s = CFG.social || {};
+    $all("[data-cfg-text]").forEach(function (el) {
+      var v = get(CFG, el.getAttribute("data-cfg-text"));
+      if (v) { el.textContent = v; el.removeAttribute("data-i18n"); el.classList.remove("is-empty"); }
+      else { el.setAttribute("data-i18n", "common.soon"); el.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-mail]").forEach(function (a) {
+      if (c.email) a.href = "mailto:" + c.email; else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-tel]").forEach(function (a) {
+      if (c.phone) a.href = "tel:" + c.phone.replace(/[^\d+]/g, ""); else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-social]").forEach(function (a) {
+      var url = s[a.getAttribute("data-social")];
+      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true;
+    });
+    $all("[data-social-group]").forEach(function (g) {
+      if (!$all("[data-social]:not([hidden])", g).length) g.classList.add("is-empty");
+    });
+    $all("[data-map]").forEach(function (f) {
+      var q = f.getAttribute("data-map") || (CFG.map && CFG.map.query) || "Langkawi";
+      f.src = "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+    });
+    $all("[data-map-link]").forEach(function (a) {
+      var q = a.getAttribute("data-map-link") || (CFG.map && CFG.map.query) || "Langkawi";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+    $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+  // WhatsApp links of the agency (main site). Demos use their own demo modal.
+  function bindWhatsApp() {
+    var num = (CFG.contact || {}).whatsapp;
+    $all("[data-wa]").forEach(function (a) {
+      function refresh() {
+        if (num) { a.href = waLink(num, t(a.getAttribute("data-wa") || "wa.default")); a.target = "_blank"; a.rel = "noopener"; }
+        else { a.href = "#contact"; a.removeAttribute("target"); }
+      }
+      refresh();
+      document.addEventListener("wpm:lang", refresh);
+      if (!num) a.addEventListener("click", function () { toast(t("toast.waSoon")); });
+    });
+  }
+
+  /* ---------- analytics (only if configured) ---------- */
+  function analytics() {
+    var id = CFG.analytics && CFG.analytics.gaMeasurementId;
+    if (!id) return;
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "wpm-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 4200);
+  }
+
+  /* ---------- form validation ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_RE = /^\+?[\d\s\-().]{7,20}$/;
+  function fieldError(field) {
+    var v = (field.value || "").trim();
+    if (field.required && !v) return field.tagName === "SELECT" ? "val.select" : "val.required";
+    if (v && field.type === "email" && !EMAIL_RE.test(v)) return "val.email";
+    if (v && field.getAttribute("data-validate") === "phone" && !PHONE_RE.test(v)) return "val.phone";
+    if (v && field.type === "number") {
+      var n = Number(v), min = field.min !== "" ? Number(field.min) : null, max = field.max !== "" ? Number(field.max) : null;
+      if (isNaN(n) || (min !== null && n < min) || (max !== null && n > max)) return "val.number";
+    }
+    if (v && field.type === "date" && field.min && v < field.min) return "val.date";
+    if (v && field.type === "date" && field.getAttribute("data-closed-days")) {
+      var wd = new Date(v + "T12:00:00").getDay();
+      if (field.getAttribute("data-closed-days").split(",").indexOf(String(wd)) >= 0) return "val.closed";
+    }
+    if (field.getAttribute("data-after")) {
+      var other = field.form && field.form.querySelector("#" + field.getAttribute("data-after"));
+      if (v && other && other.value && v <= other.value) return "val.after";
+    }
+    if (field.minLength > 0 && v && v.length < field.minLength) return "val.short";
+    return null;
+  }
+  function showError(field, key) {
+    var id = field.id + "-err", box = document.getElementById(id);
+    if (!box) {
+      box = document.createElement("p");
+      box.id = id; box.className = "field-error";
+      field.parentNode.appendChild(box);
+    }
+    if (key) {
+      box.textContent = t(key); box.setAttribute("data-err-key", key);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", id);
+    } else {
+      box.textContent = ""; box.removeAttribute("data-err-key");
+      field.removeAttribute("aria-invalid");
+    }
+  }
+  function validateForm(form) {
+    var first = null;
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (f.type === "hidden" || f.disabled || f.name === "botcheck") return;
+      var k = fieldError(f);
+      showError(f, k);
+      if (k && !first) first = f;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function liveValidate(form) {
+    form.setAttribute("novalidate", "");
+    $all("input, select, textarea", form).forEach(function (f) {
+      var ev = f.tagName === "SELECT" || f.type === "date" ? "change" : "blur";
+      f.addEventListener(ev, function () { if (f.value || f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+      f.addEventListener("input", function () { if (f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+    });
+    // Dates cannot be in the past
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    $all('input[type="date"]', form).forEach(function (d) { d.min = today.toISOString().slice(0, 10); });
+  }
+  function formData(form) {
+    var out = {};
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (!f.name || f.type === "hidden" || f.name === "botcheck") return;
+      var label = form.querySelector('label[for="' + f.id + '"]');
+      var val = f.tagName === "SELECT" && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : f.value;
+      out[f.name] = { label: label ? label.textContent.replace(/\*/g, "").trim() : f.name, value: (val || "").trim() };
+    });
+    return out;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function reveal() {
+    var els = $all("[data-reveal]");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (e) { e.classList.add("is-in"); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    snapshot();
+    bindConfig();
+    buildSwitchers();
+    bindWhatsApp();
+    loadPhotos();
+    apply(initialLang());
+    reveal();
+    analytics();
+    document.documentElement.classList.add("js-ready");
+  }
+
+  window.WPM = {
+    config: CFG, addStrings: addStrings, t: t, apply: apply, lang: function () { return current; },
+    toast: toast, validateForm: validateForm, liveValidate: liveValidate, formData: formData,
+    waLink: waLink, loadPhotos: loadPhotos, $all: $all, boot: boot
+  };
+})();
+
+</script>
+<script>
+/* assets/js/demo.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Motor común de las demos
+   - Textos comunes en 4 idiomas
+   - Modal "esto es una demo" (WhatsApp, redes, llamadas, formularios)
+   - Pestañas, filtros, galería, menú móvil
+   Cada demo registra su propio contenido con DEMO.onRender(fn)
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings, t = W.t, $all = W.$all;
+
+  add("en", {
+    "demo.banner": "Concept demo by WebsProMakers · Fictitious business",
+    "demo.back": "Back to WebsProMakers",
+    "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp",
+    "demo.title.form": "Request ready",
+    "demo.title.social": "Social media",
+    "demo.title.call": "Phone call",
+    "demo.title.email": "Email",
+    "demo.wa": "On a real website, this button opens WhatsApp with the business and this message ready to send:",
+    "demo.social": "On a real website, this icon opens the business’s social media profile.",
+    "demo.call": "On a real website, this button calls the business directly with one tap.",
+    "demo.email": "On a real website, this opens an email to the business.",
+    "demo.form": "This is a demo, so nothing has been sent. On a real website, the business would receive this request by email or WhatsApp:",
+    "demo.cta": "Would you like this for your business?",
+    "demo.ctaBtn": "Talk to WebsProMakers",
+    "demo.close": "Close",
+    "demo.menu": "Menu",
+    "demo.mapNote": "The map shows the area. This business is fictitious.",
+    "demo.samplePrices": "Sample prices for demonstration.",
+    "demo.openMaps": "Open in Google Maps",
+    "f.name": "Name", "f.phone": "Phone / WhatsApp", "f.email": "Email", "f.date": "Date", "f.time": "Time", "f.guests": "Guests",
+    "f.message": "Message (optional)", "f.checkin": "Check-in", "f.checkout": "Check-out", "f.room": "Room type", "f.choose": "Choose…",
+    "f.adults": "Adults", "f.children": "Children", "f.tour": "Tour", "f.hotel": "Hotel for pick-up (optional)",
+    "val.required": "Please fill in this field.", "val.select": "Please choose an option.", "val.email": "Please enter a valid email address.",
+    "val.phone": "Please enter a valid phone number, e.g. +60 12 345 6789.", "val.number": "Please enter a valid number.",
+    "val.date": "Please choose a date from today onwards.", "val.after": "This date must be after the first one.", "val.short": "Please write a little more."
+  });
+  add("ms", {
+    "demo.banner": "Demo konsep oleh WebsProMakers · Perniagaan rekaan",
+    "demo.back": "Kembali ke WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Permintaan sedia", "demo.title.social": "Media sosial", "demo.title.call": "Panggilan telefon", "demo.title.email": "E-mel",
+    "demo.wa": "Di laman web sebenar, butang ini membuka WhatsApp dengan perniagaan dan mesej ini sedia untuk dihantar:",
+    "demo.social": "Di laman web sebenar, ikon ini membuka profil media sosial perniagaan.",
+    "demo.call": "Di laman web sebenar, butang ini terus menghubungi perniagaan dengan satu sentuhan.",
+    "demo.email": "Di laman web sebenar, ini membuka e-mel kepada perniagaan.",
+    "demo.form": "Ini ialah demo, jadi tiada apa-apa dihantar. Di laman web sebenar, perniagaan akan menerima permintaan ini melalui e-mel atau WhatsApp:",
+    "demo.cta": "Mahukan ini untuk perniagaan anda?", "demo.ctaBtn": "Hubungi WebsProMakers", "demo.close": "Tutup", "demo.menu": "Menu",
+    "demo.mapNote": "Peta menunjukkan kawasan. Perniagaan ini rekaan.", "demo.samplePrices": "Harga contoh untuk demonstrasi.", "demo.openMaps": "Buka di Google Maps",
+    "f.name": "Nama", "f.phone": "Telefon / WhatsApp", "f.email": "E-mel", "f.date": "Tarikh", "f.time": "Masa", "f.guests": "Tetamu",
+    "f.message": "Mesej (pilihan)", "f.checkin": "Daftar masuk", "f.checkout": "Daftar keluar", "f.room": "Jenis bilik", "f.choose": "Pilih…",
+    "f.adults": "Dewasa", "f.children": "Kanak-kanak", "f.tour": "Lawatan", "f.hotel": "Hotel untuk dijemput (pilihan)",
+    "val.required": "Sila isi ruangan ini.", "val.select": "Sila pilih satu pilihan.", "val.email": "Sila masukkan alamat e-mel yang sah.",
+    "val.phone": "Sila masukkan nombor telefon yang sah, cth. +60 12 345 6789.", "val.number": "Sila masukkan nombor yang sah.",
+    "val.date": "Sila pilih tarikh mulai hari ini.", "val.after": "Tarikh ini mesti selepas tarikh pertama.", "val.short": "Sila tulis sedikit lagi."
+  });
+  add("es", {
+    "demo.banner": "Demo conceptual de WebsProMakers · Negocio ficticio",
+    "demo.back": "Volver a WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Solicitud lista", "demo.title.social": "Redes sociales", "demo.title.call": "Llamada", "demo.title.email": "Email",
+    "demo.wa": "En una web real, este botón abre WhatsApp con el negocio y este mensaje listo para enviar:",
+    "demo.social": "En una web real, este icono abre el perfil del negocio en redes sociales.",
+    "demo.call": "En una web real, este botón llama al negocio con un solo toque.",
+    "demo.email": "En una web real, esto abre un email dirigido al negocio.",
+    "demo.form": "Esto es una demo, así que no se ha enviado nada. En una web real, el negocio recibiría esta solicitud por email o WhatsApp:",
+    "demo.cta": "¿Quieres esto para tu negocio?", "demo.ctaBtn": "Habla con WebsProMakers", "demo.close": "Cerrar", "demo.menu": "Menú",
+    "demo.mapNote": "El mapa muestra la zona. Este negocio es ficticio.", "demo.samplePrices": "Precios de ejemplo para la demostración.", "demo.openMaps": "Abrir en Google Maps",
+    "f.name": "Nombre", "f.phone": "Teléfono / WhatsApp", "f.email": "Email", "f.date": "Fecha", "f.time": "Hora", "f.guests": "Personas",
+    "f.message": "Mensaje (opcional)", "f.checkin": "Entrada", "f.checkout": "Salida", "f.room": "Tipo de habitación", "f.choose": "Elige…",
+    "f.adults": "Adultos", "f.children": "Niños", "f.tour": "Excursión", "f.hotel": "Hotel de recogida (opcional)",
+    "val.required": "Rellena este campo.", "val.select": "Elige una opción.", "val.email": "Introduce un email válido.",
+    "val.phone": "Introduce un teléfono válido, p. ej. +60 12 345 6789.", "val.number": "Introduce un número válido.",
+    "val.date": "Elige una fecha a partir de hoy.", "val.after": "Esta fecha debe ser posterior a la primera.", "val.short": "Escribe un poco más, por favor."
+  });
+  add("zh", {
+    "demo.banner": "WebsProMakers 概念演示 · 虚构商家",
+    "demo.back": "返回 WebsProMakers", "demo.isDemo": "演示",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "申请已生成", "demo.title.social": "社交媒体", "demo.title.call": "电话", "demo.title.email": "电子邮件",
+    "demo.wa": "在真实网站上，此按钮会打开与商家的 WhatsApp 对话，并附上这条待发送的消息：",
+    "demo.social": "在真实网站上，此图标会打开商家的社交媒体主页。",
+    "demo.call": "在真实网站上，此按钮可一键直接拨打商家电话。",
+    "demo.email": "在真实网站上，这会打开发给商家的电子邮件。",
+    "demo.form": "这是演示，因此没有发送任何内容。在真实网站上，商家会通过电子邮件或 WhatsApp 收到以下申请：",
+    "demo.cta": "想为您的生意也做一个吗？", "demo.ctaBtn": "联系 WebsProMakers", "demo.close": "关闭", "demo.menu": "菜单",
+    "demo.mapNote": "地图显示的是所在区域。此商家为虚构。", "demo.samplePrices": "价格仅为演示示例。", "demo.openMaps": "在 Google 地图中打开",
+    "f.name": "姓名", "f.phone": "电话 / WhatsApp", "f.email": "电子邮箱", "f.date": "日期", "f.time": "时间", "f.guests": "人数",
+    "f.message": "留言（选填）", "f.checkin": "入住", "f.checkout": "退房", "f.room": "房型", "f.choose": "请选择…",
+    "f.adults": "成人", "f.children": "儿童", "f.tour": "行程", "f.hotel": "接送酒店（选填）",
+    "val.required": "请填写此项。", "val.select": "请选择一个选项。", "val.email": "请输入有效的电子邮箱。",
+    "val.phone": "请输入有效的电话号码，例如 +60 12 345 6789。", "val.number": "请输入有效的数字。",
+    "val.date": "请选择今天或之后的日期。", "val.after": "此日期必须晚于第一个日期。", "val.short": "请再多写一点。"
+  });
+
+  /* ---------- shared icon sprite ---------- */
+  var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<symbol id="d-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.6 9.6 0 0 0-8.3 14.5L2.3 21.8l5.3-1.4A9.6 9.6 0 1 0 12 2.2zm0 17.6a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.1-1.3-.6-.6-1-1.2-1.3-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/></symbol>' +
+    '<symbol id="d-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.2a7 7 0 0 1 14 0c0 5.1-7 11.2-7 11.2z"/><circle cx="12" cy="10.2" r="2.5"/></symbol>' +
+    '<symbol id="d-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/></symbol>' +
+    '<symbol id="d-call" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5L8 9.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>' +
+    '<symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>' +
+    '<symbol id="d-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>' +
+    '<symbol id="d-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol>' +
+    '<symbol id="d-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.3 4.2 5 4.5"/></symbol>' +
+    '<symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></symbol>' +
+    '<symbol id="d-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
+    '<symbol id="d-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>' +
+    '<symbol id="d-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>' +
+    '<symbol id="d-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>' +
+    '<symbol id="d-size" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></symbol>' +
+    '<symbol id="d-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 14h18v5M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6"/><circle cx="7" cy="10.5" r="2"/></symbol>' +
+    '<symbol id="d-pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>' +
+    '<symbol id="d-coffee" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>' +
+    '<symbol id="d-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/></symbol>' +
+    '<symbol id="d-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-3M6 19v-3"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/></symbol>' +
+    '<symbol id="d-spa" viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3-8-7 3 0 6 1.5 8 4 2-2.5 5-4 8-4 0 4-3 7-8 7zM12 18c-2-3-2-7 0-10 2 3 2 7 0 10z"/></symbol>' +
+    '<symbol id="d-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8 8.5 5H6M12.5 16 15 8"/></symbol>' +
+    '<symbol id="d-broom" viewBox="0 0 24 24"><path d="M14 4l6 6M12 6l6 6-7 7a3 3 0 0 1-4 0l-2-2a3 3 0 0 1 0-4z"/></symbol>' +
+    '<symbol id="d-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>' +
+    '<symbol id="d-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>' +
+    '<symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>' +
+    '<symbol id="d-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>' +
+    '<symbol id="d-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8"/></symbol>' +
+    '<symbol id="d-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>' +
+    '</defs></svg>';
+
+  /* ---------- helpers ---------- */
+  function L(o) { if (o == null) return ""; if (typeof o === "string") return o; return o[W.lang()] || o.en || ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var renderers = [];
+
+  /* ---------- modal ---------- */
+  var lastFocus;
+  function modal(kind, body, isMsg) {
+    close();
+    lastFocus = document.activeElement;
+    var m = document.createElement("div");
+    m.className = "d-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "d-modal-title");
+    m.innerHTML = '<div class="d-modal-card"><h2 id="d-modal-title">' + esc(t("demo.title." + kind)) + " <span>" + esc(t("demo.isDemo")) + "</span></h2>" +
+      "<p>" + esc(t("demo." + kind)) + "</p>" +
+      (body ? '<div class="d-modal-msg' + (isMsg ? "" : " plain") + '">' + esc(body) + "</div>" : "") +
+      '<div class="d-modal-actions"><small>' + esc(t("demo.cta")) + '</small><a class="d-btn" href="' + esc((W.config.agencyUrl || "https://webspromakers.pages.dev") + "/#contact") + '">' + esc(t("demo.ctaBtn")) + '</a><button type="button" class="d-btn d-btn--ghost" data-close>' + esc(t("demo.close")) + "</button></div></div>";
+    document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add("is-open"); });
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) close(); });
+    m.querySelector("[data-close]").focus();
+  }
+  function close() {
+    var m = document.querySelector(".d-modal, .d-lightbox");
+    if (m) { m.remove(); if (lastFocus) lastFocus.focus(); }
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  /* ---------- delegated actions ---------- */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-demo]");
+    if (el) {
+      e.preventDefault();
+      var kind = el.getAttribute("data-demo");
+      var text = el.getAttribute("data-demo-text") || (el.getAttribute("data-demo-msg") ? t(el.getAttribute("data-demo-msg")) : "");
+      modal(kind, text, kind === "wa" || kind === "line");
+      return;
+    }
+    var img = e.target.closest("[data-lightbox] img");
+    if (img && !img.classList.contains("is-missing")) {
+      lastFocus = document.activeElement;
+      var lb = document.createElement("div");
+      lb.className = "d-lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      var src = img.currentSrc || img.src;
+      lb.innerHTML = '<img alt=""><button type="button" aria-label="' + esc(t("demo.close")) + '">×</button>';
+      lb.querySelector("img").src = src.replace(/w=\d+/, "w=1600").replace(/=w\d+(-k-no)?$/, "=w1600-k-no");
+      lb.querySelector("img").alt = img.alt;
+      lb.addEventListener("click", close);
+      document.body.appendChild(lb);
+      lb.querySelector("button").focus();
+    }
+  });
+
+  /* ---------- forms ---------- */
+  function bindForms() {
+    $all("form[data-demo-form]").forEach(function (form) {
+      W.liveValidate(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!W.validateForm(form)) return;
+        var data = W.formData(form);
+        var lines = Object.keys(data).filter(function (k) { return data[k].value; }).map(function (k) { return data[k].label + ": " + data[k].value; });
+        modal("form", lines.join("\n"), false);
+      });
+    });
+  }
+
+  /* ---------- tabs & filters ---------- */
+  function bindTabs() {
+    $all("[data-tabs]").forEach(function (box) {
+      var btns = $all("[data-tab]", box);
+      function show(id) {
+        btns.forEach(function (b) { var on = b.getAttribute("data-tab") === id; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+        $all("[data-panel]", box).forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== id; });
+      }
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+        b.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          var n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+          n.focus(); n.click();
+        });
+      });
+      if (btns[0]) show(btns[0].getAttribute("data-tab"));
+    });
+  }
+
+  /* ---------- header & mobile nav ---------- */
+  function bindNav() {
+    var header = document.querySelector("[data-demo-header]");
+    var burger = document.querySelector(".d-burger");
+    if (header) {
+      var onS = function () { header.classList.toggle("is-scrolled", window.scrollY > 30); };
+      onS(); window.addEventListener("scroll", onS, { passive: true });
+    }
+    if (burger) {
+      burger.addEventListener("click", function () {
+        var open = !document.body.classList.contains("nav-open");
+        document.body.classList.toggle("nav-open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $all("[data-demo-nav] a").forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); }); });
+    }
+  }
+
+  function renderAll() { renderers.forEach(function (fn) { fn(W.lang()); }); W.loadPhotos(); }
+
+  function start() {
+    document.body.insertAdjacentHTML("afterbegin", SPRITE);
+    renderAll();           // first render in default language so the English snapshot is complete
+    W.boot();              // translations, photos, language switcher
+    bindForms(); bindTabs(); bindNav();
+    document.addEventListener("wpm:lang", renderAll);
+    renderAll();
+  }
+
+  window.DEMO = {
+    L: L, esc: esc, modal: modal,
+    onRender: function (fn) { renderers.push(fn); },
+    rebindForms: bindForms
+  };
+  if (document.readyState === "complete") start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+</script>
+<script>
+/* assets/js/site-kit.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Kit para demos de negocios reales (Hat Yai)
+   - Textos comunes en tailandés (th) + botón LINE
+   - Dibuja cartas / listas de precios con pestañas: window.SITE.renderTabs()
+   Datos de cada web: site-data.js · Textos: i18n.js
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings;
+
+  add("en", { "demo.title.line": "LINE", "demo.line": "On the real website, this button opens LINE with the business and this message ready to send:" });
+  add("ms", { "demo.title.line": "LINE", "demo.line": "Di laman web sebenar, butang ini membuka LINE dengan perniagaan dan mesej ini sedia untuk dihantar:" });
+  add("zh", { "demo.title.line": "LINE", "demo.line": "在真实网站上，此按钮会打开与商家的 LINE 对话，并附上这条待发送的消息：" });
+  add("th", {
+    "demo.back": "กลับไปที่ WebsProMakers", "demo.isDemo": "เดโม",
+    "demo.title.wa": "WhatsApp", "demo.title.line": "LINE", "demo.title.form": "คำขอพร้อมแล้ว", "demo.title.social": "โซเชียลมีเดีย", "demo.title.call": "โทรศัพท์", "demo.title.email": "อีเมล",
+    "demo.wa": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด WhatsApp ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.line": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด LINE ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.social": "บนเว็บไซต์จริง ไอคอนนี้จะเปิดหน้าโซเชียลมีเดียของร้าน",
+    "demo.call": "บนเว็บไซต์จริง ปุ่มนี้จะโทรหาร้านได้ในคลิกเดียว",
+    "demo.email": "บนเว็บไซต์จริง ปุ่มนี้จะเปิดอีเมลถึงร้าน",
+    "demo.form": "นี่คือเดโม จึงยังไม่มีการส่งข้อมูลใด ๆ บนเว็บไซต์จริง ร้านจะได้รับคำขอนี้ทางอีเมลหรือ WhatsApp/LINE:",
+    "demo.cta": "อยากได้เว็บไซต์แบบนี้ให้ร้านของคุณไหม?", "demo.ctaBtn": "คุยกับ WebsProMakers", "demo.close": "ปิด", "demo.menu": "เมนู",
+    "demo.openMaps": "เปิดใน Google Maps",
+    "f.name": "ชื่อ", "f.phone": "โทรศัพท์ / WhatsApp", "f.email": "อีเมล", "f.date": "วันที่", "f.time": "เวลา", "f.guests": "จำนวนคน",
+    "f.message": "ข้อความ (ไม่บังคับ)", "f.choose": "เลือก…",
+    "val.required": "กรุณากรอกช่องนี้", "val.select": "กรุณาเลือกหนึ่งตัวเลือก", "val.email": "กรุณากรอกอีเมลให้ถูกต้อง",
+    "val.phone": "กรุณากรอกเบอร์โทรให้ถูกต้อง เช่น +66 81 234 5678", "val.number": "กรุณากรอกตัวเลขให้ถูกต้อง",
+    "val.date": "กรุณาเลือกวันที่ตั้งแต่วันนี้เป็นต้นไป", "val.after": "วันที่นี้ต้องอยู่หลังวันที่แรก", "val.short": "กรุณาเขียนเพิ่มอีกนิด"
+  });
+
+  function money(p) { if (p === "?") return window.DEMO.L(window.SITE_ASK || { en: "Ask us", th: "สอบถาม", ms: "Tanya kami", zh: "请咨询" }); if (typeof p === "number") return "฿" + p.toLocaleString("en-US"); p = String(p); return /^\d/.test(p) ? "฿" + p : p; }
+
+  /* Pestañas + lista.
+     data: [{ id, name:{en,th,ms}, cols:[{en..}] (opcional, para precios por duración), note:{..}, items:[
+       { n:"Nombre", sub:"ชื่อไทย", d:{en,th,ms}, p:290 | "390 / 420" | [320,480,600], photo:"clave", tag:"star" } ] }]
+     tags: { star:{en,..}, ... } */
+  function renderTabs(root, data, tags) {
+    var D = window.DEMO, L = D.L, esc = D.esc;
+    if (!root) return;
+    var active = root.getAttribute("data-active") || data[0].id;
+    var cat = data.filter(function (c) { return c.id === active; })[0] || data[0];
+    var hasCols = cat.cols && cat.cols.length;
+    var html = '<div class="m-tabs" role="tablist">' + data.map(function (c) {
+      return '<button type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (c.id === cat.id) + '">' + esc(L(c.name)) + "</button>";
+    }).join("") + "</div>";
+    if (cat.intro) html += '<p class="m-intro">' + esc(L(cat.intro)) + "</p>";
+    if (hasCols) {
+      html += '<div class="p-table" role="table"><div class="p-row p-head" role="row"><span role="columnheader"></span>' +
+        cat.cols.map(function (c) { return '<span role="columnheader">' + esc(L(c)) + "</span>"; }).join("") + "</div>" +
+        cat.items.map(function (it) {
+          var ps = Array.isArray(it.p) ? it.p : [it.p];
+          return '<div class="p-row" role="row"><div role="cell" class="p-name"><h4>' + esc(it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+            (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+            ps.map(function (p, i) { return '<b role="cell" class="p-cell" data-col="' + esc(L(cat.cols[i])) + '">' + (p == null || p === "-" ? "–" : money(p)) + "</b>"; }).join("") + "</div>";
+        }).join("") + "</div>";
+    } else {
+      html += '<div class="m-list" role="tabpanel">' + cat.items.map(function (it) {
+        return '<article class="m-item' + (it.photo ? "" : " no-photo") + '">' +
+          (it.photo ? '<div class="m-photo ph"><img data-photo="' + it.photo + '" data-w="300" alt="' + esc(it.n) + '"></div>' : "") +
+          '<div class="m-text"><h4>' + esc(it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+          (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+          '<b class="m-price">' + money(it.p) + "</b></article>";
+      }).join("") + "</div>";
+    }
+    if (cat.note) html += '<p class="m-note">' + esc(L(cat.note)) + "</p>";
+    root.innerHTML = html;
+    if (!root._bound) {
+      root._bound = true;
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        root.setAttribute("data-active", b.getAttribute("data-cat"));
+        renderTabs(root, data, tags);
+        W.loadPhotos(root);
+        var nb = root.querySelector('[data-cat="' + b.getAttribute("data-cat") + '"]');
+        nb && nb.focus();
+      });
+    }
+  }
+
+  window.SITE = { renderTabs: renderTabs, money: money };
+})();
+
+</script>
+<script>
+/* site-data.js */
+/* Blackbridge Halal Steakhouse — carta / precios (THB). Datos reales de Google Maps y su carta, nov. 2026. "?" = precio a confirmar. */
+window.SITE_TAGS = {"star": {"en": "Guest favourite", "th": "ลูกค้าชอบ", "ms": "Kegemaran"}, "hot": {"en": "Super spicy", "th": "เผ็ดมาก", "ms": "Sangat pedas"}};
+window.SITE_MENU = [
+ {
+  "id": "steak",
+  "name": {
+   "en": "Steaks",
+   "th": "สเต๊ก",
+   "ms": "Stik"
+  },
+  "items": [
+   {
+    "n": "Carrara Wagyu Rib Eye 300 g · MBS 4-5",
+    "p": 1499,
+    "tag": "star",
+    "photo": "wagyu_ribeye"
+   },
+   {
+    "n": "Carrara Wagyu Striploin 300 g · MBS 4-5",
+    "p": 1499
+   },
+   {
+    "n": "Westholme Wagyu Ribeye 300 g",
+    "p": 1299
+   },
+   {
+    "n": "Riverina Black Angus Rib Eye 400 g · MBS 3",
+    "p": 1389,
+    "photo": "steak_sliced"
+   },
+   {
+    "n": "Riverina Black Angus Tenderloin 200 g · MBS 2",
+    "p": 989
+   },
+   {
+    "n": "Teys Australian Striploin 300 / 500 g",
+    "p": "879 / 1,395"
+   },
+   {
+    "n": "Reserve Angus Picanha 250 g",
+    "p": 720,
+    "photo": "angus_tomahawk"
+   },
+   {
+    "n": "Lamb and Herbs (3 / 6 pcs)",
+    "p": "1,099 / 2,199",
+    "d": {
+     "en": "Australian lamb ribs with masala, star anise, cardamom and cinnamon.",
+     "th": "ซี่โครงแกะออสเตรเลีย ย่างกับเครื่องเทศมาซาล่า โป๊ยกั๊ก กระวาน อบเชย",
+     "ms": "Rusuk kambing Australia dengan masala, bunga lawang, buah pelaga dan kayu manis."
+    }
+   },
+   {
+    "n": "Slow-cook Short Rib, Cold Smoked",
+    "p": 1789
+   },
+   {
+    "n": "Truffle / garlic sauce with red caviar",
+    "p": 250
+   }
+  ]
+ },
+ {
+  "id": "rice",
+  "name": {
+   "en": "Beef rice & salmon",
+   "th": "ข้าวเนื้อและแซลมอน",
+   "ms": "Nasi daging & salmon"
+  },
+  "items": [
+   {
+    "n": "Dry Aged Beef Rice with Picanha Steak",
+    "p": 399,
+    "tag": "star",
+    "photo": "dryaged_rice"
+   },
+   {
+    "n": "Masala Beef with Garlic Rice",
+    "p": 299
+   },
+   {
+    "n": "Stir-fried Basil Australian Beef, Fried Egg",
+    "sub": "ข้าวผัดกะเพราเนื้อออสเตรเลียไข่ดาว",
+    "p": 189
+   },
+   {
+    "n": "Salmon Steak, Wasabi Sauce & Pomegranate",
+    "p": 329
+   },
+   {
+    "n": "Chicken Steak, Black Mamba Sauce",
+    "p": 289,
+    "photo": "chicken_mamba"
+   },
+   {
+    "n": "Chicken Steak, Truffle Sauce & Red Caviar",
+    "p": 389
+   }
+  ]
+ },
+ {
+  "id": "burger",
+  "name": {
+   "en": "Burgers",
+   "th": "เบอร์เกอร์",
+   "ms": "Burger"
+  },
+  "items": [
+   {
+    "n": "Double Cheese Classic Smash Burger",
+    "p": 295,
+    "photo": "smoked_burger"
+   },
+   {
+    "n": "Double Cheese Dry-aged Bacon (cold smoked)",
+    "p": 585
+   },
+   {
+    "n": "Triple Bacon Cheese Burger",
+    "p": 429
+   },
+   {
+    "n": "Redneck (Countryside Burger)",
+    "p": 389
+   },
+   {
+    "n": "Black Mamba Burger",
+    "p": 399,
+    "tag": "hot"
+   },
+   {
+    "n": "Australian Beef Honey BBQ Burger",
+    "p": 359
+   },
+   {
+    "n": "NY Street Pulled Beef Sandwich",
+    "p": 289
+   }
+  ]
+ },
+ {
+  "id": "pizza",
+  "name": {
+   "en": "Pizza & pasta",
+   "th": "พิซซ่าและพาสต้า",
+   "ms": "Piza & pasta"
+  },
+  "items": [
+   {
+    "n": "Wagyu Bacon Dry-aged Pizza",
+    "p": 329,
+    "photo": "wagyu_pizza",
+    "tag": "star"
+   },
+   {
+    "n": "Truffle Mushroom Pizza",
+    "p": 289,
+    "photo": "truffle_pizza"
+   },
+   {
+    "n": "Meat Ball Pizza",
+    "p": 459
+   },
+   {
+    "n": "Smoked Salmon Pizza",
+    "p": 599
+   },
+   {
+    "n": "Truffle Fettuccine with Scallop",
+    "p": 385,
+    "photo": "truffle_fettu",
+    "tag": "star"
+   },
+   {
+    "n": "Carbonara Fettuccine, Dry-aged Wagyu Bacon",
+    "p": 239,
+    "photo": "carbonara_wagyu"
+   },
+   {
+    "n": "Meatball Fettuccine",
+    "p": 359
+   }
+  ]
+ },
+ {
+  "id": "indian",
+  "name": {
+   "en": "Indian",
+   "th": "อาหารอินเดีย",
+   "ms": "India"
+  },
+  "items": [
+   {
+    "n": "Panipuri Set",
+    "sub": "ปานีปูรี",
+    "p": 99,
+    "photo": "panipuri"
+   },
+   {
+    "n": "Garlic / Cheese / Truffle Cheese Naan",
+    "p": "69 / 129 / 159"
+   },
+   {
+    "n": "Tandoori Chicken",
+    "p": 335
+   },
+   {
+    "n": "Butter Chicken",
+    "p": 259
+   },
+   {
+    "n": "Chicken Curry",
+    "p": 199
+   },
+   {
+    "n": "Mutton Curry",
+    "p": 799
+   },
+   {
+    "n": "Beef / Mutton Biryani",
+    "p": "399 / 899"
+   }
+  ]
+ },
+ {
+  "id": "snacks",
+  "name": {
+   "en": "Snacks & salads",
+   "th": "ของทานเล่นและสลัด",
+   "ms": "Snek & salad"
+  },
+  "items": [
+   {
+    "n": "Truffle Soup with Garlic Bread",
+    "p": 310,
+    "photo": "truffle_soup",
+    "tag": "star"
+   },
+   {
+    "n": "Onion Ring Tray with Cheese",
+    "p": 167,
+    "photo": "onion_tray"
+   },
+   {
+    "n": "French Fries Cheese Tray",
+    "p": 126,
+    "photo": "fries_tray"
+   },
+   {
+    "n": "New Orleans Chicken Wings + Onion Rings",
+    "p": 178,
+    "photo": "wings_rings"
+   },
+   {
+    "n": "Truffle Cream Cheese Bun",
+    "p": 135
+   },
+   {
+    "n": "Caesar Salad",
+    "p": 259,
+    "photo": "caesar"
+   },
+   {
+    "n": "Salmon Salad",
+    "p": 287
+   }
+  ]
+ },
+ {
+  "id": "drinks",
+  "name": {
+   "en": "Drinks & dessert",
+   "th": "เครื่องดื่มและของหวาน",
+   "ms": "Minuman & pencuci mulut"
+  },
+  "items": [
+   {
+    "n": "Masala Chai",
+    "p": 129
+   },
+   {
+    "n": "Truffle Milkshake",
+    "p": 149
+   },
+   {
+    "n": "Smoothies (mango, matcha, lime mint…)",
+    "p": 129
+   },
+   {
+    "n": "Dirty Coffee",
+    "p": 85,
+    "photo": "dirty_coffee"
+   },
+   {
+    "n": "Americano / Latte",
+    "p": "60 / 75"
+   },
+   {
+    "n": "Ice Cream Gulab Jamun",
+    "p": 219,
+    "photo": "gulab"
+   }
+  ]
+ }
+];
+
+</script>
+<script>
+/* i18n.js */
+/* Blackbridge Halal Steakhouse — traducciones (el inglés está en el HTML) */
+(function () {
+  var add = window.WPM.addStrings;
+  add("en", {
+  "demo.banner": "Website concept by WebsProMakers for Blackbridge Halal Steakhouse · Draft",
+  "demo.mapNote": "Real location of Blackbridge Halal Steakhouse.",
+  "demo.samplePrices": "Prices in Thai baht, from the Blackbridge menu on Google (Nov 2026).",
+  "b.msg": "Hi Blackbridge! I'd like to book a table for 6 people tonight at 19:30. Can we pre-order 2 steaks?"
+});
+  add("th", {
+  "b.msg": "สวัสดี Blackbridge ขอจองโต๊ะ 6 ท่าน คืนนี้ 19:30 น. และขอสั่งสเต๊ก 2 จานล่วงหน้าได้ไหม",
+  "b.meta": "Blackbridge สเต๊กเฮาส์ฮาลาล หาดใหญ่ – วากิว แบล็คแองกัส และอาหารอินเดีย",
+  "b.metaDesc": "สเต๊กเฮาส์ฮาลาล ราษฎร์ยินดี ซอย 3 หาดใหญ่ สเต๊กวากิวและแบล็คแองกัส เบอร์เกอร์ พิซซ่า และอาหารอินเดีย เมนูพร้อมราคา จองโต๊ะสำหรับกลุ่ม ที่จอดรถฟรี",
+  "b.3": "เมนู",
+  "b.4": "สเต๊ก",
+  "b.5": "กลุ่ม",
+  "b.6": "จองโต๊ะ",
+  "b.7": "ที่ตั้งร้าน",
+  "b.cta": "จองโต๊ะ",
+  "b.9": "ฮาลาล 100% · ราษฎร์ยินดี ซอย 3 · หาดใหญ่",
+  "b.10": "วากิว แบล็คแองกัส และเปลวไฟ ฮาลาลทั้งร้าน",
+  "b.11": "สเต๊กเฮาส์สไตล์ซาลูน ของเก่าเต็มเพดาน เนื้อดรายเอจ สแมชเบอร์เกอร์ และครัวอินเดีย จองล่วงหน้าและสั่งอาหารไว้ก่อนสำหรับกลุ่มของคุณ",
+  "b.12": "ดูเมนู",
+  "b.13": "จองและสั่งล่วงหน้า",
+  "b.14": "4.6 บน Google · 517 รีวิว",
+  "b.15": "ทุกวัน · 11:00 – 22:00",
+  "b.16": "ครัวฮาลาล",
+  "b.17": "ต้อนรับกลุ่มและครอบครัว",
+  "b.18": "ที่จอดรถฟรี",
+  "b.19": "สเต๊ก",
+  "b.20": "เนื้อจากออสเตรเลีย ย่างตามระดับที่คุณชอบ",
+  "b.21": "แรร์ มีเดียมแรร์ มีเดียม หรือมีเดียมเวล บอกเราได้เลย เพิ่มซอสทรัฟเฟิลหรือซอสกระเทียมกับคาเวียร์ได้",
+  "b.22": "ไขมันแทรก 4-5 นุ่มและฉ่ำ",
+  "b.23": "ไขมันแทรก 3 สำหรับ 1–2 ท่าน รสเนื้อเข้มข้น",
+  "b.24": "เลี้ยงด้วยธัญพืช 120 วัน มีชั้นไขมันด้านบน",
+  "b.25": "เมนูยอดนิยม พิคานย่าสไลซ์บนข้าวปรุงรส",
+  "b.26": "เมนู",
+  "b.27": "สเต๊ก เบอร์เกอร์ พิซซ่า และอาหารอินเดีย",
+  "b.28": "กว่า 100 เมนู ตั้งแต่แป้งนาน 69 บาท ถึงซี่โครงรมควัน 1,789 บาท",
+  "b.29": "กลุ่มและงานฉลอง",
+  "b.30": "จองล่วงหน้า สั่งไว้ก่อน นั่งปุ๊บได้ทานปั๊บ",
+  "b.31": "สเต๊กดี ๆ ต้องใช้เวลา สำหรับกลุ่ม ส่งรายการอาหารมาพร้อมการจอง เราจะเริ่มย่างก่อนคุณมาถึง เหมาะกับครอบครัว เพื่อนจากมาเลเซีย และงานวันเกิด",
+  "b.32": "มีเมนูเด็กและเก้าอี้เด็ก",
+  "b.33": "ที่จอดรถฟรีและ Wi-Fi ฟรี",
+  "b.34": "รับบัตรและชำระผ่านมือถือ",
+  "b.35": "ห้องอาหาร",
+  "b.36": "จานรวมสำหรับแชร์",
+  "b.37": "สเต๊กกับซอส",
+  "b.38": "อาหารอินเดีย",
+  "b.39": "แป้งนาน ข้าวหมกบิรยานี และบัตเตอร์ชิกเก้น คู่กับสเต๊ก",
+  "b.40": "ชามาซาล่า ปานีปูรี ไก่ทันดูรี และแกงแกะ ครัวที่สองที่สเต๊กเฮาส์ส่วนใหญ่ไม่มี",
+  "b.41": "บัตเตอร์ชิกเก้น",
+  "b.42": "แป้งนานชีสทรัฟเฟิล",
+  "b.43": "ข้าวหมกแกะ",
+  "b.44": "ชามาซาล่า",
+  "b.45": "อาหารอินเดีย",
+  "b.46": "แกง",
+  "b.47": "ปานีปูรี",
+  "b.48": "แกลเลอรี",
+  "b.49": "ภายในร้าน",
+  "b.50": "ห้องอาหาร",
+  "b.51": "โทมาฮอว์ก",
+  "b.52": "บาร์",
+  "b.53": "พิซซ่าวากิว",
+  "b.54": "เมนูแบงก์ดอลลาร์",
+  "b.55": "หน้าร้าน",
+  "b.56": "เบอร์เกอร์และเฟรนช์ฟรายส์",
+  "b.57": "ซุปทรัฟเฟิล",
+  "b.58": "ผนังของเก่า",
+  "b.59": "หอมทอด",
+  "b.60": "ภาพจากลูกค้าและเจ้าของร้านบน Google Maps",
+  "b.61": "รีวิว",
+  "b.62": "517 รีวิวบน Google",
+  "b.63": "จาก 5",
+  "b.64": "จองและสั่งล่วงหน้า",
+  "b.65": "โต๊ะของคุณ สเต๊กของคุณ พร้อมตรงเวลา",
+  "b.66": "บอกเวลา จำนวนคน และเมนูที่ต้องการ (ถ้ามี) เราจะยืนยันทางโทรศัพท์หรือ WhatsApp",
+  "b.67": "ห้องอาหาร",
+  "b.68": "สั่งล่วงหน้า",
+  "b.69": "ไม่ สั่งที่โต๊ะ",
+  "b.70": "ใช่ สเต๊ก (ดูข้อความ)",
+  "b.71": "ใช่ เมนูทั้งกลุ่ม",
+  "b.72": "เมนู ระดับความสุก วันเกิด เด็ก…",
+  "b.73": "ส่งคำขอจองโต๊ะ",
+  "b.74": "WhatsApp",
+  "b.75": "ที่ตั้งร้าน",
+  "b.76": "52 ราษฎร์ยินดี ซอย 3",
+  "b.77": "ทุกวัน",
+  "b.78": "สั่งรอบสุดท้าย",
+  "b.79": "ที่จอดรถฟรีกว้างขวาง หน้าอาคารสีดำ",
+  "b.80": "ติดต่อ",
+  "b.81": "สเต๊กเฮาส์และร้านอาหารฮาลาล หาดใหญ่",
+  "demo.banner": "ตัวอย่างเว็บไซต์โดย WebsProMakers สำหรับ Blackbridge Halal Steakhouse · ฉบับร่าง",
+  "demo.mapNote": "ตำแหน่งจริงของร้าน Blackbridge Halal Steakhouse",
+  "demo.samplePrices": "ราคาเป็นเงินบาท จากเมนู Blackbridge บน Google (พ.ย. 2026)"
+});
+  add("ms", {
+  "b.msg": "Hai Blackbridge! Saya ingin tempah meja untuk 6 orang malam ini pukul 19:30. Boleh pra-pesan 2 stik?",
+  "b.meta": "Blackbridge Halal Steakhouse Hat Yai – Wagyu, Black Angus & masakan India",
+  "b.metaDesc": "Steakhouse halal di Rajyindee Soi 3, Hat Yai: stik Wagyu dan Black Angus, burger, piza dan masakan India. Menu penuh dengan harga, tempahan meja kumpulan, parkir percuma.",
+  "b.3": "Menu",
+  "b.4": "Stik",
+  "b.5": "Kumpulan",
+  "b.6": "Tempah",
+  "b.7": "Lokasi",
+  "b.cta": "Tempah meja",
+  "b.9": "100% halal · Rajyindee Soi 3 · Hat Yai",
+  "b.10": "Wagyu, Black Angus dan api. Halal.",
+  "b.11": "Steakhouse gaya saloon dengan barang antik di siling, daging dry-aged, smash burger dan dapur India. Tempah awal dan pra-pesan untuk kumpulan anda.",
+  "b.12": "Lihat menu",
+  "b.13": "Tempah & pra-pesan",
+  "b.14": "4.6 di Google · 517 ulasan",
+  "b.15": "Setiap hari · 11:00 – 22:00",
+  "b.16": "Dapur halal",
+  "b.17": "Kumpulan & keluarga dialu-alukan",
+  "b.18": "Tempat letak kereta percuma",
+  "b.19": "Stik",
+  "b.20": "Potongan dari Australia, dimasak ikut tahap anda",
+  "b.21": "Rare, medium rare, medium atau medium well: beritahu kami. Tambah sos truffle atau bawang putih dengan kaviar.",
+  "b.22": "MBS 4-5. Marbling tinggi, lembut dan berjus.",
+  "b.23": "MBS 3. Untuk 1–2 orang, rasa daging lebih pekat.",
+  "b.24": "Diberi makan bijirin 120 hari, dengan lapisan lemak.",
+  "b.25": "Kegemaran pelanggan: hirisan picanha atas nasi berperisa.",
+  "b.26": "Menu",
+  "b.27": "Stik, burger, piza & masakan India",
+  "b.28": "Lebih 100 hidangan, dari naan 69 baht hingga short rib salai 1,789 baht.",
+  "b.29": "Kumpulan & sambutan",
+  "b.30": "Tempah awal, pra-pesan, makan sebaik duduk",
+  "b.31": "Stik yang baik perlukan masa. Untuk kumpulan, hantar pesanan bersama tempahan dan kami mula memanggang sebelum anda tiba. Sesuai untuk keluarga, rakan dari Malaysia dan hari jadi.",
+  "b.32": "Menu kanak-kanak dan kerusi bayi",
+  "b.33": "Parkir dan Wi-Fi percuma",
+  "b.34": "Terima kad dan bayaran mudah alih",
+  "b.35": "Ruang makan",
+  "b.36": "Pinggan kongsi",
+  "b.37": "Stik dengan sos",
+  "b.38": "Masakan India",
+  "b.39": "Naan, biryani dan butter chicken di sebelah stik anda",
+  "b.40": "Masala chai, panipuri, ayam tandoori dan kari kambing: dapur kedua yang jarang ada di steakhouse lain.",
+  "b.41": "Butter chicken",
+  "b.42": "Naan keju truffle",
+  "b.43": "Biryani kambing",
+  "b.44": "Masala chai",
+  "b.45": "Masakan India",
+  "b.46": "Kari",
+  "b.47": "Panipuri",
+  "b.48": "Galeri",
+  "b.49": "Di dalam saloon",
+  "b.50": "Ruang makan",
+  "b.51": "Tomahawk",
+  "b.52": "Bar",
+  "b.53": "Piza wagyu",
+  "b.54": "Menu wang dolar",
+  "b.55": "Hadapan restoran",
+  "b.56": "Burger dan kentang goreng",
+  "b.57": "Sup truffle",
+  "b.58": "Dinding antik",
+  "b.59": "Cincin bawang",
+  "b.60": "Foto: pelanggan dan pemilik di Google Maps.",
+  "b.61": "Ulasan",
+  "b.62": "517 ulasan di Google",
+  "b.63": "daripada 5",
+  "b.64": "Tempah & pra-pesan",
+  "b.65": "Meja anda, stik anda, siap tepat masa",
+  "b.66": "Beritahu masa, bilangan tetamu dan, jika mahu, hidangan. Kami sahkan melalui telefon atau WhatsApp.",
+  "b.67": "Ruang makan",
+  "b.68": "Pra-pesan",
+  "b.69": "Tidak, kami pesan di meja",
+  "b.70": "Ya, stik (lihat mesej)",
+  "b.71": "Ya, menu penuh kumpulan",
+  "b.72": "Hidangan, tahap masak, hari jadi, kanak-kanak…",
+  "b.73": "Minta tempahan meja",
+  "b.74": "WhatsApp",
+  "b.75": "Lokasi",
+  "b.76": "52 Rajyindee Soi 3",
+  "b.77": "Setiap hari",
+  "b.78": "Pesanan terakhir",
+  "b.79": "Banyak parkir percuma di hadapan bangunan hitam.",
+  "b.80": "Hubungi",
+  "b.81": "Steakhouse & restoran halal, Hat Yai.",
+  "demo.banner": "Konsep laman web oleh WebsProMakers untuk Blackbridge Halal Steakhouse · Draf",
+  "demo.mapNote": "Lokasi sebenar Blackbridge Halal Steakhouse.",
+  "demo.samplePrices": "Harga dalam baht Thai, daripada menu Blackbridge di Google (Nov 2026)."
+});
+})();
+
+</script>
+<script>
+/* page.js */
+/* Dibuja la carta (datos en site-data.js) */
+(function () {
+  var root = document.getElementById("menu-root");
+  window.DEMO.onRender(function () { window.SITE.renderTabs(root, window.SITE_MENU, window.SITE_TAGS); });
+})();
+
+</script>
+</body>
+</html>
