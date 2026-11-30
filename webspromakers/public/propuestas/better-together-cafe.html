@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="bt.meta">Better Together Café &amp; Bistro Hat Yai – Café on the 3rd floor, work space on the 4th | Website concept</title>
+  <meta name="description" data-i18n-content="bt.metaDesc" content="Café, bistro and work space at 247 Prachathipat Road, Hat Yai. Order on the 3rd floor, work on the 4th with plugs and Wi-Fi. Two resident cats. Open daily 9:30–19:00.">
+  <meta name="theme-color" content="#c8352b">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Noto+Sans+Thai:wght@400;600&display=swap">
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Base común de las demos (banner, modal, idiomas, formularios)
+   El estilo propio de cada demo está en /demos/<demo>/style.css
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+.icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+img.is-missing { visibility: hidden; }
+.ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--ph1, #c9b79c), var(--ph2, #7d6b55)); }
+.ph img { width: 100%; height: 100%; object-fit: cover; position: relative; }
+
+/* Demo banner */
+.demo-banner { position: relative; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding: 8px 16px; background: #0e1311; color: #e9efe9; font: 500 13px/1.4 "Inter", system-ui, sans-serif; text-align: center; }
+.demo-banner a { color: #a8d5b9; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.demo-banner a:hover { text-decoration: underline; }
+.demo-banner svg { width: 18px; height: 18px; flex: none; }
+
+/* Language switcher (shared markup) */
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; opacity: .9; }
+.lang-btn .icon { width: 17px; height: 17px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; background: #fff; color: #111; border-radius: 12px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .06); z-index: 150; font-family: "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; }
+.lang-menu button { width: 100%; text-align: left; padding: 10px 12px; border: 0; background: none; border-radius: 8px; cursor: pointer; font-size: 15px; display: flex; justify-content: space-between; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #f2efe9; }
+.lang-menu button[aria-checked="true"] { font-weight: 700; }
+.lang-menu button[aria-checked="true"]::after { content: "✓"; }
+
+/* Forms (shared behaviour; each demo themes them) */
+.d-field { display: flex; flex-direction: column; gap: 6px; }
+.d-field label { font-size: 14px; font-weight: 600; }
+.d-field input, .d-field select, .d-field textarea { width: 100%; min-height: 48px; padding: 11px 13px; font-size: 16px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .18); background: #fff; color: #111; }
+.d-field textarea { min-height: 100px; resize: vertical; }
+.d-field [aria-invalid="true"] { border-color: #c0392b !important; background: #fff7f6; }
+.field-error { font-size: 13px; color: #c0392b; font-weight: 500; }
+.field-error:empty { display: none; }
+.d-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.d-grid .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .d-grid { grid-template-columns: 1fr; } }
+
+/* Demo modal */
+.d-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 18px; background: rgba(10, 12, 11, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+.d-modal.is-open { opacity: 1; }
+.d-modal-card { width: min(480px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #fff; color: #111; border-radius: 20px; padding: 26px; font: 15px/1.55 "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .5); transform: translateY(12px); transition: transform .3s; }
+.d-modal.is-open .d-modal-card { transform: none; }
+.d-modal-card h2 { font: 800 22px/1.2 "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -.01em; display: flex; gap: 10px; align-items: center; }
+.d-modal-card h2 span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #e3f0e8; color: #1d4b3a; letter-spacing: 0; }
+.d-modal-card p { margin-top: 10px; color: #444; }
+.d-modal-msg { margin-top: 14px; background: #dcf8c6; border-radius: 12px 0 12px 12px; padding: 12px 14px; white-space: pre-line; font-size: 14.5px; color: #111; }
+.d-modal-msg.plain { background: #f3f1ec; border-radius: 12px; }
+.d-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #eee; align-items: center; }
+.d-modal-actions small { flex: 1 1 100%; color: #666; font-size: 13px; }
+.d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 1px solid transparent; background: #1d4b3a; color: #fff; }
+.d-btn--ghost { background: transparent; color: #111; border-color: #ccc; }
+
+/* Lightbox */
+.d-lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0, 0, 0, .9); display: grid; place-items: center; padding: 24px; }
+.d-lightbox img { max-height: 86vh; max-width: 100%; border-radius: 8px; object-fit: contain; }
+.d-lightbox button { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: #fff; font-size: 24px; cursor: pointer; }
+
+/* Floating WhatsApp (demo) */
+.d-wa { position: fixed; right: 18px; bottom: 18px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #1fa855; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 30px -8px rgba(31, 168, 85, .7); transition: transform .25s; }
+.d-wa:hover { transform: scale(1.07); }
+.d-wa svg { width: 30px; height: 30px; }
+
+/* Toast */
+.wpm-toast { position: fixed; left: 50%; bottom: 24px; z-index: 500; transform: translate(-50%, 160%); background: #111; color: #fff; padding: 13px 18px; border-radius: 12px; font: 15px/1.4 "Inter", system-ui, sans-serif; max-width: calc(100% - 32px); transition: transform .35s; text-align: center; }
+.wpm-toast.is-on { transform: translate(-50%, 0); }
+
+/* Mobile nav helper */
+.d-burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid currentColor; background: transparent; cursor: pointer; place-items: center; }
+.d-burger span, .d-burger span::before, .d-burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ""; transition: transform .25s, background .25s; }
+.d-burger span::before { position: absolute; top: -6px; }
+.d-burger span::after { position: absolute; top: 6px; }
+.nav-open .d-burger span { background: transparent; }
+.nav-open .d-burger span::before { transform: translateY(6px) rotate(45deg); }
+.nav-open .d-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Reveal */
+.js-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js-ready [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Maqueta común de las webs de Hat Yai
+   Cada web cambia colores y tipografías en su style.css (bloque :root)
+   ========================================================================== */
+:root {
+  --bg: #f6f1e8; --bg2: #ece5d8; --card: #fff; --ink: #1d1d1d; --muted: #5d5a55; --line: rgba(0, 0, 0, .12);
+  --accent: #c4552d; --accent-ink: #fff; --accent2: #2e3f96; --hero-ink: #fff;
+  --f-display: Georgia, "Noto Serif Thai", serif; --f-body: system-ui, "Noto Sans Thai", "Noto Sans SC", sans-serif;
+  --radius: 14px; --ph1: #c9b79c; --ph2: #7d6b55; --hd-h: 74px;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--f-body); }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1.08; }
+[lang="th"] body, html[data-lang="th"] body { line-height: 1.75; }
+html[data-lang="th"] h1, html[data-lang="th"] h2, html[data-lang="th"] h3 { line-height: 1.3; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--btn-radius, 999px); background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border: 1px solid var(--accent); cursor: pointer; transition: transform .25s, filter .25s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn--line { background: transparent; border-color: currentColor; color: inherit; }
+.btn--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.btn--lineapp { background: #06c755; border-color: #06c755; color: #fff; }
+.btn svg { width: 20px; height: 20px; }
+.kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+html[data-lang="th"] .kicker, html[data-lang="zh"] .kicker { letter-spacing: .04em; }
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section h2 { font-size: clamp(34px, 5vw, 58px); margin-top: 12px; }
+.lead { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 40em; }
+.alt { background: var(--bg2); }
+
+/* header */
+.hd { position: sticky; top: 0; z-index: 100; transition: background .3s, box-shadow .3s; color: var(--hd-ink, var(--hero-ink)); }
+.hd.is-scrolled { background: var(--hd-bg, var(--bg)); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.hd-in { display: flex; align-items: center; gap: 20px; height: var(--hd-h); }
+.logo { font-family: var(--f-display); font-size: 28px; font-weight: 600; text-decoration: none; white-space: nowrap; line-height: 1; }
+.logo small { display: block; font-family: var(--f-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; margin-top: 4px; font-weight: 500; }
+.hd nav { margin-left: auto; }
+.hd nav ul { display: flex; gap: 24px; }
+.hd nav a { text-decoration: none; font-size: 15px; opacity: .85; }
+.hd nav a:hover { opacity: 1; }
+.hd .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.hd .lang-btn { color: inherit; }
+
+/* hero */
+.hero { position: relative; margin-top: calc(-1 * var(--hd-h)); min-height: min(92vh, 820px); display: grid; align-items: end; padding: calc(var(--hd-h) + 60px) 0 64px; isolation: isolate; color: var(--hero-ink); }
+.hero > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-shade, linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, rgba(0,0,0,.8))); }
+.hero h1 { font-size: clamp(46px, 8vw, 104px); max-width: 11em; margin-top: 14px; }
+.hero p.sub { font-size: clamp(17px, 1.6vw, 20px); max-width: 34em; margin-top: 18px; opacity: .92; }
+.hero .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero .kicker { color: var(--hero-kicker, #fff); opacity: .9; }
+.rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; }
+.rating .stars { color: #f6c343; letter-spacing: 2px; }
+.strip { border-bottom: 1px solid var(--line); background: var(--strip-bg, var(--bg)); }
+.strip ul { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; padding: 20px 0; color: var(--muted); font-size: 15px; }
+.strip li { display: flex; align-items: center; gap: 10px; }
+.strip svg { color: var(--accent); }
+
+/* about / split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 84px); align-items: center; }
+.split p { color: var(--muted); margin-top: 18px; font-size: 17px; }
+.ticks { margin-top: 24px; display: grid; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; }
+.ticks svg { color: var(--accent); margin-top: 2px; }
+.pics { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; aspect-ratio: 1/1; }
+.pics .ph:first-child { grid-row: span 2; }
+.pics .ph { border-radius: var(--radius); }
+
+/* highlights (cards) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 36px; }
+.card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.card .ph { aspect-ratio: 4/3; }
+.card .c-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-size: 21px; }
+.card p { color: var(--muted); font-size: 14.5px; }
+.card .price { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--accent); font-size: 18px; }
+
+/* menu / price list */
+.menu-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.menu-head p { color: var(--muted); max-width: 30em; }
+.menu-head a { color: inherit; }
+.m-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; margin-bottom: 18px; }
+.m-tabs::-webkit-scrollbar { display: none; }
+.m-tabs button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 15px; cursor: pointer; min-height: 42px; }
+.m-tabs button[aria-selected="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.m-intro { color: var(--muted); margin-bottom: 14px; }
+.m-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 44px; }
+.m-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.m-item.no-photo { grid-template-columns: 1fr auto; }
+.m-photo { width: 84px; height: 84px; border-radius: 12px; }
+.m-text h4 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.m-text small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.m-text p { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+.m-tag { font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--tag-bg, rgba(0,0,0,.07)); color: var(--accent); letter-spacing: .02em; }
+.m-price { font-family: var(--f-display); font-size: 21px; color: var(--accent); white-space: nowrap; align-self: start; padding-top: 2px; }
+.m-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+.p-table { display: grid; background: var(--card); border-radius: var(--radius); padding: 6px 20px; box-shadow: 0 1px 0 var(--line); }
+.p-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 84px); gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.p-row:last-child { border-bottom: 0; }
+.p-head { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 0 8px; }
+.p-head span { text-align: right; }
+.p-name h4 { font-size: 19px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.p-name small { color: var(--muted); font-size: 13px; }
+.p-name p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.p-cell { text-align: right; font-weight: 700; color: var(--accent); font-size: 17px; }
+.note-box { margin-top: 22px; padding: 16px 18px; border-radius: var(--radius); background: var(--card); border-left: 4px solid var(--accent); color: var(--muted); font-size: 15px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 10px; margin-top: 34px; }
+.gallery .ph { border-radius: 10px; cursor: zoom-in; }
+.gallery .ph.wide { grid-column: span 2; }
+.gallery .ph.tall { grid-row: span 2; }
+.g-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* reviews */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 34px; }
+.review { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 0 var(--line); }
+.review .stars { color: #f0b429; letter-spacing: 2px; }
+.review blockquote { margin: 10px 0 0; font-family: var(--f-display); font-size: 21px; line-height: 1.35; }
+.review cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); font-size: 14px; }
+.score { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
+.score b { font-family: var(--f-display); font-size: 64px; line-height: 1; color: var(--accent); }
+.score span { color: var(--muted); }
+
+/* booking */
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+.book-side p { color: var(--muted); margin-top: 16px; }
+.book-side .ph { margin-top: 28px; aspect-ratio: 4/3; border-radius: var(--radius); }
+.book form { background: var(--card); color: #1d1d1d; padding: clamp(22px, 4vw, 38px); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 60px -40px rgba(0,0,0,.45); }
+.book .acts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+
+/* steps (cómo llegar / cómo funciona) */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; counter-reset: st; }
+.step { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.step .ph { aspect-ratio: 4/3; }
+.step div.s-body { padding: 18px; }
+.step h3 { font-size: 20px; display: flex; gap: 10px; align-items: center; }
+.step h3::before { counter-increment: st; content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body); flex: none; }
+.step p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 5vw, 70px); }
+.hours { margin-top: 24px; }
+.hours div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.hours b { font-weight: 600; white-space: nowrap; }
+.visit small { color: var(--muted); display: block; margin-top: 12px; }
+.visit h3 { font-size: 24px; margin-top: 30px; }
+.visit .line { display: flex; gap: 10px; align-items: center; color: var(--muted); margin-top: 10px; }
+.visit .line a { color: var(--ink); }
+.visit .line svg { color: var(--accent); }
+.map { border-radius: var(--radius); overflow: hidden; min-height: 400px; background: var(--bg2); position: relative; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* footer */
+.ft { border-top: 1px solid var(--line); padding: 36px 0 90px; color: var(--muted); font-size: 14px; }
+.ft-in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.social { display: flex; gap: 10px; }
+.social a { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.social svg { width: 18px; height: 18px; }
+.d-line { position: fixed; right: 18px; bottom: 86px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #06c755; color: #fff; display: grid; place-items: center; cursor: pointer; font: 800 13px/1 system-ui, sans-serif; box-shadow: 0 12px 30px -8px rgba(6, 199, 85, .7); }
+
+@media (max-width: 900px) {
+  .d-burger { display: grid; }
+  .hd nav { position: fixed; inset: 0 0 0 auto; width: min(320px, 85vw); background: var(--bg); color: var(--ink); padding: 100px 28px 28px; transform: translateX(100%); transition: transform .3s; z-index: -1; }
+  .nav-open .hd nav { transform: none; box-shadow: -20px 0 60px rgba(0, 0, 0, .35); }
+  .hd nav ul { flex-direction: column; gap: 4px; }
+  .hd nav a { display: block; font-size: 22px; padding: 12px 0; font-family: var(--f-display); }
+  .hd .btn.hide-m { display: none; }
+  .split, .book, .visit { grid-template-columns: 1fr; }
+  .m-list { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .m-item { grid-template-columns: 70px 1fr; }
+  .m-photo { width: 70px; height: 70px; }
+  .m-item .m-price { grid-column: 2; justify-self: start; font-size: 19px; }
+  .m-item.no-photo .m-price { grid-column: auto; justify-self: end; }
+  .logo { font-size: 23px; }
+  .lang-btn { padding: 0 9px; }
+  .hero .acts .btn { flex: 1 1 100%; }
+  .p-table { padding: 4px 14px; }
+  .p-row { grid-template-columns: 1fr 1fr 1fr; }
+  .p-row .p-name { grid-column: 1 / -1; }
+  .p-head { display: none; }
+  .p-cell { text-align: left; font-size: 16px; }
+  .p-cell::before { content: attr(data-col); display: block; font: 500 11px var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .gallery .ph.wide { grid-column: span 2; }
+}
+.review { margin: 0; }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .card h3 { font-size: 17px; } .card .c-body { padding: 12px; } .card p { font-size: 13.5px; } }
+
+</style>
+  <style>
+/* BETTER TOGETHER — blanco, madera clara, rojo de la escalera */
+:root { --bg: #fafaf8; --bg2: #f1efea; --card: #fff; --ink: #222; --muted: #66625c; --line: rgba(34,34,34,.12);
+  --accent: #c8352b; --accent-ink: #fff; --accent2: #d9b48a; --hd-bg: rgba(250,250,248,.95);
+  --f-display: "DM Serif Display", "Noto Sans Thai", Georgia, serif; --f-body: "DM Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --radius: 12px; --btn-radius: 999px; --ph1: #e2d8cb; --ph2: #b99f82; --tag-bg: rgba(200,53,43,.1);
+  --hero-shade: linear-gradient(180deg, rgba(20,20,20,.55), rgba(20,20,20,.15) 40%, rgba(20,20,20,.85)); }
+.hero { color: #fff; }
+.logo { font-family: var(--f-body); font-weight: 700; letter-spacing: .12em; font-size: 20px; }
+.hd.is-scrolled .logo { color: var(--ink); }
+.hero h1, .section h2 { font-weight: 400; }
+html[data-lang="th"] .hero h1, html[data-lang="th"] .section h2 { font-family: var(--f-body); font-weight: 700; }
+.kicker { color: var(--accent); letter-spacing: .14em; }
+.hero .kicker { color: #ffc9c2; }
+.m-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.strip { background: var(--accent); }
+.strip ul, .strip li, .strip span, .strip svg { color: #fff; }
+.ft { background: #222; color: #fafaf8; }
+
+</style>
+</head>
+<body>
+<div class="demo-banner"><span data-i18n="demo.banner">Website concept by WebsProMakers for Better Together Café & Bistro · Draft</span><a href="https://webspromakers.pages.dev/#work"><svg class="icon" aria-hidden="true"><use href="#d-back"/></svg><span data-i18n="demo.back">Back to WebsProMakers</span></a></div>
+<header class="hd" data-demo-header>
+  <div class="wrap hd-in">
+    <a class="logo" href="#top">BETTER <span style="font-weight:400">TOGETHER</span><small>Café · bistro · work space</small></a>
+    <nav data-demo-nav aria-label="Main"><ul>
+      <li><a href="#how" data-i18n="bt.3">How to get in</a></li>
+      <li><a href="#work" data-i18n="bt.4">Work space</a></li>
+      <li><a href="#menu" data-i18n="bt.5">Menu</a></li>
+      <li><a href="#book" data-i18n="bt.6">Reserve</a></li>
+      <li><a href="#visit" data-i18n="bt.7">Find us</a></li>
+    </ul></nav>
+    <div class="lang" data-lang-switch><button class="lang-btn" type="button" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-lang-current>EN</span></button></div>
+    <a class="btn hide-m" href="#book" data-i18n="bt.cta">Reserve a seat</a>
+    <button class="d-burger" type="button" aria-expanded="false" data-i18n-aria="demo.menu" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="ph"><img data-photo="cowork" data-w="1800" alt="" loading="eager"></div>
+    <div class="wrap">
+      <p class="kicker" data-i18n="bt.9">Café · bistro · work space · Prachathipat Rd</p>
+      <h1 data-i18n="bt.10">Coffee on the 3rd floor. Focus on the 4th.</h1>
+      <p class="sub" data-i18n="bt.11">A hidden café above a stationery shop: big windows, power outlets, Wi-Fi and two resident cats. Open every day 9:30–19:00.</p>
+      <div class="acts">
+        <a class="btn" href="#how" data-i18n="bt.12">How to get in</a>
+        <a class="btn btn--line" href="#menu" data-i18n="bt.13">See the menu</a>
+      </div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <span data-i18n="bt.14">4.7 on Google · 81 reviews</span></p>
+    </div>
+  </section>
+  <div class="strip"><ul class="wrap">
+    <li><svg class="icon" aria-hidden="true"><use href="#d-clock"/></svg><span data-i18n="bt.15">Daily · 9:30 – 19:00</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-wifi"/></svg><span data-i18n="bt.16">Wi-Fi & power outlets</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-users"/></svg><span data-i18n="bt.17">Plenty of seating</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-coffee"/></svg><span data-i18n="bt.18">Café 3F · work 4F</span></li>
+  </ul></div>
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="kicker" data-i18n="bt.19">How to get in</p>
+      <h2 data-i18n="bt.20">The entrance is a little secret</h2>
+      <p class="lead" data-i18n="bt.21">Trip.com called it a café “with a mysterious entrance”. Here is the way up.</p>
+      <div class="steps">
+        <div class="step" data-reveal data-lightbox><div class="ph"><img data-photo="building" data-w="600" data-i18n-alt="bt.22" alt="1. 247 Prachathipat Road"></div><div class="s-body"><h3 data-i18n="bt.23">1. 247 Prachathipat Road</h3><p data-i18n="bt.24">Look for the Better Together building. The ground floor is a stationery and gift shop.</p></div></div>
+        <div class="step" data-reveal data-lightbox><div class="ph"><img data-photo="spiral" data-w="600" data-i18n-alt="bt.25" alt="2. Up to the 3rd floor"></div><div class="s-body"><h3 data-i18n="bt.26">2. Up to the 3rd floor</h3><p data-i18n="bt.27">Take the lift or the stairs. The café counter is on the 3rd floor: order here.</p></div></div>
+        <div class="step" data-reveal data-lightbox><div class="ph"><img data-photo="cowork2" data-w="600" data-i18n-alt="bt.28" alt="3. Work on the 4th floor"></div><div class="s-body"><h3 data-i18n="bt.29">3. Work on the 4th floor</h3><p data-i18n="bt.30">Quiet room with plugs and Wi-Fi upstairs.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section alt" id="work">
+    <div class="wrap split">
+      <div class="pics" data-reveal data-lightbox><div class="ph"><img data-photo="desk" data-w="700" data-i18n-alt="bt.38" alt="Desk by the window"></div><div class="ph"><img data-photo="cat_bed2" data-w="500" data-i18n-alt="bt.39" alt="Resident cat"></div><div class="ph"><img data-photo="seats" data-w="500" data-i18n-alt="bt.40" alt="Seating"></div></div>
+      <div data-reveal>
+        <p class="kicker" data-i18n="bt.31">Work space</p>
+        <h2 data-i18n="bt.32">Made for digital nomads</h2>
+        <p data-i18n="bt.33">“Great spot for digital nomads!” The building was designed in 2021 by VIVE Design Studio to combine retail, café, co-working and a meeting room under one roof.</p>
+        <ul class="ticks"><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="bt.34">Power outlets and Wi-Fi</span></li><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="bt.35">Spacious, clean, natural light</span></li><li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg><span data-i18n="bt.36">Two friendly cats (tell us if you are allergic)</span></li></ul>
+        <div style="margin-top:26px"><button class="btn" type="button" data-demo="wa" data-demo-msg="bt.msg" data-i18n="bt.37">Ask about group seats</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="menu-head"><div><p class="kicker" data-i18n="bt.41">Menu</p><h2 data-i18n="bt.42">Chocolate, matcha and sodas from 75 baht</h2></div><p data-i18n="bt.43">“The food and coffee are delicious and reasonably priced.” Google review.</p></div>
+      <div id="menu-root" data-lightbox></div>
+      <p class="m-note" data-i18n="demo.samplePrices">Drink prices from the café menu on Google (Nov 2026). Food: ask us.</p>
+    </div>
+  </section>
+  <section class="section alt" id="food">
+    <div class="wrap">
+      <p class="kicker" data-i18n="bt.44">Bistro</p>
+      <h2 data-i18n="bt.45">Lunch without leaving your laptop</h2>
+      <div class="cards" data-lightbox>
+        <article class="card" data-reveal><div class="ph"><img data-photo="basil_rice" data-w="600" data-i18n-alt="bt.46" alt="Stir-fried basil beef"></div><div class="c-body"><h3 data-i18n="bt.47">Stir-fried basil beef</h3><p data-i18n="bt.48">With rice and a fried egg.</p><b class="price"></b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="shrimp_pasta" data-w="600" data-i18n-alt="bt.49" alt="Shrimp chilli pasta"></div><div class="c-body"><h3 data-i18n="bt.50">Shrimp chilli pasta</h3><p data-i18n="bt.51">One of the café highlights on Google.</p><b class="price"></b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="katsu_don" data-w="600" data-i18n-alt="bt.52" alt="Katsu don"></div><div class="c-body"><h3 data-i18n="bt.53">Katsu don</h3><p data-i18n="bt.54">Breaded cutlet on rice.</p><b class="price"></b></div></article>
+        <article class="card" data-reveal><div class="ph"><img data-photo="cakes" data-w="600" data-i18n-alt="bt.55" alt="Cakes &amp; bakes"></div><div class="c-body"><h3 data-i18n="bt.56">Cakes & bakes</h3><p data-i18n="bt.57">Daily cakes in the counter, croissants and brownies.</p><b class="price"></b></div></article>
+      </div>
+      <p class="g-note" data-i18n="bt.58">Food prices: ask us.</p>
+    </div>
+  </section>
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <p class="kicker" data-i18n="bt.59">Gallery</p>
+      <h2 data-i18n="bt.60">Inside Better Together</h2>
+      <div class="gallery" data-lightbox>
+        <div class="ph wide tall"><img data-photo="cafe_room" data-w="900" data-i18n-alt="bt.61" alt="Café on the 3rd floor"></div>
+        <div class="ph"><img data-photo="red_terrace" data-w="500" data-i18n-alt="bt.62" alt="Red terrace"></div>
+        <div class="ph"><img data-photo="sign" data-w="500" data-i18n-alt="bt.63" alt="Sharing space sign"></div>
+        <div class="ph"><img data-photo="cat_bed" data-w="500" data-i18n-alt="bt.64" alt="Cat bed"></div>
+        <div class="ph"><img data-photo="iced_pair" data-w="500" data-i18n-alt="bt.65" alt="Iced drinks"></div>
+        <div class="ph wide"><img data-photo="cowork" data-w="500" data-i18n-alt="bt.66" alt="Work room"></div>
+        <div class="ph"><img data-photo="croissant" data-w="500" data-i18n-alt="bt.67" alt="Croissant and coffee"></div>
+        <div class="ph"><img data-photo="stationery" data-w="500" data-i18n-alt="bt.68" alt="Stationery shop"></div>
+        <div class="ph wide"><img data-photo="stairs" data-w="500" data-i18n-alt="bt.69" alt="Red stairs"></div>
+        <div class="ph wide"><img data-photo="window_coffee" data-w="500" data-i18n-alt="bt.70" alt="Coffee by the window"></div>
+      </div>
+      <p class="g-note" data-i18n="bt.71">Photos: guests on Google Maps.</p>
+    </div>
+  </section>
+  <section class="section alt" id="reviews">
+    <div class="wrap">
+      <p class="kicker" data-i18n="bt.72">Reviews</p>
+      <h2 data-i18n="bt.73">81 reviews on Google</h2>
+      <div class="score"><b>4.7</b><span data-i18n="bt.74">out of 5</span></div>
+      <div class="reviews">
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Great spot for digital nomads! The café is on the 3rd floor, while the workspace is located upstairs on the 4th floor.”</blockquote><cite>Tereza S. · Google</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“What makes it special are the two lovely resident cats who add a cozy touch to the environment.”</blockquote><cite>Lim May Sally · Google</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“The food and coffee are delicious and reasonably priced.”</blockquote><cite>Google review</cite></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="book">
+    <div class="wrap book">
+      <div class="book-side" data-reveal><p class="kicker" data-i18n="bt.75">Reserve</p><h2 data-i18n="bt.76">Coming as a team?</h2><p data-i18n="bt.77">Tell us the day, time and how many. We confirm on WhatsApp.</p><div class="ph"><img data-photo="cowork2" data-w="800" data-i18n-alt="bt.78" alt="Work space"></div></div>
+      <form data-demo-form data-reveal>
+        <div class="d-grid">
+          <div class="d-field"><label for="r-name" data-i18n="f.name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
+          <div class="d-field"><label for="r-phone" data-i18n="f.phone">Phone / WhatsApp</label><input id="r-phone" name="phone" type="tel" data-validate="phone" required autocomplete="tel"></div>
+          <div class="d-field"><label for="r-date" data-i18n="f.date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div class="d-field"><label for="r-time" data-i18n="f.time">Time</label><select id="r-time" name="time" required><option value="" data-i18n="f.choose">Choose…</option><option>09:30</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div>
+          <div class="d-field"><label for="r-guests" data-i18n="f.guests">Guests</label><select id="r-guests" name="guests" required><option value="" data-i18n="f.choose">Choose…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10+</option></select></div>
+          <div class="d-field"><label for="r-zone" data-i18n="bt.79">Where</label><select id="r-zone" name="zone"><option data-i18n="bt.80">Café, 3rd floor</option><option data-i18n="bt.81">Work space, 4th floor</option><option data-i18n="bt.82">Ask about the meeting room</option></select></div>
+          <div class="d-field full"><label for="r-msg" data-i18n="f.message">Message (optional)</label><textarea id="r-msg" name="message" data-i18n-ph="bt.83" placeholder="We need plugs for 4 laptops…"></textarea></div>
+        </div>
+        <div class="acts">
+          <button class="btn" type="submit" data-i18n="bt.84">Send request</button>
+          <button class="btn btn--wa" type="button" data-demo="wa" data-demo-msg="bt.msg"><svg aria-hidden="true"><use href="#d-wa"/></svg><span data-i18n="bt.85">WhatsApp</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="section alt" id="visit">
+    <div class="wrap visit">
+      <div data-reveal>
+        <p class="kicker" data-i18n="bt.86">Find us</p>
+        <h2 data-i18n="bt.87">247 Prachathipat Road</h2>
+        <div class="hours"><div><span data-i18n="bt.88">Every day</span><b>09:30 – 19:00</b></div></div>
+        <small data-i18n="bt.89">Café on the 3rd floor, work space on the 4th. Lift and stairs.</small>
+        <h3 data-i18n="bt.90">Contact</h3>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span>247 Prachathipat Road, 3rd floor, Hat Yai, Songkhla 90110</span></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="#" data-demo="call">099 227 1340</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-wa"/></svg><a href="#" data-demo="wa" data-demo-msg="bt.msg">WhatsApp</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-fb"/></svg><a href="#" data-demo="social" data-demo-text="Facebook · BetterTogetherHatyai">Facebook · BetterTogetherHatyai</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg><a data-map-link="Better Together Café & Bistro, 247 Prachathipat Road, Hat Yai" data-i18n="demo.openMaps">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <div class="map"><iframe data-map="Better Together Café & Bistro, 247 Prachathipat Road, Hat Yai" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <small data-i18n="demo.mapNote">Real location of Better Together Café & Bistro.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span><b class="logo" style="font-size:22px">BETTER <span style="font-weight:400">TOGETHER</span></b> · <span data-i18n="bt.91">Café, bistro & work space, Hat Yai.</span></span>
+    <div class="social"><a href="#" data-demo="social" data-demo-text="Facebook · BetterTogetherHatyai" aria-label="fb"><svg class="icon" aria-hidden="true"><use href="#d-fb"/></svg></a></div>
+  </div>
+</footer>
+<button class="d-wa" type="button" data-demo="wa" data-demo-msg="bt.msg" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#d-wa"/></svg></button>
+<script>
+/* assets/js/config.js */
+/* WEBSPROMAKERS — Configuración de la demo de Better Together Café & Bistro. */
+window.WPM_CONFIG = {
+  "companyName": "Better Together Café & Bistro",
+  "agencyUrl": "https://webspromakers.pages.dev",
+  "siteUrl": "https://webspromakers.pages.dev",
+  "contact": {
+    "whatsapp": "",
+    "phone": "",
+    "email": "",
+    "location": "Hat Yai, Songkhla"
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "linkedin": ""
+  },
+  "forms": {
+    "web3formsAccessKey": ""
+  },
+  "analytics": {
+    "gaMeasurementId": ""
+  },
+  "map": {
+    "query": "Better Together Café & Bistro, 247 Prachathipat Road, Hat Yai"
+  },
+  "languages": [
+    {
+      "code": "en",
+      "label": "English",
+      "short": "EN"
+    },
+    {
+      "code": "th",
+      "label": "ภาษาไทย",
+      "short": "TH"
+    }
+  ]
+};
+
+</script>
+<script>
+/* assets/js/photos.js */
+/* Fotos de la ficha de Google Maps del negocio (nov. 2026). Pedir permiso o fotos propias antes de publicar. */
+window.WPM_PHOTOS = {
+  "terrace": "g:gps-cs-s/ANWiy9QiKWZJI8tryWwXbkTX9sDjhcYCzuCsyx2_FZZp5kQnHAib0CLfc3ptZZq-SF7vZFK6U4ZMheUC2-0nax0LWTNSkb9peGBnoRgCvs4810wHRe2iVZiTL8LCuFHMJwcVq3Sf_c8",
+  "katsu_don": "g:gps-cs-s/ANWiy9RJxsbWLW6rE3MmBcj1GfpZeamBqeec99PKxHj4oCRWgNuwdLXwuxCHhBsO8oAYyVirKcTAOj2ZUkzUkerRNtexCO_jm2KN0yhFVSiskJ3olni8aa1C8H9whpu-AJjlppsqZv5mE6fBPYM",
+  "slide": "g:gps-cs-s/ANWiy9QvaUD4UU7_ePR-jWB394-WvmyhhaEXIf6ODjOIGs7SMtsj8S2v2RgBm-TPYuhZhHz1x5HtbI1lLzuXgeAjZ9fDSR9tfdZMX4pBW1ZyWK1aFe4BRW1bDO-YUM9wzkb5lQh6DrBZ",
+  "menu": "g:gps-cs-s/ANWiy9SK-CB_v-9y7Lsom6znId8XZbzGrBAfyVBUhVUEmAauSS71PhFBYRqPmWSe2kUih_15y1jbsHNrym1xooWMBQmFW73E6foEdt-YMrC6T1-CXmJDnMIcyYagiOwa4-BM_K1naeKVoQ",
+  "quesadilla": "g:gps-cs-s/ANWiy9SY6XK5yVVH2JI65SHBqqJ-ms83acil5vySXgJn4yf7IOpSH6bBDQtc3pGlNinC5aghzRGoVf8LzEyR3I1RRdHus8gz2nWbq13dHh-UjhFujQy7BWK-YjLNBDbrVN1sfhoAfkH4Vg",
+  "cafe_room": "g:gps-cs-s/ANWiy9TQZYI2_AqSr7Fm1a3S8VeaE0fybkE55lB55HwMZKLCAHWer86jf4nBM1sS7at1uGNbEfR2N7R8YjtQD_9keJHS1PlOhWRqbits1uUReDXeg6xbMBfPdqFuP9appIraDtoh9cs",
+  "iced_pair": "g:gps-cs-s/ANWiy9SZzjQAesSEzR2aOFvF0yvANu78cQ9WhXXLIdk6ftG58rHGSotK3Hegb74tPUlScXgElhaDsFdjnkGvtcmRID_KT6vsqhOmMa9frO79xRcdaEruhZqxPeGXldtIIy2nnHYRpbZYkbxt4cqC",
+  "window_coffee": "g:gps-cs-s/ANWiy9RlEIW_QhJlgl6a2TBHTzuq2P31k1qoCJAa4Tlwd89dgh8Q6UOoYP0xbidhQFyk9EZXhUISeRiXZ7nmCaZiyGAAopuwfE0iJEHzOhMt698kMQ8xVrjqiVgIIBXfALaXk5JqUYYmOsypUy8",
+  "pink_drink": "g:gps-cs-s/ANWiy9Rjtt_IWQVm9xrxNny8yC7PXtWwWAcfQ2Fap-dRuJa9cVwBMlYsJ1IjrQkLoXnbgC57HEHBCt3c78bPf9n7cZS0WvF7raJ9hZcGcjooU21nr_L7iLFknGKlflcgxV_1OtfBvmsB",
+  "red_corner": "g:gps-cs-s/ANWiy9TTdjLBZNLQnheA_GHCJ3elgkK60Dzt9Tul46mgf_hYn0FK487vGVOh1L1K5l7zO9ZfIK07rn1-Ca8FR4hWo5sL3wTU8JE65UwrpmuwUzRG0kp76kKzNSDc38vObX_vvhHxQ5yOx5qLAQ4",
+  "cakes": "g:gps-cs-s/ANWiy9SJq_7VxbqFJzOCwoqGmd2MA0SuqD-YVJsFEnTxHkONha1y8FepF01wVuYosQKMHS2sTeyypfabCLq0hm6xEOKyu0cptweH-Z27IsnFrGZ-tndL2OlArG63X5dmIH6LRLXVTOIk4icyMMsG",
+  "choc_brownie": "g:gps-cs-s/ANWiy9STD6RAtUVSaTzN0xvo7p7h_YUNyI3iUIWX4vhPIlmUJGR0J7t31ZCWjTVXEJVEA7GC2SLXety_bXQqHxLc0nMYLeZsyQTuaeNiP8n_ErfGmOoLOu8cpRiYp7eEFIX8QA-zh3L_nQ",
+  "shrimp_pasta": "g:gps-cs-s/ANWiy9QMxhXj20NNgf0LV98IGkzLl-Akev7MgGEtillQ2yiSaVLU-dHZPR-rXvdHGpli92bveqNix1KUMweU86rVphH7XuOo-iA8pDdRLTogGaSkzxJ1bny34epxL2RK56MwPZVckHuU",
+  "building": "g:gps-cs-s/ANWiy9RFYE2IK02xkr1bk46SvqJ1OXMak97QL14mJJWzjJczK55P-dhdREb_CnP6ZnwPN3et-KHWFQJ6pLUytqLTEkhEw-CKRxhl1b-hkPiJsojVugnNHVtJH8cwdRtcC6P0B3OlWciR0otMR4d2",
+  "red_terrace": "g:gps-cs-s/ANWiy9SvpwSyHFgDxqIjXXVRl6SNbBOxCU6mYifHluqzfJg-TJbjuJgBYXi5W24naynPakmzFFt7XMMbnw6ssfXgp1-KFTrLmDY9LdfVXDXOT4T-8jao2TpPFajhVmbxG_Szh8ttNBAnJWTZ_IOe",
+  "stairs": "g:gps-cs-s/ANWiy9RXGoKrxHklrEEaa_e1UqRzXk59fuFaeiuPKK-WYIOPtqLyCoD7qREKWR_ZYhwgUo8p4aQfu-GD4K1LyP_rGtadK7ryTfuoNcCvXI5CxzQsfjzKHuHMoi-jOd-x6Tmynzsggqk",
+  "cowork": "g:gps-cs-s/ANWiy9TAWl9WV31MEEXr01iCpotSUzNjb_FpE-5kbGLhtugJ3SrP-8Sm7Q-iMsyhVmILPzejzk-2LErgKfo6BwIvsuwU1RO6xHBDbalkmNJJXW7UqWlbDo9GVaY00z6XEmHfO2tDzjH-mPPaKw",
+  "cowork2": "g:gps-cs-s/ANWiy9QCvMm593IkWzONafyXD2lwbzsQATJgVQXJVDf5I8RX46TggrCKI88ytRaoAM26ddCWeus-rMnMy6Fq0JqDzAQLmBm-WkGMBWsiq4j-ZGrORbTzT9HgdoqvhzWb6C7SvCVNKGTq",
+  "stationery": "g:gps-cs-s/ANWiy9Sip53J-LuB2xJWRBh51xjlK4E_lO6n6hoQ6uph_wFj2xSniUXLzwidbpfN7BnmWKY5m6tP4B3WrdTRtw4X7T4au8JPc9XCzl-AIQgG-u3OnbqViu9q_nBzsLvaJmrDusXR-4c",
+  "spiral": "g:gps-cs-s/ANWiy9QeY3NKNXOMK_cBzAiBkd8y9rZsZOj-1rfKplXnOiErJoG0AEA2ti4aMyO3C_sCXHso9SGRScLRdQRHk6ncPU59qeo3likXDoQUb1INN-QyRQ9N1mWPF79Fvn4YiT2k1tJAn0WhH2ZmHeH6",
+  "basil_rice": "g:gps-cs-s/ANWiy9TfYFY2cYNsrbXxIcchafGMiQ6u46drv8tRKtmWu0MyDUHu5P1HfvIt0SEJ1iwNLgpL1OBD9CMKfanFYSYk5KBzn2ssDHs33YvpLMUTu20Jq6UODIqD2EpM-iWYp8yhgxG_gxIW8w",
+  "sign": "g:gps-cs-s/ANWiy9Q9BqUtGPMTJj26wZMF3rYobGsy6J4m-pXMhy4s8uxHLKzLsByc_O6o_WRAx4_LUHq2JtQdnXWbJrycx5sxGwDpuAxWbZNS38xxl2DUzjmasZxgSLJLbVMWtJ1JvNywnC1p-qB6Sg1dAddA",
+  "desk": "g:gps-cs-s/ANWiy9R8cIaBgLYc6fa2Jt2_Bvkl3-oSQwbmwejyOXh8Ss5IoHTLqo9qdQ9JBzst08FyPd2kMtJSC5LbkfeBXooRkkILPfK-8WDthXVkg-guMbgF1_vLq1HwaKKEHebuBfYGt9ev3A46",
+  "cat_bed": "g:gps-cs-s/ANWiy9SxTwrcVKCAjQDlnGD69eIgMJ3FpREwxFr-OAJWuWK8yON-e1PkX-1LLbye-TmTB7ObEu01Z1ET_-olpkbitZe8TM1cAsChWfk76QwHOvQr0yj59MvhBXNR4sxuLFOXy9rzWcFU",
+  "croissant": "g:gps-cs-s/ANWiy9QXVXC_dBFrwWi8k9wDiXIGQXKoidnQKVtbP9ggxs4oEHAwcR7LsPlbxD9cZBsIeqERuHNR2BZlQNvql5XDH-NMIIGojYMBerbzzhgoJfxH2fxnU4QF6J8Yo52KGgaEMKsukHPi",
+  "cat_bed2": "g:gps-cs-s/ANWiy9RwDemTe4HaGL5L-qd7usRLPXxXpxUHeLnDgGKDjkgSlH5qJYZY-4HOE14GjgSBFvReX56zx3DL9I5dtvJfOkXevSLCRhUpUNTaVZTPx0vgUi8l2Unj6D5p3TxWoBclXFatoqfb",
+  "seats": "g:gps-cs-s/ANWiy9Toeym_zNHkxWb0gjLjIXUqG_KPVGSMqVMVK37Faejxd6aAswBQlqcBHTjwiLoaHdIyKMdikHDzTXJqmYLvFsHRK1b46-EAARV0FEz0otxkzFq1CJxlfMD5GGASOlmms9eGwHmlqA",
+  "rice_bowls": "g:gps-cs-s/ANWiy9R_4__N8NuOe6UZB2l2Vmf5S4D4Oca5k7oiikA9PpKmrd23LtzcgkuBXKg1MM-afn7o8o0qk2Su-UT0I74PXJf1FHkwcw6sqsHCyT3ePyFAz0Ypgk1Fo2naY487g5_LrifRu5-k",
+  "matcha": "g:gps-cs-s/ANWiy9QZsxh9YXStoAgPKFp_PGL3D9ZqgXTYL-5n5Y5wAzQSrVXB7Xnam042F8qdW97N5OkGpr8RusTOGI8fQP90d5yyu2xU8CfFJ8i38rtMJDmtSeq74TKKvCK8p_Uw3iKMcVrKZK9F9naD52k",
+  "eatery": "g:gps-cs-s/ANWiy9TnMNYTxYGHs5SgN10CZ0fMyqzq-76u_fCHIuR6ptVRQTq2Y19L_ASJrA1lblTI3_XbZh-UP_yjhGa9ZG2IS9uhhlM24B0M1FWizlCTZ6jTJpwFoP9RIiSuMxp1_dKlRJBl43E"
+};
+
+</script>
+<script>
+/* assets/js/core.js */
+/* ==========================================================================
+   WEBSPROMAKERS — CORE (idiomas, fotos, datos de contacto, validación)
+   Se usa en la web principal y en todas las demos.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CFG = window.WPM_CONFIG || {};
+  var LANGS = (CFG.languages || [{ code: "en", label: "English", short: "EN" }]);
+  var CODES = LANGS.map(function (l) { return l.code; });
+  var DEFAULT = CODES[0];
+  var STORE_KEY = "wpm-lang";
+  var HTML_LANG = { en: "en", ms: "ms", es: "es", zh: "zh-CN", th: "th" };
+
+  var dict = {};       // dict[lang][key]
+  var en = {};         // English snapshot taken from the HTML
+  var current = DEFAULT;
+
+  /* ---------- small helpers ---------- */
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function get(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o && o[k] != null ? o[k] : undefined; }, obj);
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- i18n ---------- */
+  function addStrings(lang, obj) {
+    dict[lang] = dict[lang] || {};
+    for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) dict[lang][k] = obj[k];
+  }
+  function t(key, lang) {
+    lang = lang || current;
+    var v = dict[lang] && dict[lang][key];
+    if (v == null) v = (dict.en && dict.en[key]) != null ? dict.en[key] : en[key];
+    return v == null ? key : v;
+  }
+  var ATTRS = [["data-i18n-ph", "placeholder"], ["data-i18n-aria", "aria-label"], ["data-i18n-alt", "alt"], ["data-i18n-title", "title"], ["data-i18n-content", "content"]];
+
+  function snapshot() {
+    $all("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in en)) en[k] = el.textContent.trim(); });
+    $all("[data-i18n-html]").forEach(function (el) { var k = el.getAttribute("data-i18n-html"); if (!(k in en)) en[k] = el.innerHTML.trim(); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { var k = el.getAttribute(a[0]); if (!(k in en)) en[k] = el.getAttribute(a[1]) || ""; });
+    });
+  }
+
+  function apply(lang) {
+    if (CODES.indexOf(lang) < 0) lang = DEFAULT;
+    current = lang;
+    document.documentElement.lang = HTML_LANG[lang] || lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { el.setAttribute(a[1], t(el.getAttribute(a[0]))); });
+    });
+    // Re-translate visible validation messages
+    $all("[data-err-key]").forEach(function (el) { el.textContent = t(el.getAttribute("data-err-key")); });
+    $all("[data-lang-current]").forEach(function (el) {
+      var l = LANGS.filter(function (x) { return x.code === lang; })[0];
+      el.textContent = l ? l.short : lang.toUpperCase();
+    });
+    $all("[data-lang-option]").forEach(function (el) {
+      el.setAttribute("aria-checked", el.getAttribute("data-lang-option") === lang ? "true" : "false");
+    });
+    store(STORE_KEY, lang);
+    document.dispatchEvent(new CustomEvent("wpm:lang", { detail: { lang: lang } }));
+  }
+
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && CODES.indexOf(q) >= 0) return q;
+    var s = store(STORE_KEY);
+    if (s && CODES.indexOf(s) >= 0) return s;
+    return DEFAULT;
+  }
+
+  /* ---------- language switcher ---------- */
+  function buildSwitchers() {
+    $all("[data-lang-switch]").forEach(function (box) {
+      var btn = box.querySelector("button");
+      var menu = document.createElement("ul");
+      menu.className = "lang-menu";
+      menu.setAttribute("role", "menu");
+      menu.hidden = true;
+      LANGS.forEach(function (l) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "menuitemradio");
+        b.setAttribute("data-lang-option", l.code);
+        b.setAttribute("lang", HTML_LANG[l.code] || l.code);
+        b.textContent = l.label;
+        b.addEventListener("click", function () { apply(l.code); close(); btn.focus(); });
+        li.appendChild(b); menu.appendChild(li);
+      });
+      box.appendChild(menu);
+      function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        $all(".lang-menu").forEach(function (m) { m.hidden = true; });
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) { var first = menu.querySelector('[aria-checked="true"]') || menu.querySelector("button"); first && first.focus(); }
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); btn.focus(); }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          var items = $all("button", menu), i = items.indexOf(document.activeElement);
+          if (i < 0) return;
+          e.preventDefault();
+          items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+        }
+      });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    });
+  }
+
+  /* ---------- photos ---------- */
+  function photoUrl(val, w) {
+    if (!val) return "";
+    if (val.indexOf("u:") === 0) return "https://images.unsplash.com/photo-" + val.slice(2) + "?auto=format&fit=crop&w=" + w + "&q=70";
+    if (val.indexOf("g:") === 0) return "https://lh3.googleusercontent.com/" + val.slice(2) + "=w" + w + "-k-no";
+    return val;
+  }
+  function loadPhotos(root) {
+    var P = window.WPM_PHOTOS || {};
+    $all("img[data-photo]", root).forEach(function (img) {
+      if (img.getAttribute("src")) return;
+      var val = P[img.getAttribute("data-photo")];
+      var w = parseInt(img.getAttribute("data-w") || "800", 10);
+      if (!val) { img.classList.add("is-missing"); return; }
+      img.addEventListener("error", function () { img.classList.add("is-missing"); }, { once: true });
+      img.decoding = "async";
+      if (!img.hasAttribute("loading")) img.loading = "lazy";
+      if (val.indexOf("u:") === 0 || val.indexOf("g:") === 0) img.srcset = photoUrl(val, w) + " 1x, " + photoUrl(val, Math.min(w * 2, 2400)) + " 2x";
+      img.src = photoUrl(val, w);
+    });
+  }
+
+  /* ---------- config-driven contact details ---------- */
+  function waLink(number, text) {
+    return "https://wa.me/" + String(number).replace(/[^\d]/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  function bindConfig() {
+    var c = CFG.contact || {}, s = CFG.social || {};
+    $all("[data-cfg-text]").forEach(function (el) {
+      var v = get(CFG, el.getAttribute("data-cfg-text"));
+      if (v) { el.textContent = v; el.removeAttribute("data-i18n"); el.classList.remove("is-empty"); }
+      else { el.setAttribute("data-i18n", "common.soon"); el.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-mail]").forEach(function (a) {
+      if (c.email) a.href = "mailto:" + c.email; else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-tel]").forEach(function (a) {
+      if (c.phone) a.href = "tel:" + c.phone.replace(/[^\d+]/g, ""); else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-social]").forEach(function (a) {
+      var url = s[a.getAttribute("data-social")];
+      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true;
+    });
+    $all("[data-social-group]").forEach(function (g) {
+      if (!$all("[data-social]:not([hidden])", g).length) g.classList.add("is-empty");
+    });
+    $all("[data-map]").forEach(function (f) {
+      var q = f.getAttribute("data-map") || (CFG.map && CFG.map.query) || "Langkawi";
+      f.src = "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+    });
+    $all("[data-map-link]").forEach(function (a) {
+      var q = a.getAttribute("data-map-link") || (CFG.map && CFG.map.query) || "Langkawi";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+    $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+  // WhatsApp links of the agency (main site). Demos use their own demo modal.
+  function bindWhatsApp() {
+    var num = (CFG.contact || {}).whatsapp;
+    $all("[data-wa]").forEach(function (a) {
+      function refresh() {
+        if (num) { a.href = waLink(num, t(a.getAttribute("data-wa") || "wa.default")); a.target = "_blank"; a.rel = "noopener"; }
+        else { a.href = "#contact"; a.removeAttribute("target"); }
+      }
+      refresh();
+      document.addEventListener("wpm:lang", refresh);
+      if (!num) a.addEventListener("click", function () { toast(t("toast.waSoon")); });
+    });
+  }
+
+  /* ---------- analytics (only if configured) ---------- */
+  function analytics() {
+    var id = CFG.analytics && CFG.analytics.gaMeasurementId;
+    if (!id) return;
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "wpm-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 4200);
+  }
+
+  /* ---------- form validation ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_RE = /^\+?[\d\s\-().]{7,20}$/;
+  function fieldError(field) {
+    var v = (field.value || "").trim();
+    if (field.required && !v) return field.tagName === "SELECT" ? "val.select" : "val.required";
+    if (v && field.type === "email" && !EMAIL_RE.test(v)) return "val.email";
+    if (v && field.getAttribute("data-validate") === "phone" && !PHONE_RE.test(v)) return "val.phone";
+    if (v && field.type === "number") {
+      var n = Number(v), min = field.min !== "" ? Number(field.min) : null, max = field.max !== "" ? Number(field.max) : null;
+      if (isNaN(n) || (min !== null && n < min) || (max !== null && n > max)) return "val.number";
+    }
+    if (v && field.type === "date" && field.min && v < field.min) return "val.date";
+    if (v && field.type === "date" && field.getAttribute("data-closed-days")) {
+      var wd = new Date(v + "T12:00:00").getDay();
+      if (field.getAttribute("data-closed-days").split(",").indexOf(String(wd)) >= 0) return "val.closed";
+    }
+    if (field.getAttribute("data-after")) {
+      var other = field.form && field.form.querySelector("#" + field.getAttribute("data-after"));
+      if (v && other && other.value && v <= other.value) return "val.after";
+    }
+    if (field.minLength > 0 && v && v.length < field.minLength) return "val.short";
+    return null;
+  }
+  function showError(field, key) {
+    var id = field.id + "-err", box = document.getElementById(id);
+    if (!box) {
+      box = document.createElement("p");
+      box.id = id; box.className = "field-error";
+      field.parentNode.appendChild(box);
+    }
+    if (key) {
+      box.textContent = t(key); box.setAttribute("data-err-key", key);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", id);
+    } else {
+      box.textContent = ""; box.removeAttribute("data-err-key");
+      field.removeAttribute("aria-invalid");
+    }
+  }
+  function validateForm(form) {
+    var first = null;
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (f.type === "hidden" || f.disabled || f.name === "botcheck") return;
+      var k = fieldError(f);
+      showError(f, k);
+      if (k && !first) first = f;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function liveValidate(form) {
+    form.setAttribute("novalidate", "");
+    $all("input, select, textarea", form).forEach(function (f) {
+      var ev = f.tagName === "SELECT" || f.type === "date" ? "change" : "blur";
+      f.addEventListener(ev, function () { if (f.value || f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+      f.addEventListener("input", function () { if (f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+    });
+    // Dates cannot be in the past
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    $all('input[type="date"]', form).forEach(function (d) { d.min = today.toISOString().slice(0, 10); });
+  }
+  function formData(form) {
+    var out = {};
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (!f.name || f.type === "hidden" || f.name === "botcheck") return;
+      var label = form.querySelector('label[for="' + f.id + '"]');
+      var val = f.tagName === "SELECT" && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : f.value;
+      out[f.name] = { label: label ? label.textContent.replace(/\*/g, "").trim() : f.name, value: (val || "").trim() };
+    });
+    return out;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function reveal() {
+    var els = $all("[data-reveal]");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (e) { e.classList.add("is-in"); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    snapshot();
+    bindConfig();
+    buildSwitchers();
+    bindWhatsApp();
+    loadPhotos();
+    apply(initialLang());
+    reveal();
+    analytics();
+    document.documentElement.classList.add("js-ready");
+  }
+
+  window.WPM = {
+    config: CFG, addStrings: addStrings, t: t, apply: apply, lang: function () { return current; },
+    toast: toast, validateForm: validateForm, liveValidate: liveValidate, formData: formData,
+    waLink: waLink, loadPhotos: loadPhotos, $all: $all, boot: boot
+  };
+})();
+
+</script>
+<script>
+/* assets/js/demo.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Motor común de las demos
+   - Textos comunes en 4 idiomas
+   - Modal "esto es una demo" (WhatsApp, redes, llamadas, formularios)
+   - Pestañas, filtros, galería, menú móvil
+   Cada demo registra su propio contenido con DEMO.onRender(fn)
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings, t = W.t, $all = W.$all;
+
+  add("en", {
+    "demo.banner": "Concept demo by WebsProMakers · Fictitious business",
+    "demo.back": "Back to WebsProMakers",
+    "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp",
+    "demo.title.form": "Request ready",
+    "demo.title.social": "Social media",
+    "demo.title.call": "Phone call",
+    "demo.title.email": "Email",
+    "demo.wa": "On a real website, this button opens WhatsApp with the business and this message ready to send:",
+    "demo.social": "On a real website, this icon opens the business’s social media profile.",
+    "demo.call": "On a real website, this button calls the business directly with one tap.",
+    "demo.email": "On a real website, this opens an email to the business.",
+    "demo.form": "This is a demo, so nothing has been sent. On a real website, the business would receive this request by email or WhatsApp:",
+    "demo.cta": "Would you like this for your business?",
+    "demo.ctaBtn": "Talk to WebsProMakers",
+    "demo.close": "Close",
+    "demo.menu": "Menu",
+    "demo.mapNote": "The map shows the area. This business is fictitious.",
+    "demo.samplePrices": "Sample prices for demonstration.",
+    "demo.openMaps": "Open in Google Maps",
+    "f.name": "Name", "f.phone": "Phone / WhatsApp", "f.email": "Email", "f.date": "Date", "f.time": "Time", "f.guests": "Guests",
+    "f.message": "Message (optional)", "f.checkin": "Check-in", "f.checkout": "Check-out", "f.room": "Room type", "f.choose": "Choose…",
+    "f.adults": "Adults", "f.children": "Children", "f.tour": "Tour", "f.hotel": "Hotel for pick-up (optional)",
+    "val.required": "Please fill in this field.", "val.select": "Please choose an option.", "val.email": "Please enter a valid email address.",
+    "val.phone": "Please enter a valid phone number, e.g. +60 12 345 6789.", "val.number": "Please enter a valid number.",
+    "val.date": "Please choose a date from today onwards.", "val.after": "This date must be after the first one.", "val.short": "Please write a little more."
+  });
+  add("ms", {
+    "demo.banner": "Demo konsep oleh WebsProMakers · Perniagaan rekaan",
+    "demo.back": "Kembali ke WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Permintaan sedia", "demo.title.social": "Media sosial", "demo.title.call": "Panggilan telefon", "demo.title.email": "E-mel",
+    "demo.wa": "Di laman web sebenar, butang ini membuka WhatsApp dengan perniagaan dan mesej ini sedia untuk dihantar:",
+    "demo.social": "Di laman web sebenar, ikon ini membuka profil media sosial perniagaan.",
+    "demo.call": "Di laman web sebenar, butang ini terus menghubungi perniagaan dengan satu sentuhan.",
+    "demo.email": "Di laman web sebenar, ini membuka e-mel kepada perniagaan.",
+    "demo.form": "Ini ialah demo, jadi tiada apa-apa dihantar. Di laman web sebenar, perniagaan akan menerima permintaan ini melalui e-mel atau WhatsApp:",
+    "demo.cta": "Mahukan ini untuk perniagaan anda?", "demo.ctaBtn": "Hubungi WebsProMakers", "demo.close": "Tutup", "demo.menu": "Menu",
+    "demo.mapNote": "Peta menunjukkan kawasan. Perniagaan ini rekaan.", "demo.samplePrices": "Harga contoh untuk demonstrasi.", "demo.openMaps": "Buka di Google Maps",
+    "f.name": "Nama", "f.phone": "Telefon / WhatsApp", "f.email": "E-mel", "f.date": "Tarikh", "f.time": "Masa", "f.guests": "Tetamu",
+    "f.message": "Mesej (pilihan)", "f.checkin": "Daftar masuk", "f.checkout": "Daftar keluar", "f.room": "Jenis bilik", "f.choose": "Pilih…",
+    "f.adults": "Dewasa", "f.children": "Kanak-kanak", "f.tour": "Lawatan", "f.hotel": "Hotel untuk dijemput (pilihan)",
+    "val.required": "Sila isi ruangan ini.", "val.select": "Sila pilih satu pilihan.", "val.email": "Sila masukkan alamat e-mel yang sah.",
+    "val.phone": "Sila masukkan nombor telefon yang sah, cth. +60 12 345 6789.", "val.number": "Sila masukkan nombor yang sah.",
+    "val.date": "Sila pilih tarikh mulai hari ini.", "val.after": "Tarikh ini mesti selepas tarikh pertama.", "val.short": "Sila tulis sedikit lagi."
+  });
+  add("es", {
+    "demo.banner": "Demo conceptual de WebsProMakers · Negocio ficticio",
+    "demo.back": "Volver a WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Solicitud lista", "demo.title.social": "Redes sociales", "demo.title.call": "Llamada", "demo.title.email": "Email",
+    "demo.wa": "En una web real, este botón abre WhatsApp con el negocio y este mensaje listo para enviar:",
+    "demo.social": "En una web real, este icono abre el perfil del negocio en redes sociales.",
+    "demo.call": "En una web real, este botón llama al negocio con un solo toque.",
+    "demo.email": "En una web real, esto abre un email dirigido al negocio.",
+    "demo.form": "Esto es una demo, así que no se ha enviado nada. En una web real, el negocio recibiría esta solicitud por email o WhatsApp:",
+    "demo.cta": "¿Quieres esto para tu negocio?", "demo.ctaBtn": "Habla con WebsProMakers", "demo.close": "Cerrar", "demo.menu": "Menú",
+    "demo.mapNote": "El mapa muestra la zona. Este negocio es ficticio.", "demo.samplePrices": "Precios de ejemplo para la demostración.", "demo.openMaps": "Abrir en Google Maps",
+    "f.name": "Nombre", "f.phone": "Teléfono / WhatsApp", "f.email": "Email", "f.date": "Fecha", "f.time": "Hora", "f.guests": "Personas",
+    "f.message": "Mensaje (opcional)", "f.checkin": "Entrada", "f.checkout": "Salida", "f.room": "Tipo de habitación", "f.choose": "Elige…",
+    "f.adults": "Adultos", "f.children": "Niños", "f.tour": "Excursión", "f.hotel": "Hotel de recogida (opcional)",
+    "val.required": "Rellena este campo.", "val.select": "Elige una opción.", "val.email": "Introduce un email válido.",
+    "val.phone": "Introduce un teléfono válido, p. ej. +60 12 345 6789.", "val.number": "Introduce un número válido.",
+    "val.date": "Elige una fecha a partir de hoy.", "val.after": "Esta fecha debe ser posterior a la primera.", "val.short": "Escribe un poco más, por favor."
+  });
+  add("zh", {
+    "demo.banner": "WebsProMakers 概念演示 · 虚构商家",
+    "demo.back": "返回 WebsProMakers", "demo.isDemo": "演示",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "申请已生成", "demo.title.social": "社交媒体", "demo.title.call": "电话", "demo.title.email": "电子邮件",
+    "demo.wa": "在真实网站上，此按钮会打开与商家的 WhatsApp 对话，并附上这条待发送的消息：",
+    "demo.social": "在真实网站上，此图标会打开商家的社交媒体主页。",
+    "demo.call": "在真实网站上，此按钮可一键直接拨打商家电话。",
+    "demo.email": "在真实网站上，这会打开发给商家的电子邮件。",
+    "demo.form": "这是演示，因此没有发送任何内容。在真实网站上，商家会通过电子邮件或 WhatsApp 收到以下申请：",
+    "demo.cta": "想为您的生意也做一个吗？", "demo.ctaBtn": "联系 WebsProMakers", "demo.close": "关闭", "demo.menu": "菜单",
+    "demo.mapNote": "地图显示的是所在区域。此商家为虚构。", "demo.samplePrices": "价格仅为演示示例。", "demo.openMaps": "在 Google 地图中打开",
+    "f.name": "姓名", "f.phone": "电话 / WhatsApp", "f.email": "电子邮箱", "f.date": "日期", "f.time": "时间", "f.guests": "人数",
+    "f.message": "留言（选填）", "f.checkin": "入住", "f.checkout": "退房", "f.room": "房型", "f.choose": "请选择…",
+    "f.adults": "成人", "f.children": "儿童", "f.tour": "行程", "f.hotel": "接送酒店（选填）",
+    "val.required": "请填写此项。", "val.select": "请选择一个选项。", "val.email": "请输入有效的电子邮箱。",
+    "val.phone": "请输入有效的电话号码，例如 +60 12 345 6789。", "val.number": "请输入有效的数字。",
+    "val.date": "请选择今天或之后的日期。", "val.after": "此日期必须晚于第一个日期。", "val.short": "请再多写一点。"
+  });
+
+  /* ---------- shared icon sprite ---------- */
+  var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<symbol id="d-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.6 9.6 0 0 0-8.3 14.5L2.3 21.8l5.3-1.4A9.6 9.6 0 1 0 12 2.2zm0 17.6a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.1-1.3-.6-.6-1-1.2-1.3-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/></symbol>' +
+    '<symbol id="d-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.2a7 7 0 0 1 14 0c0 5.1-7 11.2-7 11.2z"/><circle cx="12" cy="10.2" r="2.5"/></symbol>' +
+    '<symbol id="d-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/></symbol>' +
+    '<symbol id="d-call" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5L8 9.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>' +
+    '<symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>' +
+    '<symbol id="d-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>' +
+    '<symbol id="d-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol>' +
+    '<symbol id="d-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.3 4.2 5 4.5"/></symbol>' +
+    '<symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></symbol>' +
+    '<symbol id="d-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
+    '<symbol id="d-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>' +
+    '<symbol id="d-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>' +
+    '<symbol id="d-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>' +
+    '<symbol id="d-size" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></symbol>' +
+    '<symbol id="d-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 14h18v5M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6"/><circle cx="7" cy="10.5" r="2"/></symbol>' +
+    '<symbol id="d-pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>' +
+    '<symbol id="d-coffee" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>' +
+    '<symbol id="d-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/></symbol>' +
+    '<symbol id="d-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-3M6 19v-3"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/></symbol>' +
+    '<symbol id="d-spa" viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3-8-7 3 0 6 1.5 8 4 2-2.5 5-4 8-4 0 4-3 7-8 7zM12 18c-2-3-2-7 0-10 2 3 2 7 0 10z"/></symbol>' +
+    '<symbol id="d-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8 8.5 5H6M12.5 16 15 8"/></symbol>' +
+    '<symbol id="d-broom" viewBox="0 0 24 24"><path d="M14 4l6 6M12 6l6 6-7 7a3 3 0 0 1-4 0l-2-2a3 3 0 0 1 0-4z"/></symbol>' +
+    '<symbol id="d-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>' +
+    '<symbol id="d-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>' +
+    '<symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>' +
+    '<symbol id="d-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>' +
+    '<symbol id="d-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8"/></symbol>' +
+    '<symbol id="d-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>' +
+    '</defs></svg>';
+
+  /* ---------- helpers ---------- */
+  function L(o) { if (o == null) return ""; if (typeof o === "string") return o; return o[W.lang()] || o.en || ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var renderers = [];
+
+  /* ---------- modal ---------- */
+  var lastFocus;
+  function modal(kind, body, isMsg) {
+    close();
+    lastFocus = document.activeElement;
+    var m = document.createElement("div");
+    m.className = "d-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "d-modal-title");
+    m.innerHTML = '<div class="d-modal-card"><h2 id="d-modal-title">' + esc(t("demo.title." + kind)) + " <span>" + esc(t("demo.isDemo")) + "</span></h2>" +
+      "<p>" + esc(t("demo." + kind)) + "</p>" +
+      (body ? '<div class="d-modal-msg' + (isMsg ? "" : " plain") + '">' + esc(body) + "</div>" : "") +
+      '<div class="d-modal-actions"><small>' + esc(t("demo.cta")) + '</small><a class="d-btn" href="' + esc((W.config.agencyUrl || "https://webspromakers.pages.dev") + "/#contact") + '">' + esc(t("demo.ctaBtn")) + '</a><button type="button" class="d-btn d-btn--ghost" data-close>' + esc(t("demo.close")) + "</button></div></div>";
+    document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add("is-open"); });
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) close(); });
+    m.querySelector("[data-close]").focus();
+  }
+  function close() {
+    var m = document.querySelector(".d-modal, .d-lightbox");
+    if (m) { m.remove(); if (lastFocus) lastFocus.focus(); }
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  /* ---------- delegated actions ---------- */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-demo]");
+    if (el) {
+      e.preventDefault();
+      var kind = el.getAttribute("data-demo");
+      var text = el.getAttribute("data-demo-text") || (el.getAttribute("data-demo-msg") ? t(el.getAttribute("data-demo-msg")) : "");
+      modal(kind, text, kind === "wa" || kind === "line");
+      return;
+    }
+    var img = e.target.closest("[data-lightbox] img");
+    if (img && !img.classList.contains("is-missing")) {
+      lastFocus = document.activeElement;
+      var lb = document.createElement("div");
+      lb.className = "d-lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      var src = img.currentSrc || img.src;
+      lb.innerHTML = '<img alt=""><button type="button" aria-label="' + esc(t("demo.close")) + '">×</button>';
+      lb.querySelector("img").src = src.replace(/w=\d+/, "w=1600").replace(/=w\d+(-k-no)?$/, "=w1600-k-no");
+      lb.querySelector("img").alt = img.alt;
+      lb.addEventListener("click", close);
+      document.body.appendChild(lb);
+      lb.querySelector("button").focus();
+    }
+  });
+
+  /* ---------- forms ---------- */
+  function bindForms() {
+    $all("form[data-demo-form]").forEach(function (form) {
+      W.liveValidate(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!W.validateForm(form)) return;
+        var data = W.formData(form);
+        var lines = Object.keys(data).filter(function (k) { return data[k].value; }).map(function (k) { return data[k].label + ": " + data[k].value; });
+        modal("form", lines.join("\n"), false);
+      });
+    });
+  }
+
+  /* ---------- tabs & filters ---------- */
+  function bindTabs() {
+    $all("[data-tabs]").forEach(function (box) {
+      var btns = $all("[data-tab]", box);
+      function show(id) {
+        btns.forEach(function (b) { var on = b.getAttribute("data-tab") === id; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+        $all("[data-panel]", box).forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== id; });
+      }
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+        b.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          var n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+          n.focus(); n.click();
+        });
+      });
+      if (btns[0]) show(btns[0].getAttribute("data-tab"));
+    });
+  }
+
+  /* ---------- header & mobile nav ---------- */
+  function bindNav() {
+    var header = document.querySelector("[data-demo-header]");
+    var burger = document.querySelector(".d-burger");
+    if (header) {
+      var onS = function () { header.classList.toggle("is-scrolled", window.scrollY > 30); };
+      onS(); window.addEventListener("scroll", onS, { passive: true });
+    }
+    if (burger) {
+      burger.addEventListener("click", function () {
+        var open = !document.body.classList.contains("nav-open");
+        document.body.classList.toggle("nav-open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $all("[data-demo-nav] a").forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); }); });
+    }
+  }
+
+  function renderAll() { renderers.forEach(function (fn) { fn(W.lang()); }); W.loadPhotos(); }
+
+  function start() {
+    document.body.insertAdjacentHTML("afterbegin", SPRITE);
+    renderAll();           // first render in default language so the English snapshot is complete
+    W.boot();              // translations, photos, language switcher
+    bindForms(); bindTabs(); bindNav();
+    document.addEventListener("wpm:lang", renderAll);
+    renderAll();
+  }
+
+  window.DEMO = {
+    L: L, esc: esc, modal: modal,
+    onRender: function (fn) { renderers.push(fn); },
+    rebindForms: bindForms
+  };
+  if (document.readyState === "complete") start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+</script>
+<script>
+/* assets/js/site-kit.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Kit para demos de negocios reales (Hat Yai)
+   - Textos comunes en tailandés (th) + botón LINE
+   - Dibuja cartas / listas de precios con pestañas: window.SITE.renderTabs()
+   Datos de cada web: site-data.js · Textos: i18n.js
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings;
+
+  add("en", { "demo.title.line": "LINE", "demo.line": "On the real website, this button opens LINE with the business and this message ready to send:" });
+  add("ms", { "demo.title.line": "LINE", "demo.line": "Di laman web sebenar, butang ini membuka LINE dengan perniagaan dan mesej ini sedia untuk dihantar:" });
+  add("zh", { "demo.title.line": "LINE", "demo.line": "在真实网站上，此按钮会打开与商家的 LINE 对话，并附上这条待发送的消息：" });
+  add("th", {
+    "demo.back": "กลับไปที่ WebsProMakers", "demo.isDemo": "เดโม",
+    "demo.title.wa": "WhatsApp", "demo.title.line": "LINE", "demo.title.form": "คำขอพร้อมแล้ว", "demo.title.social": "โซเชียลมีเดีย", "demo.title.call": "โทรศัพท์", "demo.title.email": "อีเมล",
+    "demo.wa": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด WhatsApp ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.line": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด LINE ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.social": "บนเว็บไซต์จริง ไอคอนนี้จะเปิดหน้าโซเชียลมีเดียของร้าน",
+    "demo.call": "บนเว็บไซต์จริง ปุ่มนี้จะโทรหาร้านได้ในคลิกเดียว",
+    "demo.email": "บนเว็บไซต์จริง ปุ่มนี้จะเปิดอีเมลถึงร้าน",
+    "demo.form": "นี่คือเดโม จึงยังไม่มีการส่งข้อมูลใด ๆ บนเว็บไซต์จริง ร้านจะได้รับคำขอนี้ทางอีเมลหรือ WhatsApp/LINE:",
+    "demo.cta": "อยากได้เว็บไซต์แบบนี้ให้ร้านของคุณไหม?", "demo.ctaBtn": "คุยกับ WebsProMakers", "demo.close": "ปิด", "demo.menu": "เมนู",
+    "demo.openMaps": "เปิดใน Google Maps",
+    "f.name": "ชื่อ", "f.phone": "โทรศัพท์ / WhatsApp", "f.email": "อีเมล", "f.date": "วันที่", "f.time": "เวลา", "f.guests": "จำนวนคน",
+    "f.message": "ข้อความ (ไม่บังคับ)", "f.choose": "เลือก…",
+    "val.required": "กรุณากรอกช่องนี้", "val.select": "กรุณาเลือกหนึ่งตัวเลือก", "val.email": "กรุณากรอกอีเมลให้ถูกต้อง",
+    "val.phone": "กรุณากรอกเบอร์โทรให้ถูกต้อง เช่น +66 81 234 5678", "val.number": "กรุณากรอกตัวเลขให้ถูกต้อง",
+    "val.date": "กรุณาเลือกวันที่ตั้งแต่วันนี้เป็นต้นไป", "val.after": "วันที่นี้ต้องอยู่หลังวันที่แรก", "val.short": "กรุณาเขียนเพิ่มอีกนิด"
+  });
+
+  function money(p) { if (p === "?") return window.DEMO.L(window.SITE_ASK || { en: "Ask us", th: "สอบถาม", ms: "Tanya kami", zh: "请咨询" }); if (typeof p === "number") return "฿" + p.toLocaleString("en-US"); p = String(p); return /^\d/.test(p) ? "฿" + p : p; }
+
+  /* Pestañas + lista.
+     data: [{ id, name:{en,th,ms}, cols:[{en..}] (opcional, para precios por duración), note:{..}, items:[
+       { n:"Nombre", sub:"ชื่อไทย", d:{en,th,ms}, p:290 | "390 / 420" | [320,480,600], photo:"clave", tag:"star" } ] }]
+     tags: { star:{en,..}, ... } */
+  function renderTabs(root, data, tags) {
+    var D = window.DEMO, L = D.L, esc = D.esc;
+    if (!root) return;
+    var active = root.getAttribute("data-active") || data[0].id;
+    var cat = data.filter(function (c) { return c.id === active; })[0] || data[0];
+    var hasCols = cat.cols && cat.cols.length;
+    var html = '<div class="m-tabs" role="tablist">' + data.map(function (c) {
+      return '<button type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (c.id === cat.id) + '">' + esc(L(c.name)) + "</button>";
+    }).join("") + "</div>";
+    if (cat.intro) html += '<p class="m-intro">' + esc(L(cat.intro)) + "</p>";
+    if (hasCols) {
+      html += '<div class="p-table" role="table"><div class="p-row p-head" role="row"><span role="columnheader"></span>' +
+        cat.cols.map(function (c) { return '<span role="columnheader">' + esc(L(c)) + "</span>"; }).join("") + "</div>" +
+        cat.items.map(function (it) {
+          var ps = Array.isArray(it.p) ? it.p : [it.p];
+          return '<div class="p-row" role="row"><div role="cell" class="p-name"><h4>' + esc(typeof it.n === "object" ? L(it.n) : it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+            (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+            ps.map(function (p, i) { return '<b role="cell" class="p-cell" data-col="' + esc(L(cat.cols[i])) + '">' + (p == null || p === "-" ? "–" : money(p)) + "</b>"; }).join("") + "</div>";
+        }).join("") + "</div>";
+    } else {
+      html += '<div class="m-list" role="tabpanel">' + cat.items.map(function (it) {
+        return '<article class="m-item' + (it.photo ? "" : " no-photo") + '">' +
+          (it.photo ? '<div class="m-photo ph"><img data-photo="' + it.photo + '" data-w="300" alt="' + esc(typeof it.n === "object" ? L(it.n) : it.n) + '"></div>' : "") +
+          '<div class="m-text"><h4>' + esc(typeof it.n === "object" ? L(it.n) : it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+          (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+          '<b class="m-price">' + money(it.p) + "</b></article>";
+      }).join("") + "</div>";
+    }
+    if (cat.note) html += '<p class="m-note">' + esc(L(cat.note)) + "</p>";
+    root.innerHTML = html;
+    if (!root._bound) {
+      root._bound = true;
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        root.setAttribute("data-active", b.getAttribute("data-cat"));
+        renderTabs(root, data, tags);
+        W.loadPhotos(root);
+        var nb = root.querySelector('[data-cat="' + b.getAttribute("data-cat") + '"]');
+        nb && nb.focus();
+      });
+    }
+  }
+
+  window.SITE = { renderTabs: renderTabs, money: money };
+})();
+
+</script>
+<script>
+/* site-data.js */
+/* Better Together Café & Bistro — carta / precios (THB). Datos reales de Google Maps y su carta, nov. 2026. "?" = precio a confirmar. */
+window.SITE_TAGS = {};
+window.SITE_MENU = [
+ {
+  "id": "choc",
+  "name": {
+   "en": "Chocolate",
+   "th": "ช็อกโกแลต"
+  },
+  "items": [
+   {
+    "n": "Simple Chocolate",
+    "p": 80
+   },
+   {
+    "n": "Chocolate Mint",
+    "p": 90,
+    "photo": "choc_brownie"
+   },
+   {
+    "n": "Chocolate Peanut",
+    "p": 90
+   },
+   {
+    "n": "Chocaholic (shake)",
+    "p": 95
+   }
+  ]
+ },
+ {
+  "id": "matcha",
+  "name": {
+   "en": "Matcha",
+   "th": "มัทฉะ"
+  },
+  "items": [
+   {
+    "n": "Kyoto Matcha",
+    "p": 80,
+    "photo": "matcha"
+   },
+   {
+    "n": "Matcha Latte",
+    "p": 90
+   },
+   {
+    "n": "Honey Matcha Latte",
+    "p": 100
+   },
+   {
+    "n": "Houjicha Latte",
+    "p": 100
+   }
+  ]
+ },
+ {
+  "id": "soda",
+  "name": {
+   "en": "Refreshment",
+   "th": "เครื่องดื่มเย็น"
+  },
+  "items": [
+   {
+    "n": "Punch Soda",
+    "p": 80,
+    "photo": "pink_drink"
+   },
+   {
+    "n": "Honey Lime Soda",
+    "p": 80
+   },
+   {
+    "n": "Very Berry",
+    "p": 80
+   },
+   {
+    "n": "Peachy Soda",
+    "p": 80
+   },
+   {
+    "n": "Caramel Milk",
+    "p": 75
+   },
+   {
+    "n": "Selected Tea Bag",
+    "p": 75
+   }
+  ]
+ },
+ {
+  "id": "coffee",
+  "name": {
+   "en": "Coffee",
+   "th": "กาแฟ"
+  },
+  "items": [
+   {
+    "n": "Better Together Coffee (signature)",
+    "p": "?"
+   },
+   {
+    "n": "Latte",
+    "p": "?",
+    "photo": "window_coffee"
+   },
+   {
+    "n": "Americano",
+    "p": "?",
+    "photo": "iced_pair"
+   }
+  ]
+ },
+ {
+  "id": "food",
+  "name": {
+   "en": "Food & sweets",
+   "th": "อาหารและของหวาน"
+  },
+  "items": [
+   {
+    "n": {
+     "en": "Stir-fried basil beef with rice",
+     "th": "ข้าวกะเพราเนื้อ"
+    },
+    "p": "?",
+    "photo": "basil_rice"
+   },
+   {
+    "n": "Shrimp Chilli Pasta",
+    "p": "?",
+    "photo": "shrimp_pasta"
+   },
+   {
+    "n": "Katsu Don",
+    "p": "?",
+    "photo": "katsu_don"
+   },
+   {
+    "n": "Quesadilla",
+    "p": "?",
+    "photo": "quesadilla"
+   },
+   {
+    "n": {
+     "en": "Beef burger with BBQ sauce",
+     "th": "เบอร์เกอร์เนื้อซอสบาร์บีคิว"
+    },
+    "p": "?"
+   },
+   {
+    "n": {
+     "en": "Banoffee · cakes · croissants",
+     "th": "บานอฟฟี่ · เค้ก · ครัวซองต์"
+    },
+    "p": "?",
+    "photo": "cakes"
+   }
+  ]
+ }
+];
+
+</script>
+<script>
+/* i18n.js */
+/* Better Together Café & Bistro — traducciones (el inglés está en el HTML) */
+(function () {
+  var add = window.WPM.addStrings;
+  add("en", {
+  "demo.banner": "Website concept by WebsProMakers for Better Together Café & Bistro · Draft",
+  "demo.mapNote": "Real location of Better Together Café & Bistro.",
+  "demo.samplePrices": "Drink prices from the café menu on Google (Nov 2026). Food: ask us.",
+  "bt.msg": "Hi Better Together! We are 4 people and want to work on the 4th floor tomorrow from 10:00. Do you have space?"
+});
+  add("th", {
+  "bt.msg": "สวัสดีค่ะ พรุ่งนี้มา 4 คน อยากนั่งทำงานชั้น 4 ตั้งแต่ 10:00 น. มีที่ว่างไหมคะ",
+  "bt.meta": "Better Together Café & Bistro หาดใหญ่ – คาเฟ่ชั้น 3 พื้นที่ทำงานชั้น 4",
+  "bt.metaDesc": "คาเฟ่ บิสโทร และพื้นที่ทำงาน 247 ถนนประชาธิปัตย์ หาดใหญ่ สั่งที่ชั้น 3 นั่งทำงานชั้น 4 มีปลั๊กและ Wi-Fi มีแมวประจำร้าน 2 ตัว เปิดทุกวัน 9:30–19:00",
+  "bt.3": "วิธีขึ้นร้าน",
+  "bt.4": "พื้นที่ทำงาน",
+  "bt.5": "เมนู",
+  "bt.6": "จองที่",
+  "bt.7": "ที่ตั้งร้าน",
+  "bt.cta": "จองที่นั่ง",
+  "bt.9": "คาเฟ่ · บิสโทร · พื้นที่ทำงาน · ถนนประชาธิปัตย์",
+  "bt.10": "กาแฟชั้น 3 โฟกัสชั้น 4",
+  "bt.11": "คาเฟ่ลับเหนือร้านเครื่องเขียน หน้าต่างบานใหญ่ ปลั๊กไฟ Wi-Fi และแมวประจำร้าน 2 ตัว เปิดทุกวัน 9:30–19:00",
+  "bt.12": "วิธีขึ้นร้าน",
+  "bt.13": "ดูเมนู",
+  "bt.14": "4.7 บน Google · 81 รีวิว",
+  "bt.15": "ทุกวัน · 9:30 – 19:00",
+  "bt.16": "Wi-Fi และปลั๊กไฟ",
+  "bt.17": "ที่นั่งเยอะ",
+  "bt.18": "คาเฟ่ชั้น 3 · ทำงานชั้น 4",
+  "bt.19": "วิธีขึ้นร้าน",
+  "bt.20": "ทางเข้าลับนิดหน่อย",
+  "bt.21": "Trip.com เรียกว่าคาเฟ่ “ทางเข้าลึกลับ” นี่คือวิธีขึ้นร้าน",
+  "bt.22": "1. 247 ถนนประชาธิปัตย์",
+  "bt.23": "1. 247 ถนนประชาธิปัตย์",
+  "bt.24": "มองหาอาคาร Better Together ชั้นล่างเป็นร้านเครื่องเขียนและของขวัญ",
+  "bt.25": "2. ขึ้นชั้น 3",
+  "bt.26": "2. ขึ้นชั้น 3",
+  "bt.27": "ขึ้นลิฟต์หรือบันได เคาน์เตอร์คาเฟ่อยู่ชั้น 3 สั่งที่นี่",
+  "bt.28": "3. นั่งทำงานชั้น 4",
+  "bt.29": "3. นั่งทำงานชั้น 4",
+  "bt.30": "ห้องเงียบพร้อมปลั๊กและ Wi-Fi ชั้นบน",
+  "bt.31": "พื้นที่ทำงาน",
+  "bt.32": "เหมาะกับดิจิทัลนอแมด",
+  "bt.33": "“ที่ดีสำหรับดิจิทัลนอแมด!” อาคารออกแบบโดย VIVE Design Studio ปี 2021 รวมร้านค้า คาเฟ่ โคเวิร์กกิ้ง และห้องประชุมไว้ในที่เดียว",
+  "bt.34": "ปลั๊กไฟและ Wi-Fi",
+  "bt.35": "กว้าง สะอาด แสงธรรมชาติ",
+  "bt.36": "แมวใจดี 2 ตัว (แพ้ขนแมวแจ้งได้)",
+  "bt.37": "สอบถามที่นั่งสำหรับกลุ่ม",
+  "bt.38": "โต๊ะริมหน้าต่าง",
+  "bt.39": "แมวประจำร้าน",
+  "bt.40": "ที่นั่ง",
+  "bt.41": "เมนู",
+  "bt.42": "ช็อกโกแลต มัทฉะ และโซดา เริ่ม 75 บาท",
+  "bt.43": "“อาหารและกาแฟอร่อย ราคาสมเหตุสมผล” รีวิว Google",
+  "bt.44": "บิสโทร",
+  "bt.45": "มื้อกลางวันโดยไม่ต้องลุกจากโต๊ะ",
+  "bt.46": "กะเพราเนื้อ",
+  "bt.47": "กะเพราเนื้อ",
+  "bt.48": "ข้าวและไข่ดาว",
+  "bt.49": "พาสต้ากุ้งพริก",
+  "bt.50": "พาสต้ากุ้งพริก",
+  "bt.51": "หนึ่งในเมนูเด่นของร้านบน Google",
+  "bt.52": "ข้าวหน้าคัตสึ",
+  "bt.53": "ข้าวหน้าคัตสึ",
+  "bt.54": "ข้าวหน้าหมูชุบเกล็ดขนมปัง",
+  "bt.55": "เค้กและขนมอบ",
+  "bt.56": "เค้กและขนมอบ",
+  "bt.57": "เค้กในตู้ ครัวซองต์ และบราวนี่",
+  "bt.58": "ราคาอาหาร: สอบถามได้",
+  "bt.59": "แกลเลอรี",
+  "bt.60": "ภายใน Better Together",
+  "bt.61": "คาเฟ่ชั้น 3",
+  "bt.62": "ระเบียงสีแดง",
+  "bt.63": "ป้าย Sharing Space",
+  "bt.64": "ที่นอนแมว",
+  "bt.65": "เครื่องดื่มเย็น",
+  "bt.66": "ห้องทำงาน",
+  "bt.67": "ครัวซองต์และกาแฟ",
+  "bt.68": "ร้านเครื่องเขียน",
+  "bt.69": "บันไดสีแดง",
+  "bt.70": "กาแฟริมหน้าต่าง",
+  "bt.71": "ภาพจากลูกค้าบน Google Maps",
+  "bt.72": "รีวิว",
+  "bt.73": "81 รีวิวบน Google",
+  "bt.74": "จาก 5",
+  "bt.75": "จองที่",
+  "bt.76": "มากันเป็นทีม?",
+  "bt.77": "บอกวัน เวลา และจำนวนคน เรายืนยันทาง WhatsApp",
+  "bt.78": "พื้นที่ทำงาน",
+  "bt.79": "นั่งที่ไหน",
+  "bt.80": "คาเฟ่ ชั้น 3",
+  "bt.81": "พื้นที่ทำงาน ชั้น 4",
+  "bt.82": "สอบถามห้องประชุม",
+  "bt.83": "ต้องการปลั๊กสำหรับโน้ตบุ๊ก 4 เครื่อง…",
+  "bt.84": "ส่งคำขอ",
+  "bt.85": "WhatsApp",
+  "bt.86": "ที่ตั้งร้าน",
+  "bt.87": "247 ถนนประชาธิปัตย์",
+  "bt.88": "ทุกวัน",
+  "bt.89": "คาเฟ่ชั้น 3 พื้นที่ทำงานชั้น 4 มีลิฟต์และบันได",
+  "bt.90": "ติดต่อ",
+  "bt.91": "คาเฟ่ บิสโทร และพื้นที่ทำงาน หาดใหญ่",
+  "demo.banner": "ตัวอย่างเว็บไซต์โดย WebsProMakers สำหรับ Better Together Café & Bistro · ฉบับร่าง",
+  "demo.mapNote": "ตำแหน่งจริงของร้าน Better Together Café & Bistro",
+  "demo.samplePrices": "ราคาเครื่องดื่มจากเมนูของร้านบน Google (พ.ย. 2026) อาหาร: สอบถาม"
+});
+})();
+
+</script>
+<script>
+/* page.js */
+/* Dibuja la carta (datos en site-data.js) */
+(function () {
+  var root = document.getElementById("menu-root");
+  window.DEMO.onRender(function () { window.SITE.renderTabs(root, window.SITE_MENU, window.SITE_TAGS); });
+})();
+
+</script>
+</body>
+</html>
