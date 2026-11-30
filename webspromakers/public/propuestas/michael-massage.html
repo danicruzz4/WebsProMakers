@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="m.meta">Michael Massage Hat Yai – Thai, oil &amp; foot massage, 1 hour 200 baht | Website concept</title>
+  <meta name="description" data-i18n-content="m.metaDesc" content="Michael Massage on Sangchan Road, Hat Yai: Thai, oil and foot massage from 200 baht per hour, open until midnight. We speak Malay, Iban, Mandarin, Cantonese, Hokkien, English and Thai.">
+  <meta name="theme-color" content="#1b1b1b">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Base común de las demos (banner, modal, idiomas, formularios)
+   El estilo propio de cada demo está en /demos/<demo>/style.css
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+.icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+img.is-missing { visibility: hidden; }
+.ph { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--ph1, #c9b79c), var(--ph2, #7d6b55)); }
+.ph img { width: 100%; height: 100%; object-fit: cover; position: relative; }
+
+/* Demo banner */
+.demo-banner { position: relative; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding: 8px 16px; background: #0e1311; color: #e9efe9; font: 500 13px/1.4 "Inter", system-ui, sans-serif; text-align: center; }
+.demo-banner a { color: #a8d5b9; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.demo-banner a:hover { text-decoration: underline; }
+.demo-banner svg { width: 18px; height: 18px; flex: none; }
+
+/* Language switcher (shared markup) */
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; opacity: .9; }
+.lang-btn .icon { width: 17px; height: 17px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; background: #fff; color: #111; border-radius: 12px; box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .06); z-index: 150; font-family: "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; }
+.lang-menu button { width: 100%; text-align: left; padding: 10px 12px; border: 0; background: none; border-radius: 8px; cursor: pointer; font-size: 15px; display: flex; justify-content: space-between; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #f2efe9; }
+.lang-menu button[aria-checked="true"] { font-weight: 700; }
+.lang-menu button[aria-checked="true"]::after { content: "✓"; }
+
+/* Forms (shared behaviour; each demo themes them) */
+.d-field { display: flex; flex-direction: column; gap: 6px; }
+.d-field label { font-size: 14px; font-weight: 600; }
+.d-field input, .d-field select, .d-field textarea { width: 100%; min-height: 48px; padding: 11px 13px; font-size: 16px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .18); background: #fff; color: #111; }
+.d-field textarea { min-height: 100px; resize: vertical; }
+.d-field [aria-invalid="true"] { border-color: #c0392b !important; background: #fff7f6; }
+.field-error { font-size: 13px; color: #c0392b; font-weight: 500; }
+.field-error:empty { display: none; }
+.d-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.d-grid .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .d-grid { grid-template-columns: 1fr; } }
+
+/* Demo modal */
+.d-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 18px; background: rgba(10, 12, 11, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+.d-modal.is-open { opacity: 1; }
+.d-modal-card { width: min(480px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #fff; color: #111; border-radius: 20px; padding: 26px; font: 15px/1.55 "Inter", system-ui, "PingFang SC", "Noto Sans SC", sans-serif; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .5); transform: translateY(12px); transition: transform .3s; }
+.d-modal.is-open .d-modal-card { transform: none; }
+.d-modal-card h2 { font: 800 22px/1.2 "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -.01em; display: flex; gap: 10px; align-items: center; }
+.d-modal-card h2 span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #e3f0e8; color: #1d4b3a; letter-spacing: 0; }
+.d-modal-card p { margin-top: 10px; color: #444; }
+.d-modal-msg { margin-top: 14px; background: #dcf8c6; border-radius: 12px 0 12px 12px; padding: 12px 14px; white-space: pre-line; font-size: 14.5px; color: #111; }
+.d-modal-msg.plain { background: #f3f1ec; border-radius: 12px; }
+.d-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #eee; align-items: center; }
+.d-modal-actions small { flex: 1 1 100%; color: #666; font-size: 13px; }
+.d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 1px solid transparent; background: #1d4b3a; color: #fff; }
+.d-btn--ghost { background: transparent; color: #111; border-color: #ccc; }
+
+/* Lightbox */
+.d-lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0, 0, 0, .9); display: grid; place-items: center; padding: 24px; }
+.d-lightbox img { max-height: 86vh; max-width: 100%; border-radius: 8px; object-fit: contain; }
+.d-lightbox button { position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .15); color: #fff; font-size: 24px; cursor: pointer; }
+
+/* Floating WhatsApp (demo) */
+.d-wa { position: fixed; right: 18px; bottom: 18px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #1fa855; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 30px -8px rgba(31, 168, 85, .7); transition: transform .25s; }
+.d-wa:hover { transform: scale(1.07); }
+.d-wa svg { width: 30px; height: 30px; }
+
+/* Toast */
+.wpm-toast { position: fixed; left: 50%; bottom: 24px; z-index: 500; transform: translate(-50%, 160%); background: #111; color: #fff; padding: 13px 18px; border-radius: 12px; font: 15px/1.4 "Inter", system-ui, sans-serif; max-width: calc(100% - 32px); transition: transform .35s; text-align: center; }
+.wpm-toast.is-on { transform: translate(-50%, 0); }
+
+/* Mobile nav helper */
+.d-burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid currentColor; background: transparent; cursor: pointer; place-items: center; }
+.d-burger span, .d-burger span::before, .d-burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: ""; transition: transform .25s, background .25s; }
+.d-burger span::before { position: absolute; top: -6px; }
+.d-burger span::after { position: absolute; top: 6px; }
+.nav-open .d-burger span { background: transparent; }
+.nav-open .d-burger span::before { transform: translateY(6px) rotate(45deg); }
+.nav-open .d-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Reveal */
+.js-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js-ready [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+  <style>
+/* ==========================================================================
+   WEBSPROMAKERS — Maqueta común de las webs de Hat Yai
+   Cada web cambia colores y tipografías en su style.css (bloque :root)
+   ========================================================================== */
+:root {
+  --bg: #f6f1e8; --bg2: #ece5d8; --card: #fff; --ink: #1d1d1d; --muted: #5d5a55; --line: rgba(0, 0, 0, .12);
+  --accent: #c4552d; --accent-ink: #fff; --accent2: #2e3f96; --hero-ink: #fff;
+  --f-display: Georgia, "Noto Serif Thai", serif; --f-body: system-ui, "Noto Sans Thai", "Noto Sans SC", sans-serif;
+  --radius: 14px; --ph1: #c9b79c; --ph2: #7d6b55; --hd-h: 74px;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--f-body); }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1.08; }
+[lang="th"] body, html[data-lang="th"] body { line-height: 1.75; }
+html[data-lang="th"] h1, html[data-lang="th"] h2, html[data-lang="th"] h3 { line-height: 1.3; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--btn-radius, 999px); background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border: 1px solid var(--accent); cursor: pointer; transition: transform .25s, filter .25s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn--line { background: transparent; border-color: currentColor; color: inherit; }
+.btn--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.btn--lineapp { background: #06c755; border-color: #06c755; color: #fff; }
+.btn svg { width: 20px; height: 20px; }
+.kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+html[data-lang="th"] .kicker, html[data-lang="zh"] .kicker { letter-spacing: .04em; }
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section h2 { font-size: clamp(34px, 5vw, 58px); margin-top: 12px; }
+.lead { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 40em; }
+.alt { background: var(--bg2); }
+
+/* header */
+.hd { position: sticky; top: 0; z-index: 100; transition: background .3s, box-shadow .3s; color: var(--hd-ink, var(--hero-ink)); }
+.hd.is-scrolled { background: var(--hd-bg, var(--bg)); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.hd-in { display: flex; align-items: center; gap: 20px; height: var(--hd-h); }
+.logo { font-family: var(--f-display); font-size: 28px; font-weight: 600; text-decoration: none; white-space: nowrap; line-height: 1; }
+.logo small { display: block; font-family: var(--f-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; margin-top: 4px; font-weight: 500; }
+.hd nav { margin-left: auto; }
+.hd nav ul { display: flex; gap: 24px; }
+.hd nav a { text-decoration: none; font-size: 15px; opacity: .85; }
+.hd nav a:hover { opacity: 1; }
+.hd .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.hd .lang-btn { color: inherit; }
+
+/* hero */
+.hero { position: relative; margin-top: calc(-1 * var(--hd-h)); min-height: min(92vh, 820px); display: grid; align-items: end; padding: calc(var(--hd-h) + 60px) 0 64px; isolation: isolate; color: var(--hero-ink); }
+.hero > .ph { position: absolute; inset: 0; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero-shade, linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, rgba(0,0,0,.8))); }
+.hero h1 { font-size: clamp(46px, 8vw, 104px); max-width: 11em; margin-top: 14px; }
+.hero p.sub { font-size: clamp(17px, 1.6vw, 20px); max-width: 34em; margin-top: 18px; opacity: .92; }
+.hero .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero .kicker { color: var(--hero-kicker, #fff); opacity: .9; }
+.rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; }
+.rating .stars { color: #f6c343; letter-spacing: 2px; }
+.strip { border-bottom: 1px solid var(--line); background: var(--strip-bg, var(--bg)); }
+.strip ul { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; padding: 20px 0; color: var(--muted); font-size: 15px; }
+.strip li { display: flex; align-items: center; gap: 10px; }
+.strip svg { color: var(--accent); }
+
+/* about / split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 84px); align-items: center; }
+.split p { color: var(--muted); margin-top: 18px; font-size: 17px; }
+.ticks { margin-top: 24px; display: grid; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; }
+.ticks svg { color: var(--accent); margin-top: 2px; }
+.pics { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; aspect-ratio: 1/1; }
+.pics .ph:first-child { grid-row: span 2; }
+.pics .ph { border-radius: var(--radius); }
+
+/* highlights (cards) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 36px; }
+.card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.card .ph { aspect-ratio: 4/3; }
+.card .c-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-size: 21px; }
+.card p { color: var(--muted); font-size: 14.5px; }
+.card .price { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--accent); font-size: 18px; }
+
+/* menu / price list */
+.menu-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.menu-head p { color: var(--muted); max-width: 30em; }
+.menu-head a { color: inherit; }
+.m-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; margin-bottom: 18px; }
+.m-tabs::-webkit-scrollbar { display: none; }
+.m-tabs button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 15px; cursor: pointer; min-height: 42px; }
+.m-tabs button[aria-selected="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.m-intro { color: var(--muted); margin-bottom: 14px; }
+.m-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 44px; }
+.m-item { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.m-item.no-photo { grid-template-columns: 1fr auto; }
+.m-photo { width: 84px; height: 84px; border-radius: 12px; }
+.m-text h4 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.m-text small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.m-text p { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+.m-tag { font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--tag-bg, rgba(0,0,0,.07)); color: var(--accent); letter-spacing: .02em; }
+.m-price { font-family: var(--f-display); font-size: 21px; color: var(--accent); white-space: nowrap; align-self: start; padding-top: 2px; }
+.m-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+.p-table { display: grid; background: var(--card); border-radius: var(--radius); padding: 6px 20px; box-shadow: 0 1px 0 var(--line); }
+.p-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 84px); gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.p-row:last-child { border-bottom: 0; }
+.p-head { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 0 8px; }
+.p-head span { text-align: right; }
+.p-name h4 { font-size: 19px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.p-name small { color: var(--muted); font-size: 13px; }
+.p-name p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.p-cell { text-align: right; font-weight: 700; color: var(--accent); font-size: 17px; }
+.note-box { margin-top: 22px; padding: 16px 18px; border-radius: var(--radius); background: var(--card); border-left: 4px solid var(--accent); color: var(--muted); font-size: 15px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 10px; margin-top: 34px; }
+.gallery .ph { border-radius: 10px; cursor: zoom-in; }
+.gallery .ph.wide { grid-column: span 2; }
+.gallery .ph.tall { grid-row: span 2; }
+.g-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* reviews */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 34px; }
+.review { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 0 var(--line); }
+.review .stars { color: #f0b429; letter-spacing: 2px; }
+.review blockquote { margin: 10px 0 0; font-family: var(--f-display); font-size: 21px; line-height: 1.35; }
+.review cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); font-size: 14px; }
+.score { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
+.score b { font-family: var(--f-display); font-size: 64px; line-height: 1; color: var(--accent); }
+.score span { color: var(--muted); }
+
+/* booking */
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: start; }
+.book-side p { color: var(--muted); margin-top: 16px; }
+.book-side .ph { margin-top: 28px; aspect-ratio: 4/3; border-radius: var(--radius); }
+.book form { background: var(--card); color: #1d1d1d; padding: clamp(22px, 4vw, 38px); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 60px -40px rgba(0,0,0,.45); }
+.book .acts { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+
+/* steps (cómo llegar / cómo funciona) */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; counter-reset: st; }
+.step { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.step .ph { aspect-ratio: 4/3; }
+.step div.s-body { padding: 18px; }
+.step h3 { font-size: 20px; display: flex; gap: 10px; align-items: center; }
+.step h3::before { counter-increment: st; content: counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 15px var(--f-body); flex: none; }
+.step p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 5vw, 70px); }
+.hours { margin-top: 24px; }
+.hours div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.hours b { font-weight: 600; white-space: nowrap; }
+.visit small { color: var(--muted); display: block; margin-top: 12px; }
+.visit h3 { font-size: 24px; margin-top: 30px; }
+.visit .line { display: flex; gap: 10px; align-items: center; color: var(--muted); margin-top: 10px; }
+.visit .line a { color: var(--ink); }
+.visit .line svg { color: var(--accent); }
+.map { border-radius: var(--radius); overflow: hidden; min-height: 400px; background: var(--bg2); position: relative; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* footer */
+.ft { border-top: 1px solid var(--line); padding: 36px 0 90px; color: var(--muted); font-size: 14px; }
+.ft-in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.social { display: flex; gap: 10px; }
+.social a { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.social svg { width: 18px; height: 18px; }
+.d-line { position: fixed; right: 18px; bottom: 86px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #06c755; color: #fff; display: grid; place-items: center; cursor: pointer; font: 800 13px/1 system-ui, sans-serif; box-shadow: 0 12px 30px -8px rgba(6, 199, 85, .7); }
+
+@media (max-width: 900px) {
+  .d-burger { display: grid; }
+  .hd nav { position: fixed; inset: 0 0 0 auto; width: min(320px, 85vw); background: var(--bg); color: var(--ink); padding: 100px 28px 28px; transform: translateX(100%); transition: transform .3s; z-index: -1; }
+  .nav-open .hd nav { transform: none; box-shadow: -20px 0 60px rgba(0, 0, 0, .35); }
+  .hd nav ul { flex-direction: column; gap: 4px; }
+  .hd nav a { display: block; font-size: 22px; padding: 12px 0; font-family: var(--f-display); }
+  .hd .btn.hide-m { display: none; }
+  .split, .book, .visit { grid-template-columns: 1fr; }
+  .m-list { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .m-item { grid-template-columns: 70px 1fr; }
+  .m-photo { width: 70px; height: 70px; }
+  .m-item .m-price { grid-column: 2; justify-self: start; font-size: 19px; }
+  .m-item.no-photo .m-price { grid-column: auto; justify-self: end; }
+  .logo { font-size: 23px; }
+  .lang-btn { padding: 0 9px; }
+  .hero .acts .btn { flex: 1 1 100%; }
+  .p-table { padding: 4px 14px; }
+  .p-row { grid-template-columns: 1fr 1fr 1fr; }
+  .p-row .p-name { grid-column: 1 / -1; }
+  .p-head { display: none; }
+  .p-cell { text-align: left; font-size: 16px; }
+  .p-cell::before { content: attr(data-col); display: block; font: 500 11px var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .gallery .ph.wide { grid-column: span 2; }
+}
+.review { margin: 0; }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } .card h3 { font-size: 17px; } .card .c-body { padding: 12px; } .card p { font-size: 13.5px; } }
+
+</style>
+  <style>
+/* MICHAEL MASSAGE — amarillo del rótulo, negro y rojo (bandera de Sarawak en el escaparate) */
+:root {
+  --bg: #fffdf5; --bg2: #fff4cc; --card: #fff; --ink: #1b1b1b; --muted: #5a5547; --line: rgba(27, 27, 27, .12);
+  --accent: #c8102e; --accent-ink: #fff; --accent2: #1b1b1b; --yellow: #f6c90e;
+  --f-display: "Archivo", "Noto Sans Thai", "Noto Sans SC", system-ui, sans-serif; --f-body: "Inter", "Noto Sans Thai", "Noto Sans SC", system-ui, sans-serif;
+  --radius: 16px; --btn-radius: 999px; --ph1: #f6c90e; --ph2: #c8102e; --tag-bg: rgba(246, 201, 14, .35);
+  --hero-shade: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25) 40%, rgba(0,0,0,.88));
+}
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.02em; }
+.logo { font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.logo small { flex-basis: 100%; margin-left: 46px; margin-top: -6px; }
+.logo .badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--yellow); color: #1b1b1b; font-size: 20px; }
+.hero h1 { font-size: clamp(42px, 7vw, 92px); }
+.hero h1 .hl { color: var(--yellow); display: block; }
+.hero .kicker { color: var(--yellow); }
+.btn { background: var(--yellow); border-color: var(--yellow); color: #1b1b1b; }
+.hero .btn--line, .btn--line { background: transparent; color: inherit; border-color: currentColor; }
+.btn--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.kicker { color: var(--accent); }
+.strip { background: #1b1b1b; }
+.strip ul { color: #f2eee0; }
+.strip svg { color: var(--yellow); }
+.m-tabs button[aria-selected="true"] { background: #1b1b1b; }
+.m-price { font-weight: 800; color: var(--accent); }
+.m-item.no-photo { padding: 18px 0; }
+.langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.langs li { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.langs li:nth-child(-n+4) { background: var(--yellow); border-color: var(--yellow); }
+.cards .card { border-top: 5px solid var(--yellow); }
+.score b { color: var(--ink); }
+.review .stars { color: #e0a800; }
+
+</style>
+</head>
+<body>
+<div class="demo-banner"><span data-i18n="demo.banner">Website concept by WebsProMakers for Michael Massage · Draft</span><a href="https://webspromakers.pages.dev/#work"><svg class="icon" aria-hidden="true"><use href="#d-back"/></svg><span data-i18n="demo.back">Back to WebsProMakers</span></a></div>
+
+<header class="hd" data-demo-header>
+  <div class="wrap hd-in">
+    <a class="logo" href="#top"><span class="badge">M</span> Michael<small>Health Massage · ไมเคิล</small></a>
+    <nav data-demo-nav aria-label="Main">
+      <ul>
+        <li><a href="#prices" data-i18n="m.nav.prices">Prices</a></li>
+        <li><a href="#languages" data-i18n="m.nav.lang">We speak your language</a></li>
+        <li><a href="#book" data-i18n="m.nav.book">Book</a></li>
+        <li><a href="#visit" data-i18n="m.nav.visit">Find us</a></li>
+      </ul>
+    </nav>
+    <div class="lang" data-lang-switch><button class="lang-btn" type="button" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-lang-current>EN</span></button></div>
+    <a class="btn hide-m" href="#book" data-i18n="m.cta.book">Book now</a>
+    <button class="d-burger" type="button" aria-expanded="false" data-i18n-aria="demo.menu" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="ph"><img data-photo="facade_night" data-w="1800" alt="" loading="eager"></div>
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.hero.kicker">Sangchan Road · central Hat Yai</p>
+      <h1><span data-i18n="m.hero.t1">Thai, oil &amp; foot massage.</span> <span class="hl" data-i18n="m.hero.t2">1 hour, 200 baht.</span></h1>
+      <p class="sub" data-i18n="m.hero.sub">Skilled therapists, a friendly owner and a clean shop, open every day until midnight. Walk in or book on WhatsApp.</p>
+      <div class="acts">
+        <a class="btn" href="#book" data-i18n="m.cta.book">Book now</a>
+        <a class="btn btn--line" href="#prices" data-i18n="m.hero.prices">See prices</a>
+      </div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <span data-i18n="m.hero.rating">5.0 on Google · 340 reviews</span></p>
+    </div>
+  </section>
+  <div class="strip"><ul class="wrap">
+    <li><svg class="icon" aria-hidden="true"><use href="#d-clock"/></svg><span data-i18n="m.strip.hours">Every day · 10:00 – 00:00</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-spa"/></svg><span data-i18n="m.strip.price">1 hour from 200 baht</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-i18n="m.strip.lang">10 languages spoken</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#d-wifi"/></svg><span data-i18n="m.strip.wifi">Free Wi-Fi</span></li>
+  </ul></div>
+
+  <section class="section" id="prices">
+    <div class="wrap">
+      <div class="menu-head">
+        <div><p class="kicker" data-i18n="m.prices.label">Prices</p><h2 data-i18n="m.prices.title">Simple prices, no surprises</h2></div>
+        <p data-i18n="m.prices.side">Thai, oil and foot massage: same price, 200 baht per hour.</p>
+      </div>
+      <div id="menu-root"></div>
+      <p class="m-note" data-i18n="demo.samplePrices">Prices in Thai baht, from the shop window (Nov 2026). “Ask us” = price to confirm with Michael.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="languages">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="kicker" data-i18n="m.lang.label">We speak your language</p>
+        <h2 data-i18n="m.lang.title">Selamat datang. 欢迎. Welcome.</h2>
+        <p data-i18n="m.lang.p">Tell us where it hurts in your own language: Malay, Sarawak languages, Chinese dialects, English or Thai. No gestures or translation apps needed.</p>
+        <ul class="langs">
+          <li>Bahasa Melayu</li><li>Bahasa Sarawak</li><li>Iban</li><li>Melanau (Igan)</li><li>普通话 Mandarin</li><li>廣東話 Cantonese</li><li>福建话 Hokkien</li><li>福州话 Foochow</li><li>English</li><li>ภาษาไทย</li>
+        </ul>
+      </div>
+      <div class="pics" data-reveal data-lightbox>
+        <div class="ph"><img data-photo="languages" data-w="700" data-i18n-alt="m.alt.window" alt="Shop window with the languages we speak"></div>
+        <div class="ph"><img data-photo="foot_chairs" data-w="500" data-i18n-alt="m.alt.chairs" alt="Foot massage chairs"></div>
+        <div class="ph"><img data-photo="beds" data-w="500" data-i18n-alt="m.alt.beds" alt="Massage beds"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.why.label">Why Michael</p>
+      <h2 data-i18n="m.why.title">A perfect 5.0 from 340 guests</h2>
+      <div class="cards">
+        <article class="card" data-reveal><div class="c-body"><h3 data-i18n="m.why.t1">Skilled therapists</h3><p data-i18n="m.why.d1">Guests mention strong, precise back and shoulder work that fixes the knots.</p></div></article>
+        <article class="card" data-reveal><div class="c-body"><h3 data-i18n="m.why.t2">A friendly owner</h3><p data-i18n="m.why.d2">“Friendly owner” and “friendly boss” appear in 36 reviews each.</p></div></article>
+        <article class="card" data-reveal><div class="c-body"><h3 data-i18n="m.why.t3">Clean and comfortable</h3><p data-i18n="m.why.d3">Reclining foot chairs and separate massage beds, kept spotless.</p></div></article>
+        <article class="card" data-reveal><div class="c-body"><h3 data-i18n="m.why.t4">Open late</h3><p data-i18n="m.why.d4">Until midnight, every day: perfect after dinner or shopping.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="gallery">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.gal.label">Inside the shop</p>
+      <h2 data-i18n="m.gal.title">See it before you come</h2>
+      <div class="gallery" data-lightbox>
+        <div class="ph wide tall"><img data-photo="facade_day" data-w="900" data-i18n-alt="m.alt.front" alt="Shop front"></div>
+        <div class="ph"><img data-photo="inside_chairs" data-w="500" data-i18n-alt="m.alt.chairs" alt="Foot massage chairs"></div>
+        <div class="ph"><img data-photo="beds2" data-w="500" data-i18n-alt="m.alt.beds" alt="Massage beds"></div>
+        <div class="ph"><img data-photo="room_tv" data-w="500" data-i18n-alt="m.alt.room" alt="Massage room"></div>
+        <div class="ph"><img data-photo="feet" data-w="500" data-i18n-alt="m.alt.chairs" alt="Foot massage chair"></div>
+        <div class="ph wide"><img data-photo="night" data-w="800" data-i18n-alt="m.alt.front" alt="Shop front at night"></div>
+        <div class="ph"><img data-photo="interior" data-w="500" data-i18n-alt="m.alt.room" alt="Inside the shop"></div>
+        <div class="ph"><img data-photo="sign" data-w="500" data-i18n-alt="m.alt.window" alt="Shop window"></div>
+      </div>
+      <p class="g-note" data-i18n="m.gal.note">Photos: guests on Google Maps.</p>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <p class="kicker" data-i18n="m.rev.label">Reviews</p>
+      <h2 data-i18n="m.rev.title">What guests say</h2>
+      <div class="score"><b>5.0</b><span data-i18n="m.rev.out">340 reviews on Google</span></div>
+      <div class="reviews">
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Excellent service, staff are friendly and skillful, facilities are also clean!”</blockquote><cite>Google review</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“No need to worry about language barriers.”</blockquote><cite>Jianhui · Google</cite></figure>
+        <figure class="review"><span class="stars">★★★★★</span><blockquote>“Exactly what I needed after a long day of travelling and walking.”</blockquote><cite>Rozailan A. G. · Google</cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="book">
+    <div class="wrap book">
+      <div class="book-side" data-reveal>
+        <p class="kicker" data-i18n="m.book.label">Book</p>
+        <h2 data-i18n="m.book.title">Skip the wait</h2>
+        <p data-i18n="m.book.sub">Walk-ins are welcome. Coming as a group or late at night? Send a request and we keep the chairs ready.</p>
+        <div class="ph"><img data-photo="foot_chairs" data-w="800" data-i18n-alt="m.alt.chairs" alt="Foot massage chairs"></div>
+      </div>
+      <form data-demo-form data-reveal>
+        <div class="d-grid">
+          <div class="d-field"><label for="r-name" data-i18n="f.name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
+          <div class="d-field"><label for="r-phone" data-i18n="f.phone">Phone / WhatsApp</label><input id="r-phone" name="phone" type="tel" data-validate="phone" required autocomplete="tel"></div>
+          <div class="d-field"><label for="r-svc" data-i18n="m.f.svc">Treatment</label>
+            <select id="r-svc" name="treatment" required><option value="" data-i18n="f.choose">Choose…</option><option data-i18n="m.f.t1">Thai massage</option><option data-i18n="m.f.t2">Oil massage</option><option data-i18n="m.f.t3">Foot massage</option><option data-i18n="m.f.t4">Back &amp; shoulder</option><option data-i18n="m.f.t5">Manicure / pedicure</option></select></div>
+          <div class="d-field"><label for="r-dur" data-i18n="m.f.dur">Duration</label>
+            <select id="r-dur" name="duration"><option>1 h</option><option>1.5 h</option><option>2 h</option></select></div>
+          <div class="d-field"><label for="r-date" data-i18n="f.date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div class="d-field"><label for="r-time" data-i18n="f.time">Time</label>
+            <select id="r-time" name="time" required><option value="" data-i18n="f.choose">Choose…</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>22:30</option></select></div>
+          <div class="d-field"><label for="r-ppl" data-i18n="m.f.ppl">People</label>
+            <select id="r-ppl" name="people" required><option value="" data-i18n="f.choose">Choose…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          <div class="d-field full"><label for="r-msg" data-i18n="f.message">Message (optional)</label><textarea id="r-msg" name="message" data-i18n-ph="m.f.msgPh" placeholder="Strong or soft pressure, male or female therapist…"></textarea></div>
+        </div>
+        <div class="acts">
+          <button class="btn" type="submit" data-i18n="m.f.submit">Send request</button>
+          <button class="btn btn--wa" type="button" data-demo="wa" data-demo-msg="m.wa.msg"><svg aria-hidden="true"><use href="#d-wa"/></svg><span data-i18n="m.f.wa">Book on WhatsApp</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <div class="wrap visit">
+      <div data-reveal>
+        <p class="kicker" data-i18n="m.visit.label">Find us</p>
+        <h2 data-i18n="m.visit.title">169 Sangchan Road</h2>
+        <div class="hours">
+          <div><span data-i18n="m.h1">Every day</span><b>10:00 – 00:00</b></div>
+        </div>
+        <small data-i18n="m.h.note">Look for the yellow MICHAEL sign and the Sarawak flag in the window.</small>
+        <h3 data-i18n="m.contact">Contact</h3>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span>169 Sangchan Rd, Hat Yai, Songkhla 90110</span></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="#" data-demo="call">082 837 5738</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="#" data-demo="call">061 206 7681</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-wa"/></svg><a href="#" data-demo="wa" data-demo-msg="m.wa.msg">WhatsApp</a></p>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg><a data-map-link="Michael Massage, 169 Sangchan Rd, Hat Yai" data-i18n="demo.openMaps">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <div class="map"><iframe data-map="Michael Massage, 169 Sangchan Rd, Hat Yai" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <small data-i18n="demo.mapNote">Real location of Michael Massage.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span><b class="logo" style="font-size:22px"><span class="badge">M</span> Michael</b> · <span data-i18n="m.footer">Health massage on Sangchan Road, Hat Yai. Agi idup agi ngelaban.</span></span>
+  </div>
+</footer>
+<button class="d-wa" type="button" data-demo="wa" data-demo-msg="m.wa.msg" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#d-wa"/></svg></button>
+<script>
+/* assets/js/config.js */
+/* WEBSPROMAKERS — Configuración de la demo de Michael Massage (Hat Yai). */
+window.WPM_CONFIG = {
+  companyName: "Michael Massage",
+  agencyUrl: "https://webspromakers.pages.dev",
+  siteUrl: "https://webspromakers.pages.dev",
+  contact: { whatsapp: "", phone: "", email: "", location: "Hat Yai, Songkhla" },
+  social: { instagram: "", facebook: "", tiktok: "", linkedin: "" },
+  forms: { web3formsAccessKey: "" },
+  analytics: { gaMeasurementId: "" },
+  map: { query: "Michael Massage, 169 Sangchan Rd, Hat Yai" },
+  languages: [
+    { code: "en", label: "English", short: "EN" },
+    { code: "ms", label: "Bahasa Melayu", short: "BM" },
+    { code: "zh", label: "中文", short: "中文" },
+    { code: "th", label: "ภาษาไทย", short: "TH" }
+  ]
+};
+
+</script>
+<script>
+/* assets/js/photos.js */
+/* Fotos reales sacadas de la ficha de Google Maps del negocio (nov. 2026).
+   Antes de publicar la web definitiva: sustituir por fotos del propio negocio
+   o pedir permiso. "g:" = foto alojada en Google; "u:" = Unsplash. */
+window.WPM_PHOTOS = {
+  "facade_night": "g:grass-cs/AABkmLebJICzR3SjXoYAorPAbJriNQdViC_dL6EVSmDp4uPCk5mJE6ehUOLV8xrse1wFcwsjnbHx7_Bnh05JNzUIV-bPfL1WbDpEgmIuSPi-QkZPdL6m0gpG7KRJnAPJ-zKYe-xkaVdgGOcedS6n",
+  "sign": "g:gps-cs-s/ANWiy9S7Ly3SOPlhwgoz69cIJc6ALxDddSl0EqszUrXHjX7adP2T3oxQB4Il-OmEf0tpgpNmRnl-eOwhl3wXVe4DKbiKy8w3QMdzvBPC2C07HJFQj43XTBLnn9Jd2Y7U8o2qxv3A2E2gmQRWJHBU",
+  "foot_chairs": "g:gps-cs-s/ANWiy9RzAg2q5GnO8CrRGKQalL6iJoUjM0LHwCyJsrXPEeK2jpMg43Vc8FS5iAZLCD0cJXNSIbYFEyMnoHiOLRqtkYkV0IzTzS0lJjII0g912nfrJA9P7qvsrMy1Diuzly8J2qjEhomwsR0M5Gd2",
+  "beds": "g:gps-cs-s/ANWiy9SDm5l4-ERh4MFeGo6A1dl-jhe8Q8KB9RR9mSu7rIvgjIr7_t_YlrJiQ89ysp2QoMHfg8EAcMvahSkZfkab7TX_Phacd3yWTlaK-tbAK3h9jmEqz3A7aHqXumqzpK_VFOGNT5cjrVVO302T",
+  "languages": "g:gps-cs-s/ANWiy9SfRSGMD3WvKkFoUpCFd_1IYgv9of0rURx-whnz6zgE563yjJhJ0nCHr8JGcDrDabeW5OfXzbnYHNJCSohV2vtivuzJrPLBk-cHtwfaZYdgq33V2Dl1auVRwr9JkVosv0XekMXsAw",
+  "street": "g:gps-cs-s/ANWiy9RU8F2DIk4ITM7L1R7sSviJpTmuzwCBPTJWlAF0teumbkQr_-WdYnvQO4_pHqEwoGJ22OIdaNceAHlybT0lJbAa5WcvXFSmB2F8aHSPOul3UQETGC344ynKfv5G4xzPZDaq7W9c",
+  "facade_day": "g:gps-cs-s/ANWiy9RfeiO9skpslN4dbaPHEA0UhCJ5Ptz9zzDI9gJT-rFezPzd40tgYc8zQ1AowI55lebQTPLVrwr8C25lfA2Uw-0AYC6_UxpsQw15U8OJHC6dxk0kkmFkX8gVHPUjYQBp954qVj4",
+  "facade2": "g:gps-cs-s/ANWiy9SDBGzvIPS-haYZOpztdFD2bm9EjwjyyVTUkqW6V5u-riIXZ4Q2F234ztlJfbvZSYZgjZuH19Myp7Jb90tYs9dmuCCt3g-f8rrbnFBnNaaOvi4IlXTmIaPWndfhDclFhc4urDis",
+  "night": "g:gps-cs-s/ANWiy9TQSk6YQx4mawZhPy5dLuADaSfjXq3LuptRWJtL1oL0DkwLYU2T1mgW6kw4tUJcm3uzAHTMm-1hntIb_bBESWJ4ycSKdAblfby1ffEHcncdmkwwJvwp-QjUZBKOH-BykDOLhbyI9oM8Ybrg",
+  "inside_chairs": "g:gps-cs-s/ANWiy9S70g2Ms4lMd8HBzNZyYqggs-1kkBWfC4YkqVYNH-YQzHRRsa7hOrVM05LHkgDTjupos0VR2hSiF2RsuHLVO0Zz6CLmB_X1SowKs9oljQ0Ysna_eYmZAPClAQb5dm-ZSsfg7-YzfA",
+  "room_tv": "g:gps-cs-s/ANWiy9QHGlOtckBldM0JMbXxnXAg_CMCVmRmn2y05TsbMLmV9nh9BfzYxic9zniG1C8T_-2xSF7HrcGXuQMOHJ1hzcOU7rca8UZW9guZGZ4wFCE_MzW7x3QONLgBWskqpEzeUW9TZX7CVf7Yo0Pp",
+  "feet": "g:gps-cs-s/ANWiy9T5bCAaxeGUx67_cUu5fYEql_InKiynbpZGy7-AU4HWA4GB6CoWJPTnDGE7QkOUAuD6FUEwQQ1gouY_hDcg7QCX24TD9QnQUJv-5U7qxqtP5E-3U2xMpnAPAHzdMxyQNinfqBuMHVuFUFw",
+  "beds2": "g:gps-cs-s/ANWiy9SH14801JXyFBbiCRN9gvDCyhPXifn98WLoRne7_rmHbHsxCPsFYrH2Lj8v34lcbBBAdjaiJd4jTic6lvC0yWT6YBXWzdsa6FAYQQHFX-l5_B-5RO5uuv0TCfI1CwXevmoQWEEj",
+  "interior": "g:gps-cs-s/ANWiy9RDpugSrSh3SGFYSuItsARcMtrU9MorwJapHzZBunCOUQw6krW0y1CwLY4_2ktG6Cua3PBycIAL0kZEBWLJ3qlAuOtvf3fy0HoUrMAH5cZ0wD_uVN3uE-z7F4Bud_ZjGg9NifBB"
+};
+
+</script>
+<script>
+/* assets/js/core.js */
+/* ==========================================================================
+   WEBSPROMAKERS — CORE (idiomas, fotos, datos de contacto, validación)
+   Se usa en la web principal y en todas las demos.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CFG = window.WPM_CONFIG || {};
+  var LANGS = (CFG.languages || [{ code: "en", label: "English", short: "EN" }]);
+  var CODES = LANGS.map(function (l) { return l.code; });
+  var DEFAULT = CODES[0];
+  var STORE_KEY = "wpm-lang";
+  var HTML_LANG = { en: "en", ms: "ms", es: "es", zh: "zh-CN", th: "th" };
+
+  var dict = {};       // dict[lang][key]
+  var en = {};         // English snapshot taken from the HTML
+  var current = DEFAULT;
+
+  /* ---------- small helpers ---------- */
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function get(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o && o[k] != null ? o[k] : undefined; }, obj);
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- i18n ---------- */
+  function addStrings(lang, obj) {
+    dict[lang] = dict[lang] || {};
+    for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) dict[lang][k] = obj[k];
+  }
+  function t(key, lang) {
+    lang = lang || current;
+    var v = dict[lang] && dict[lang][key];
+    if (v == null) v = (dict.en && dict.en[key]) != null ? dict.en[key] : en[key];
+    return v == null ? key : v;
+  }
+  var ATTRS = [["data-i18n-ph", "placeholder"], ["data-i18n-aria", "aria-label"], ["data-i18n-alt", "alt"], ["data-i18n-title", "title"], ["data-i18n-content", "content"]];
+
+  function snapshot() {
+    $all("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in en)) en[k] = el.textContent.trim(); });
+    $all("[data-i18n-html]").forEach(function (el) { var k = el.getAttribute("data-i18n-html"); if (!(k in en)) en[k] = el.innerHTML.trim(); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { var k = el.getAttribute(a[0]); if (!(k in en)) en[k] = el.getAttribute(a[1]) || ""; });
+    });
+  }
+
+  function apply(lang) {
+    if (CODES.indexOf(lang) < 0) lang = DEFAULT;
+    current = lang;
+    document.documentElement.lang = HTML_LANG[lang] || lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    ATTRS.forEach(function (a) {
+      $all("[" + a[0] + "]").forEach(function (el) { el.setAttribute(a[1], t(el.getAttribute(a[0]))); });
+    });
+    // Re-translate visible validation messages
+    $all("[data-err-key]").forEach(function (el) { el.textContent = t(el.getAttribute("data-err-key")); });
+    $all("[data-lang-current]").forEach(function (el) {
+      var l = LANGS.filter(function (x) { return x.code === lang; })[0];
+      el.textContent = l ? l.short : lang.toUpperCase();
+    });
+    $all("[data-lang-option]").forEach(function (el) {
+      el.setAttribute("aria-checked", el.getAttribute("data-lang-option") === lang ? "true" : "false");
+    });
+    store(STORE_KEY, lang);
+    document.dispatchEvent(new CustomEvent("wpm:lang", { detail: { lang: lang } }));
+  }
+
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && CODES.indexOf(q) >= 0) return q;
+    var s = store(STORE_KEY);
+    if (s && CODES.indexOf(s) >= 0) return s;
+    return DEFAULT;
+  }
+
+  /* ---------- language switcher ---------- */
+  function buildSwitchers() {
+    $all("[data-lang-switch]").forEach(function (box) {
+      var btn = box.querySelector("button");
+      var menu = document.createElement("ul");
+      menu.className = "lang-menu";
+      menu.setAttribute("role", "menu");
+      menu.hidden = true;
+      LANGS.forEach(function (l) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "menuitemradio");
+        b.setAttribute("data-lang-option", l.code);
+        b.setAttribute("lang", HTML_LANG[l.code] || l.code);
+        b.textContent = l.label;
+        b.addEventListener("click", function () { apply(l.code); close(); btn.focus(); });
+        li.appendChild(b); menu.appendChild(li);
+      });
+      box.appendChild(menu);
+      function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        $all(".lang-menu").forEach(function (m) { m.hidden = true; });
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) { var first = menu.querySelector('[aria-checked="true"]') || menu.querySelector("button"); first && first.focus(); }
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); btn.focus(); }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          var items = $all("button", menu), i = items.indexOf(document.activeElement);
+          if (i < 0) return;
+          e.preventDefault();
+          items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+        }
+      });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    });
+  }
+
+  /* ---------- photos ---------- */
+  function photoUrl(val, w) {
+    if (!val) return "";
+    if (val.indexOf("u:") === 0) return "https://images.unsplash.com/photo-" + val.slice(2) + "?auto=format&fit=crop&w=" + w + "&q=70";
+    if (val.indexOf("g:") === 0) return "https://lh3.googleusercontent.com/" + val.slice(2) + "=w" + w + "-k-no";
+    return val;
+  }
+  function loadPhotos(root) {
+    var P = window.WPM_PHOTOS || {};
+    $all("img[data-photo]", root).forEach(function (img) {
+      if (img.getAttribute("src")) return;
+      var val = P[img.getAttribute("data-photo")];
+      var w = parseInt(img.getAttribute("data-w") || "800", 10);
+      if (!val) { img.classList.add("is-missing"); return; }
+      img.addEventListener("error", function () { img.classList.add("is-missing"); }, { once: true });
+      img.decoding = "async";
+      if (!img.hasAttribute("loading")) img.loading = "lazy";
+      if (val.indexOf("u:") === 0 || val.indexOf("g:") === 0) img.srcset = photoUrl(val, w) + " 1x, " + photoUrl(val, Math.min(w * 2, 2400)) + " 2x";
+      img.src = photoUrl(val, w);
+    });
+  }
+
+  /* ---------- config-driven contact details ---------- */
+  function waLink(number, text) {
+    return "https://wa.me/" + String(number).replace(/[^\d]/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  function bindConfig() {
+    var c = CFG.contact || {}, s = CFG.social || {};
+    $all("[data-cfg-text]").forEach(function (el) {
+      var v = get(CFG, el.getAttribute("data-cfg-text"));
+      if (v) { el.textContent = v; el.removeAttribute("data-i18n"); el.classList.remove("is-empty"); }
+      else { el.setAttribute("data-i18n", "common.soon"); el.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-mail]").forEach(function (a) {
+      if (c.email) a.href = "mailto:" + c.email; else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-cfg-tel]").forEach(function (a) {
+      if (c.phone) a.href = "tel:" + c.phone.replace(/[^\d+]/g, ""); else { a.removeAttribute("href"); a.classList.add("is-empty"); }
+    });
+    $all("[data-social]").forEach(function (a) {
+      var url = s[a.getAttribute("data-social")];
+      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true;
+    });
+    $all("[data-social-group]").forEach(function (g) {
+      if (!$all("[data-social]:not([hidden])", g).length) g.classList.add("is-empty");
+    });
+    $all("[data-map]").forEach(function (f) {
+      var q = f.getAttribute("data-map") || (CFG.map && CFG.map.query) || "Langkawi";
+      f.src = "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+    });
+    $all("[data-map-link]").forEach(function (a) {
+      var q = a.getAttribute("data-map-link") || (CFG.map && CFG.map.query) || "Langkawi";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+    $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+  // WhatsApp links of the agency (main site). Demos use their own demo modal.
+  function bindWhatsApp() {
+    var num = (CFG.contact || {}).whatsapp;
+    $all("[data-wa]").forEach(function (a) {
+      function refresh() {
+        if (num) { a.href = waLink(num, t(a.getAttribute("data-wa") || "wa.default")); a.target = "_blank"; a.rel = "noopener"; }
+        else { a.href = "#contact"; a.removeAttribute("target"); }
+      }
+      refresh();
+      document.addEventListener("wpm:lang", refresh);
+      if (!num) a.addEventListener("click", function () { toast(t("toast.waSoon")); });
+    });
+  }
+
+  /* ---------- analytics (only if configured) ---------- */
+  function analytics() {
+    var id = CFG.analytics && CFG.analytics.gaMeasurementId;
+    if (!id) return;
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id, { anonymize_ip: true });
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "wpm-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 4200);
+  }
+
+  /* ---------- form validation ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_RE = /^\+?[\d\s\-().]{7,20}$/;
+  function fieldError(field) {
+    var v = (field.value || "").trim();
+    if (field.required && !v) return field.tagName === "SELECT" ? "val.select" : "val.required";
+    if (v && field.type === "email" && !EMAIL_RE.test(v)) return "val.email";
+    if (v && field.getAttribute("data-validate") === "phone" && !PHONE_RE.test(v)) return "val.phone";
+    if (v && field.type === "number") {
+      var n = Number(v), min = field.min !== "" ? Number(field.min) : null, max = field.max !== "" ? Number(field.max) : null;
+      if (isNaN(n) || (min !== null && n < min) || (max !== null && n > max)) return "val.number";
+    }
+    if (v && field.type === "date" && field.min && v < field.min) return "val.date";
+    if (v && field.type === "date" && field.getAttribute("data-closed-days")) {
+      var wd = new Date(v + "T12:00:00").getDay();
+      if (field.getAttribute("data-closed-days").split(",").indexOf(String(wd)) >= 0) return "val.closed";
+    }
+    if (field.getAttribute("data-after")) {
+      var other = field.form && field.form.querySelector("#" + field.getAttribute("data-after"));
+      if (v && other && other.value && v <= other.value) return "val.after";
+    }
+    if (field.minLength > 0 && v && v.length < field.minLength) return "val.short";
+    return null;
+  }
+  function showError(field, key) {
+    var id = field.id + "-err", box = document.getElementById(id);
+    if (!box) {
+      box = document.createElement("p");
+      box.id = id; box.className = "field-error";
+      field.parentNode.appendChild(box);
+    }
+    if (key) {
+      box.textContent = t(key); box.setAttribute("data-err-key", key);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", id);
+    } else {
+      box.textContent = ""; box.removeAttribute("data-err-key");
+      field.removeAttribute("aria-invalid");
+    }
+  }
+  function validateForm(form) {
+    var first = null;
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (f.type === "hidden" || f.disabled || f.name === "botcheck") return;
+      var k = fieldError(f);
+      showError(f, k);
+      if (k && !first) first = f;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function liveValidate(form) {
+    form.setAttribute("novalidate", "");
+    $all("input, select, textarea", form).forEach(function (f) {
+      var ev = f.tagName === "SELECT" || f.type === "date" ? "change" : "blur";
+      f.addEventListener(ev, function () { if (f.value || f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+      f.addEventListener("input", function () { if (f.hasAttribute("aria-invalid")) showError(f, fieldError(f)); });
+    });
+    // Dates cannot be in the past
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    $all('input[type="date"]', form).forEach(function (d) { d.min = today.toISOString().slice(0, 10); });
+  }
+  function formData(form) {
+    var out = {};
+    $all("input, select, textarea", form).forEach(function (f) {
+      if (!f.name || f.type === "hidden" || f.name === "botcheck") return;
+      var label = form.querySelector('label[for="' + f.id + '"]');
+      var val = f.tagName === "SELECT" && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : f.value;
+      out[f.name] = { label: label ? label.textContent.replace(/\*/g, "").trim() : f.name, value: (val || "").trim() };
+    });
+    return out;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function reveal() {
+    var els = $all("[data-reveal]");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (e) { e.classList.add("is-in"); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    snapshot();
+    bindConfig();
+    buildSwitchers();
+    bindWhatsApp();
+    loadPhotos();
+    apply(initialLang());
+    reveal();
+    analytics();
+    document.documentElement.classList.add("js-ready");
+  }
+
+  window.WPM = {
+    config: CFG, addStrings: addStrings, t: t, apply: apply, lang: function () { return current; },
+    toast: toast, validateForm: validateForm, liveValidate: liveValidate, formData: formData,
+    waLink: waLink, loadPhotos: loadPhotos, $all: $all, boot: boot
+  };
+})();
+
+</script>
+<script>
+/* assets/js/demo.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Motor común de las demos
+   - Textos comunes en 4 idiomas
+   - Modal "esto es una demo" (WhatsApp, redes, llamadas, formularios)
+   - Pestañas, filtros, galería, menú móvil
+   Cada demo registra su propio contenido con DEMO.onRender(fn)
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings, t = W.t, $all = W.$all;
+
+  add("en", {
+    "demo.banner": "Concept demo by WebsProMakers · Fictitious business",
+    "demo.back": "Back to WebsProMakers",
+    "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp",
+    "demo.title.form": "Request ready",
+    "demo.title.social": "Social media",
+    "demo.title.call": "Phone call",
+    "demo.title.email": "Email",
+    "demo.wa": "On a real website, this button opens WhatsApp with the business and this message ready to send:",
+    "demo.social": "On a real website, this icon opens the business’s social media profile.",
+    "demo.call": "On a real website, this button calls the business directly with one tap.",
+    "demo.email": "On a real website, this opens an email to the business.",
+    "demo.form": "This is a demo, so nothing has been sent. On a real website, the business would receive this request by email or WhatsApp:",
+    "demo.cta": "Would you like this for your business?",
+    "demo.ctaBtn": "Talk to WebsProMakers",
+    "demo.close": "Close",
+    "demo.menu": "Menu",
+    "demo.mapNote": "The map shows the area. This business is fictitious.",
+    "demo.samplePrices": "Sample prices for demonstration.",
+    "demo.openMaps": "Open in Google Maps",
+    "f.name": "Name", "f.phone": "Phone / WhatsApp", "f.email": "Email", "f.date": "Date", "f.time": "Time", "f.guests": "Guests",
+    "f.message": "Message (optional)", "f.checkin": "Check-in", "f.checkout": "Check-out", "f.room": "Room type", "f.choose": "Choose…",
+    "f.adults": "Adults", "f.children": "Children", "f.tour": "Tour", "f.hotel": "Hotel for pick-up (optional)",
+    "val.required": "Please fill in this field.", "val.select": "Please choose an option.", "val.email": "Please enter a valid email address.",
+    "val.phone": "Please enter a valid phone number, e.g. +60 12 345 6789.", "val.number": "Please enter a valid number.",
+    "val.date": "Please choose a date from today onwards.", "val.after": "This date must be after the first one.", "val.short": "Please write a little more."
+  });
+  add("ms", {
+    "demo.banner": "Demo konsep oleh WebsProMakers · Perniagaan rekaan",
+    "demo.back": "Kembali ke WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Permintaan sedia", "demo.title.social": "Media sosial", "demo.title.call": "Panggilan telefon", "demo.title.email": "E-mel",
+    "demo.wa": "Di laman web sebenar, butang ini membuka WhatsApp dengan perniagaan dan mesej ini sedia untuk dihantar:",
+    "demo.social": "Di laman web sebenar, ikon ini membuka profil media sosial perniagaan.",
+    "demo.call": "Di laman web sebenar, butang ini terus menghubungi perniagaan dengan satu sentuhan.",
+    "demo.email": "Di laman web sebenar, ini membuka e-mel kepada perniagaan.",
+    "demo.form": "Ini ialah demo, jadi tiada apa-apa dihantar. Di laman web sebenar, perniagaan akan menerima permintaan ini melalui e-mel atau WhatsApp:",
+    "demo.cta": "Mahukan ini untuk perniagaan anda?", "demo.ctaBtn": "Hubungi WebsProMakers", "demo.close": "Tutup", "demo.menu": "Menu",
+    "demo.mapNote": "Peta menunjukkan kawasan. Perniagaan ini rekaan.", "demo.samplePrices": "Harga contoh untuk demonstrasi.", "demo.openMaps": "Buka di Google Maps",
+    "f.name": "Nama", "f.phone": "Telefon / WhatsApp", "f.email": "E-mel", "f.date": "Tarikh", "f.time": "Masa", "f.guests": "Tetamu",
+    "f.message": "Mesej (pilihan)", "f.checkin": "Daftar masuk", "f.checkout": "Daftar keluar", "f.room": "Jenis bilik", "f.choose": "Pilih…",
+    "f.adults": "Dewasa", "f.children": "Kanak-kanak", "f.tour": "Lawatan", "f.hotel": "Hotel untuk dijemput (pilihan)",
+    "val.required": "Sila isi ruangan ini.", "val.select": "Sila pilih satu pilihan.", "val.email": "Sila masukkan alamat e-mel yang sah.",
+    "val.phone": "Sila masukkan nombor telefon yang sah, cth. +60 12 345 6789.", "val.number": "Sila masukkan nombor yang sah.",
+    "val.date": "Sila pilih tarikh mulai hari ini.", "val.after": "Tarikh ini mesti selepas tarikh pertama.", "val.short": "Sila tulis sedikit lagi."
+  });
+  add("es", {
+    "demo.banner": "Demo conceptual de WebsProMakers · Negocio ficticio",
+    "demo.back": "Volver a WebsProMakers", "demo.isDemo": "Demo",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "Solicitud lista", "demo.title.social": "Redes sociales", "demo.title.call": "Llamada", "demo.title.email": "Email",
+    "demo.wa": "En una web real, este botón abre WhatsApp con el negocio y este mensaje listo para enviar:",
+    "demo.social": "En una web real, este icono abre el perfil del negocio en redes sociales.",
+    "demo.call": "En una web real, este botón llama al negocio con un solo toque.",
+    "demo.email": "En una web real, esto abre un email dirigido al negocio.",
+    "demo.form": "Esto es una demo, así que no se ha enviado nada. En una web real, el negocio recibiría esta solicitud por email o WhatsApp:",
+    "demo.cta": "¿Quieres esto para tu negocio?", "demo.ctaBtn": "Habla con WebsProMakers", "demo.close": "Cerrar", "demo.menu": "Menú",
+    "demo.mapNote": "El mapa muestra la zona. Este negocio es ficticio.", "demo.samplePrices": "Precios de ejemplo para la demostración.", "demo.openMaps": "Abrir en Google Maps",
+    "f.name": "Nombre", "f.phone": "Teléfono / WhatsApp", "f.email": "Email", "f.date": "Fecha", "f.time": "Hora", "f.guests": "Personas",
+    "f.message": "Mensaje (opcional)", "f.checkin": "Entrada", "f.checkout": "Salida", "f.room": "Tipo de habitación", "f.choose": "Elige…",
+    "f.adults": "Adultos", "f.children": "Niños", "f.tour": "Excursión", "f.hotel": "Hotel de recogida (opcional)",
+    "val.required": "Rellena este campo.", "val.select": "Elige una opción.", "val.email": "Introduce un email válido.",
+    "val.phone": "Introduce un teléfono válido, p. ej. +60 12 345 6789.", "val.number": "Introduce un número válido.",
+    "val.date": "Elige una fecha a partir de hoy.", "val.after": "Esta fecha debe ser posterior a la primera.", "val.short": "Escribe un poco más, por favor."
+  });
+  add("zh", {
+    "demo.banner": "WebsProMakers 概念演示 · 虚构商家",
+    "demo.back": "返回 WebsProMakers", "demo.isDemo": "演示",
+    "demo.title.wa": "WhatsApp", "demo.title.form": "申请已生成", "demo.title.social": "社交媒体", "demo.title.call": "电话", "demo.title.email": "电子邮件",
+    "demo.wa": "在真实网站上，此按钮会打开与商家的 WhatsApp 对话，并附上这条待发送的消息：",
+    "demo.social": "在真实网站上，此图标会打开商家的社交媒体主页。",
+    "demo.call": "在真实网站上，此按钮可一键直接拨打商家电话。",
+    "demo.email": "在真实网站上，这会打开发给商家的电子邮件。",
+    "demo.form": "这是演示，因此没有发送任何内容。在真实网站上，商家会通过电子邮件或 WhatsApp 收到以下申请：",
+    "demo.cta": "想为您的生意也做一个吗？", "demo.ctaBtn": "联系 WebsProMakers", "demo.close": "关闭", "demo.menu": "菜单",
+    "demo.mapNote": "地图显示的是所在区域。此商家为虚构。", "demo.samplePrices": "价格仅为演示示例。", "demo.openMaps": "在 Google 地图中打开",
+    "f.name": "姓名", "f.phone": "电话 / WhatsApp", "f.email": "电子邮箱", "f.date": "日期", "f.time": "时间", "f.guests": "人数",
+    "f.message": "留言（选填）", "f.checkin": "入住", "f.checkout": "退房", "f.room": "房型", "f.choose": "请选择…",
+    "f.adults": "成人", "f.children": "儿童", "f.tour": "行程", "f.hotel": "接送酒店（选填）",
+    "val.required": "请填写此项。", "val.select": "请选择一个选项。", "val.email": "请输入有效的电子邮箱。",
+    "val.phone": "请输入有效的电话号码，例如 +60 12 345 6789。", "val.number": "请输入有效的数字。",
+    "val.date": "请选择今天或之后的日期。", "val.after": "此日期必须晚于第一个日期。", "val.short": "请再多写一点。"
+  });
+
+  /* ---------- shared icon sprite ---------- */
+  var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<symbol id="d-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.6 9.6 0 0 0-8.3 14.5L2.3 21.8l5.3-1.4A9.6 9.6 0 1 0 12 2.2zm0 17.6a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.1-1.3-.6-.6-1-1.2-1.3-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.3z"/></symbol>' +
+    '<symbol id="d-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.2a7 7 0 0 1 14 0c0 5.1-7 11.2-7 11.2z"/><circle cx="12" cy="10.2" r="2.5"/></symbol>' +
+    '<symbol id="d-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/></symbol>' +
+    '<symbol id="d-call" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5L8 9.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>' +
+    '<symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>' +
+    '<symbol id="d-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>' +
+    '<symbol id="d-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol>' +
+    '<symbol id="d-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.3 4.2 5 4.5"/></symbol>' +
+    '<symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></symbol>' +
+    '<symbol id="d-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
+    '<symbol id="d-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>' +
+    '<symbol id="d-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>' +
+    '<symbol id="d-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>' +
+    '<symbol id="d-size" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></symbol>' +
+    '<symbol id="d-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 14h18v5M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6"/><circle cx="7" cy="10.5" r="2"/></symbol>' +
+    '<symbol id="d-pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>' +
+    '<symbol id="d-coffee" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>' +
+    '<symbol id="d-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/></symbol>' +
+    '<symbol id="d-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-3M6 19v-3"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/></symbol>' +
+    '<symbol id="d-spa" viewBox="0 0 24 24"><path d="M12 21c-5 0-8-3-8-7 3 0 6 1.5 8 4 2-2.5 5-4 8-4 0 4-3 7-8 7zM12 18c-2-3-2-7 0-10 2 3 2 7 0 10z"/></symbol>' +
+    '<symbol id="d-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8 8.5 5H6M12.5 16 15 8"/></symbol>' +
+    '<symbol id="d-broom" viewBox="0 0 24 24"><path d="M14 4l6 6M12 6l6 6-7 7a3 3 0 0 1-4 0l-2-2a3 3 0 0 1 0-4z"/></symbol>' +
+    '<symbol id="d-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>' +
+    '<symbol id="d-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>' +
+    '<symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>' +
+    '<symbol id="d-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>' +
+    '<symbol id="d-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8"/></symbol>' +
+    '<symbol id="d-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>' +
+    '</defs></svg>';
+
+  /* ---------- helpers ---------- */
+  function L(o) { if (o == null) return ""; if (typeof o === "string") return o; return o[W.lang()] || o.en || ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var renderers = [];
+
+  /* ---------- modal ---------- */
+  var lastFocus;
+  function modal(kind, body, isMsg) {
+    close();
+    lastFocus = document.activeElement;
+    var m = document.createElement("div");
+    m.className = "d-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "d-modal-title");
+    m.innerHTML = '<div class="d-modal-card"><h2 id="d-modal-title">' + esc(t("demo.title." + kind)) + " <span>" + esc(t("demo.isDemo")) + "</span></h2>" +
+      "<p>" + esc(t("demo." + kind)) + "</p>" +
+      (body ? '<div class="d-modal-msg' + (isMsg ? "" : " plain") + '">' + esc(body) + "</div>" : "") +
+      '<div class="d-modal-actions"><small>' + esc(t("demo.cta")) + '</small><a class="d-btn" href="' + esc((W.config.agencyUrl || "https://webspromakers.pages.dev") + "/#contact") + '">' + esc(t("demo.ctaBtn")) + '</a><button type="button" class="d-btn d-btn--ghost" data-close>' + esc(t("demo.close")) + "</button></div></div>";
+    document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add("is-open"); });
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) close(); });
+    m.querySelector("[data-close]").focus();
+  }
+  function close() {
+    var m = document.querySelector(".d-modal, .d-lightbox");
+    if (m) { m.remove(); if (lastFocus) lastFocus.focus(); }
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  /* ---------- delegated actions ---------- */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-demo]");
+    if (el) {
+      e.preventDefault();
+      var kind = el.getAttribute("data-demo");
+      var text = el.getAttribute("data-demo-text") || (el.getAttribute("data-demo-msg") ? t(el.getAttribute("data-demo-msg")) : "");
+      modal(kind, text, kind === "wa" || kind === "line");
+      return;
+    }
+    var img = e.target.closest("[data-lightbox] img");
+    if (img && !img.classList.contains("is-missing")) {
+      lastFocus = document.activeElement;
+      var lb = document.createElement("div");
+      lb.className = "d-lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+      var src = img.currentSrc || img.src;
+      lb.innerHTML = '<img alt=""><button type="button" aria-label="' + esc(t("demo.close")) + '">×</button>';
+      lb.querySelector("img").src = src.replace(/w=\d+/, "w=1600").replace(/=w\d+(-k-no)?$/, "=w1600-k-no");
+      lb.querySelector("img").alt = img.alt;
+      lb.addEventListener("click", close);
+      document.body.appendChild(lb);
+      lb.querySelector("button").focus();
+    }
+  });
+
+  /* ---------- forms ---------- */
+  function bindForms() {
+    $all("form[data-demo-form]").forEach(function (form) {
+      W.liveValidate(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!W.validateForm(form)) return;
+        var data = W.formData(form);
+        var lines = Object.keys(data).filter(function (k) { return data[k].value; }).map(function (k) { return data[k].label + ": " + data[k].value; });
+        modal("form", lines.join("\n"), false);
+      });
+    });
+  }
+
+  /* ---------- tabs & filters ---------- */
+  function bindTabs() {
+    $all("[data-tabs]").forEach(function (box) {
+      var btns = $all("[data-tab]", box);
+      function show(id) {
+        btns.forEach(function (b) { var on = b.getAttribute("data-tab") === id; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+        $all("[data-panel]", box).forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== id; });
+      }
+      btns.forEach(function (b, i) {
+        b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+        b.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          var n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+          n.focus(); n.click();
+        });
+      });
+      if (btns[0]) show(btns[0].getAttribute("data-tab"));
+    });
+  }
+
+  /* ---------- header & mobile nav ---------- */
+  function bindNav() {
+    var header = document.querySelector("[data-demo-header]");
+    var burger = document.querySelector(".d-burger");
+    if (header) {
+      var onS = function () { header.classList.toggle("is-scrolled", window.scrollY > 30); };
+      onS(); window.addEventListener("scroll", onS, { passive: true });
+    }
+    if (burger) {
+      burger.addEventListener("click", function () {
+        var open = !document.body.classList.contains("nav-open");
+        document.body.classList.toggle("nav-open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $all("[data-demo-nav] a").forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); }); });
+    }
+  }
+
+  function renderAll() { renderers.forEach(function (fn) { fn(W.lang()); }); W.loadPhotos(); }
+
+  function start() {
+    document.body.insertAdjacentHTML("afterbegin", SPRITE);
+    renderAll();           // first render in default language so the English snapshot is complete
+    W.boot();              // translations, photos, language switcher
+    bindForms(); bindTabs(); bindNav();
+    document.addEventListener("wpm:lang", renderAll);
+    renderAll();
+  }
+
+  window.DEMO = {
+    L: L, esc: esc, modal: modal,
+    onRender: function (fn) { renderers.push(fn); },
+    rebindForms: bindForms
+  };
+  if (document.readyState === "complete") start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+</script>
+<script>
+/* assets/js/site-kit.js */
+/* ==========================================================================
+   WEBSPROMAKERS — Kit para demos de negocios reales (Hat Yai)
+   - Textos comunes en tailandés (th) + botón LINE
+   - Dibuja cartas / listas de precios con pestañas: window.SITE.renderTabs()
+   Datos de cada web: site-data.js · Textos: i18n.js
+   ========================================================================== */
+(function () {
+  "use strict";
+  var W = window.WPM, add = W.addStrings;
+
+  add("en", { "demo.title.line": "LINE", "demo.line": "On the real website, this button opens LINE with the business and this message ready to send:" });
+  add("ms", { "demo.title.line": "LINE", "demo.line": "Di laman web sebenar, butang ini membuka LINE dengan perniagaan dan mesej ini sedia untuk dihantar:" });
+  add("zh", { "demo.title.line": "LINE", "demo.line": "在真实网站上，此按钮会打开与商家的 LINE 对话，并附上这条待发送的消息：" });
+  add("th", {
+    "demo.back": "กลับไปที่ WebsProMakers", "demo.isDemo": "เดโม",
+    "demo.title.wa": "WhatsApp", "demo.title.line": "LINE", "demo.title.form": "คำขอพร้อมแล้ว", "demo.title.social": "โซเชียลมีเดีย", "demo.title.call": "โทรศัพท์", "demo.title.email": "อีเมล",
+    "demo.wa": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด WhatsApp ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.line": "บนเว็บไซต์จริง ปุ่มนี้จะเปิด LINE ไปยังร้าน พร้อมข้อความนี้ให้กดส่งได้ทันที:",
+    "demo.social": "บนเว็บไซต์จริง ไอคอนนี้จะเปิดหน้าโซเชียลมีเดียของร้าน",
+    "demo.call": "บนเว็บไซต์จริง ปุ่มนี้จะโทรหาร้านได้ในคลิกเดียว",
+    "demo.email": "บนเว็บไซต์จริง ปุ่มนี้จะเปิดอีเมลถึงร้าน",
+    "demo.form": "นี่คือเดโม จึงยังไม่มีการส่งข้อมูลใด ๆ บนเว็บไซต์จริง ร้านจะได้รับคำขอนี้ทางอีเมลหรือ WhatsApp/LINE:",
+    "demo.cta": "อยากได้เว็บไซต์แบบนี้ให้ร้านของคุณไหม?", "demo.ctaBtn": "คุยกับ WebsProMakers", "demo.close": "ปิด", "demo.menu": "เมนู",
+    "demo.openMaps": "เปิดใน Google Maps",
+    "f.name": "ชื่อ", "f.phone": "โทรศัพท์ / WhatsApp", "f.email": "อีเมล", "f.date": "วันที่", "f.time": "เวลา", "f.guests": "จำนวนคน",
+    "f.message": "ข้อความ (ไม่บังคับ)", "f.choose": "เลือก…",
+    "val.required": "กรุณากรอกช่องนี้", "val.select": "กรุณาเลือกหนึ่งตัวเลือก", "val.email": "กรุณากรอกอีเมลให้ถูกต้อง",
+    "val.phone": "กรุณากรอกเบอร์โทรให้ถูกต้อง เช่น +66 81 234 5678", "val.number": "กรุณากรอกตัวเลขให้ถูกต้อง",
+    "val.date": "กรุณาเลือกวันที่ตั้งแต่วันนี้เป็นต้นไป", "val.after": "วันที่นี้ต้องอยู่หลังวันที่แรก", "val.short": "กรุณาเขียนเพิ่มอีกนิด"
+  });
+
+  function money(p) { if (p === "?") return window.DEMO.L(window.SITE_ASK || { en: "Ask us", th: "สอบถาม", ms: "Tanya kami", zh: "请咨询" }); if (typeof p === "number") return "฿" + p.toLocaleString("en-US"); p = String(p); return /^\d/.test(p) ? "฿" + p : p; }
+
+  /* Pestañas + lista.
+     data: [{ id, name:{en,th,ms}, cols:[{en..}] (opcional, para precios por duración), note:{..}, items:[
+       { n:"Nombre", sub:"ชื่อไทย", d:{en,th,ms}, p:290 | "390 / 420" | [320,480,600], photo:"clave", tag:"star" } ] }]
+     tags: { star:{en,..}, ... } */
+  function renderTabs(root, data, tags) {
+    var D = window.DEMO, L = D.L, esc = D.esc;
+    if (!root) return;
+    var active = root.getAttribute("data-active") || data[0].id;
+    var cat = data.filter(function (c) { return c.id === active; })[0] || data[0];
+    var hasCols = cat.cols && cat.cols.length;
+    var html = '<div class="m-tabs" role="tablist">' + data.map(function (c) {
+      return '<button type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (c.id === cat.id) + '">' + esc(L(c.name)) + "</button>";
+    }).join("") + "</div>";
+    if (cat.intro) html += '<p class="m-intro">' + esc(L(cat.intro)) + "</p>";
+    if (hasCols) {
+      html += '<div class="p-table" role="table"><div class="p-row p-head" role="row"><span role="columnheader"></span>' +
+        cat.cols.map(function (c) { return '<span role="columnheader">' + esc(L(c)) + "</span>"; }).join("") + "</div>" +
+        cat.items.map(function (it) {
+          var ps = Array.isArray(it.p) ? it.p : [it.p];
+          return '<div class="p-row" role="row"><div role="cell" class="p-name"><h4>' + esc(it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+            (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+            ps.map(function (p, i) { return '<b role="cell" class="p-cell" data-col="' + esc(L(cat.cols[i])) + '">' + (p == null || p === "-" ? "–" : money(p)) + "</b>"; }).join("") + "</div>";
+        }).join("") + "</div>";
+    } else {
+      html += '<div class="m-list" role="tabpanel">' + cat.items.map(function (it) {
+        return '<article class="m-item' + (it.photo ? "" : " no-photo") + '">' +
+          (it.photo ? '<div class="m-photo ph"><img data-photo="' + it.photo + '" data-w="300" alt="' + esc(it.n) + '"></div>' : "") +
+          '<div class="m-text"><h4>' + esc(it.n) + (it.tag && tags ? ' <span class="m-tag">' + esc(L(tags[it.tag])) + "</span>" : "") + "</h4>" +
+          (it.sub ? '<small lang="th">' + esc(it.sub) + "</small>" : "") + (it.d ? "<p>" + esc(L(it.d)) + "</p>" : "") + "</div>" +
+          '<b class="m-price">' + money(it.p) + "</b></article>";
+      }).join("") + "</div>";
+    }
+    if (cat.note) html += '<p class="m-note">' + esc(L(cat.note)) + "</p>";
+    root.innerHTML = html;
+    if (!root._bound) {
+      root._bound = true;
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        root.setAttribute("data-active", b.getAttribute("data-cat"));
+        renderTabs(root, data, tags);
+        W.loadPhotos(root);
+        var nb = root.querySelector('[data-cat="' + b.getAttribute("data-cat") + '"]');
+        nb && nb.focus();
+      });
+    }
+  }
+
+  window.SITE = { renderTabs: renderTabs, money: money };
+})();
+
+</script>
+<script>
+/* site-data.js */
+/* ==========================================================================
+   MICHAEL MASSAGE — SERVICIOS Y PRECIOS (carteles del escaparate, Google Maps, nov. 2026)
+   Solo hay precio confirmado para 1 hora de masaje (200 THB). El resto: "?" = consultar.
+   ========================================================================== */
+window.SITE_TAGS = { pop: { en: "Most booked", ms: "Paling popular", zh: "最受欢迎", th: "ยอดนิยม" } };
+window.SITE_MENU = [
+  { id: "massage", name: { en: "Massage", ms: "Urutan", zh: "按摩", th: "นวด" }, items: [
+    { n: "Thai Massage · 1 hour", sub: "นวดแผนไทย", tag: "pop", p: 200, d: { en: "Traditional Thai massage with stretching and pressure points.", ms: "Urutan tradisional Thai dengan regangan dan titik tekanan.", zh: "传统泰式按摩，拉伸加穴位按压。", th: "นวดแผนไทยแบบดั้งเดิม ยืดเหยียดและกดจุด" } },
+    { n: "Oil Massage · 1 hour", sub: "นวดน้ำมัน", p: 200, d: { en: "Full-body massage with oil, softer pressure.", ms: "Urutan seluruh badan dengan minyak, tekanan lebih lembut.", zh: "全身精油按摩，力度较柔和。", th: "นวดน้ำมันทั้งตัว น้ำหนักมือนุ่มขึ้น" } },
+    { n: "Foot Massage · 1 hour", sub: "นวดเท้า", tag: "pop", p: 200, d: { en: "Reflexology after a day walking around Hat Yai.", ms: "Refleksologi selepas seharian berjalan di Hat Yai.", zh: "逛了一天合艾后的足底反射按摩。", th: "นวดกดจุดฝ่าเท้า หลังเดินเที่ยวหาดใหญ่มาทั้งวัน" } },
+    { n: "Back & Shoulder Massage", sub: "นวดหลังและไหล่", p: "?", d: { en: "Focused work on neck, shoulders and back.", ms: "Fokus pada leher, bahu dan belakang.", zh: "重点放松颈、肩、背。", th: "เน้นคอ บ่า ไหล่ และหลัง" } },
+    { n: "Longer sessions (1.5 h / 2 h)", p: "?", d: { en: "Ask at the counter or on WhatsApp.", ms: "Tanya di kaunter atau melalui WhatsApp.", zh: "请到柜台或通过 WhatsApp 咨询。", th: "สอบถามที่เคาน์เตอร์หรือทาง WhatsApp" } }
+  ]},
+  { id: "care", name: { en: "Beauty & care", ms: "Kecantikan & rawatan", zh: "美容护理", th: "ความงาม" }, items: [
+    { n: "Manicure", sub: "ทำเล็บมือ", p: "?" },
+    { n: "Pedicure", sub: "ทำเล็บเท้า", p: "?" },
+    { n: "Foot Scrub", sub: "ขัดเท้า", p: "?" },
+    { n: "Facial", sub: "ทำหน้า", p: "?" }
+  ]}
+];
+
+</script>
+<script>
+/* i18n.js */
+/* Michael Massage — traducciones (el inglés está en el HTML) */
+(function () {
+  var add = window.WPM.addStrings;
+  add("en", {
+    "demo.banner": "Website concept by WebsProMakers for Michael Massage · Draft",
+    "demo.mapNote": "Real location of Michael Massage.",
+    "demo.samplePrices": "Prices in Thai baht, from the shop window (Nov 2026). “Ask us” = price to confirm with Michael.",
+    "m.wa.msg": "Hi Michael! Can I book a foot massage for 2 people tonight at 21:00?"
+  });
+  add("ms", {
+    "demo.banner": "Konsep laman web oleh WebsProMakers untuk Michael Massage · Draf",
+    "demo.mapNote": "Lokasi sebenar Michael Massage.",
+    "demo.samplePrices": "Harga dalam baht Thai, daripada tingkap kedai (Nov 2026). “Tanya kami” = harga untuk disahkan dengan Michael.",
+    "m.meta": "Michael Massage Hat Yai – Urut Thai, minyak & kaki, 1 jam 200 baht",
+    "m.metaDesc": "Michael Massage di Jalan Sangchan, Hat Yai: urut Thai, minyak dan kaki dari 200 baht sejam, buka hingga tengah malam. Kami bercakap Melayu, Iban, Mandarin, Kantonis, Hokkien, Inggeris dan Thai.",
+    "m.nav.prices": "Harga", "m.nav.lang": "Kami faham bahasa anda", "m.nav.book": "Tempah", "m.nav.visit": "Lokasi", "m.cta.book": "Tempah sekarang",
+    "m.hero.kicker": "Jalan Sangchan · tengah bandar Hat Yai",
+    "m.hero.t1": "Urut Thai, minyak & kaki.", "m.hero.t2": "1 jam, 200 baht.",
+    "m.hero.sub": "Tukang urut mahir, tauke yang mesra dan kedai yang bersih, buka setiap hari hingga tengah malam. Datang terus atau tempah melalui WhatsApp.",
+    "m.hero.prices": "Lihat harga", "m.hero.rating": "5.0 di Google · 340 ulasan",
+    "m.strip.hours": "Setiap hari · 10:00 – 00:00", "m.strip.price": "1 jam dari 200 baht", "m.strip.lang": "10 bahasa dituturkan", "m.strip.wifi": "Wi-Fi percuma",
+    "m.prices.label": "Harga", "m.prices.title": "Harga mudah, tiada kejutan", "m.prices.side": "Urut Thai, minyak dan kaki: harga sama, 200 baht sejam.",
+    "m.lang.label": "Kami faham bahasa anda", "m.lang.title": "Selamat datang. 欢迎. Welcome.",
+    "m.lang.p": "Beritahu kami di mana sakitnya dalam bahasa anda sendiri: Melayu, bahasa Sarawak, dialek Cina, Inggeris atau Thai. Tak perlu isyarat tangan atau aplikasi terjemahan.",
+    "m.alt.window": "Tingkap kedai dengan bahasa yang kami tuturkan", "m.alt.chairs": "Kerusi urut kaki", "m.alt.beds": "Katil urut", "m.alt.room": "Bilik urut", "m.alt.front": "Hadapan kedai",
+    "m.why.label": "Kenapa Michael", "m.why.title": "5.0 sempurna daripada 340 pelanggan",
+    "m.why.t1": "Tukang urut mahir", "m.why.d1": "Pelanggan memuji urutan belakang dan bahu yang kuat dan tepat, terus hilang lenguh.",
+    "m.why.t2": "Tauke yang mesra", "m.why.d2": "“Friendly owner” dan “friendly boss” disebut dalam 36 ulasan setiap satu.",
+    "m.why.t3": "Bersih dan selesa", "m.why.d3": "Kerusi urut kaki boleh baring dan katil urut berasingan, sentiasa bersih.",
+    "m.why.t4": "Buka lewat", "m.why.d4": "Hingga tengah malam setiap hari: sesuai selepas makan malam atau membeli-belah.",
+    "m.gal.label": "Di dalam kedai", "m.gal.title": "Tengok dulu sebelum datang", "m.gal.note": "Foto: pelanggan di Google Maps.",
+    "m.rev.label": "Ulasan", "m.rev.title": "Kata pelanggan", "m.rev.out": "340 ulasan di Google",
+    "m.book.label": "Tempah", "m.book.title": "Tak perlu menunggu",
+    "m.book.sub": "Datang terus pun boleh. Datang berkumpulan atau lewat malam? Hantar permintaan dan kami sediakan kerusi.",
+    "m.f.svc": "Rawatan", "m.f.t1": "Urut Thai", "m.f.t2": "Urut minyak", "m.f.t3": "Urut kaki", "m.f.t4": "Belakang & bahu", "m.f.t5": "Manikur / pedikur",
+    "m.f.dur": "Tempoh", "m.f.ppl": "Bilangan orang", "m.f.msgPh": "Tekanan kuat atau lembut, tukang urut lelaki atau perempuan…",
+    "m.f.submit": "Hantar permintaan", "m.f.wa": "Tempah melalui WhatsApp",
+    "m.wa.msg": "Hai Michael! Boleh saya tempah urut kaki untuk 2 orang malam ini pukul 21:00?",
+    "m.visit.label": "Lokasi", "m.visit.title": "169 Jalan Sangchan", "m.h1": "Setiap hari",
+    "m.h.note": "Cari papan tanda kuning MICHAEL dan bendera Sarawak di tingkap.",
+    "m.contact": "Hubungi", "m.footer": "Urut kesihatan di Jalan Sangchan, Hat Yai. Agi idup agi ngelaban."
+  });
+  add("zh", {
+    "demo.banner": "WebsProMakers 为 Michael Massage 制作的网站概念 · 草稿",
+    "demo.mapNote": "Michael Massage 的真实位置。",
+    "demo.samplePrices": "价格单位为泰铢，取自店铺橱窗（2026 年 11 月）。“请咨询” = 价格待与 Michael 确认。",
+    "m.meta": "合艾 Michael Massage – 泰式、精油、足底按摩，1 小时 200 泰铢",
+    "m.metaDesc": "合艾 Sangchan 路的 Michael Massage：泰式、精油和足底按摩，每小时 200 泰铢起，营业至午夜。我们会说马来语、伊班语、普通话、广东话、福建话、英语和泰语。",
+    "m.nav.prices": "价格", "m.nav.lang": "我们说您的语言", "m.nav.book": "预约", "m.nav.visit": "位置", "m.cta.book": "立即预约",
+    "m.hero.kicker": "Sangchan 路 · 合艾市中心",
+    "m.hero.t1": "泰式、精油、足底按摩。", "m.hero.t2": "1 小时 200 泰铢。",
+    "m.hero.sub": "手法专业的按摩师、亲切的老板、干净的店面，每天营业到午夜。可直接到店，也可通过 WhatsApp 预约。",
+    "m.hero.prices": "查看价格", "m.hero.rating": "Google 评分 5.0 · 340 条评价",
+    "m.strip.hours": "每天 · 10:00 – 00:00", "m.strip.price": "1 小时 200 泰铢起", "m.strip.lang": "会说 10 种语言", "m.strip.wifi": "免费 Wi-Fi",
+    "m.prices.label": "价格", "m.prices.title": "价格简单，没有隐藏收费", "m.prices.side": "泰式、精油、足底按摩同价：每小时 200 泰铢。",
+    "m.lang.label": "我们说您的语言", "m.lang.title": "Selamat datang. 欢迎. Welcome.",
+    "m.lang.p": "用您自己的语言告诉我们哪里酸痛：马来语、砂拉越语言、各种华语方言、英语或泰语。不需要比手画脚，也不需要翻译软件。",
+    "m.alt.window": "写有我们所说语言的橱窗", "m.alt.chairs": "足底按摩椅", "m.alt.beds": "按摩床", "m.alt.room": "按摩室", "m.alt.front": "店面",
+    "m.why.label": "为什么选 Michael", "m.why.title": "340 位客人给出满分 5.0",
+    "m.why.t1": "手法专业", "m.why.d1": "客人称赞背部和肩膀按摩力道足、位置准，酸痛一下就松了。",
+    "m.why.t2": "老板亲切", "m.why.d2": "“老板很友善”在评价中各被提到 36 次。",
+    "m.why.t3": "干净舒适", "m.why.d3": "可躺式足底按摩椅和独立按摩床，保持整洁。",
+    "m.why.t4": "营业到很晚", "m.why.d4": "每天营业到午夜：吃完晚饭或逛街后正合适。",
+    "m.gal.label": "店内环境", "m.gal.title": "来之前先看看", "m.gal.note": "照片：Google 地图上的客人。",
+    "m.rev.label": "评价", "m.rev.title": "客人怎么说", "m.rev.out": "Google 上 340 条评价",
+    "m.book.label": "预约", "m.book.title": "不用排队",
+    "m.book.sub": "欢迎直接到店。多人同行或深夜前来？先发送预约，我们会提前准备好座位。",
+    "m.f.svc": "项目", "m.f.t1": "泰式按摩", "m.f.t2": "精油按摩", "m.f.t3": "足底按摩", "m.f.t4": "背部和肩膀", "m.f.t5": "修手 / 修脚",
+    "m.f.dur": "时长", "m.f.ppl": "人数", "m.f.msgPh": "力度轻或重、男或女按摩师……",
+    "m.f.submit": "发送预约", "m.f.wa": "WhatsApp 预约",
+    "m.wa.msg": "你好 Michael！我想预约今晚 21:00 两个人的足底按摩，可以吗？",
+    "m.visit.label": "位置", "m.visit.title": "Sangchan 路 169 号", "m.h1": "每天",
+    "m.h.note": "认准黄色的 MICHAEL 招牌和橱窗上的砂拉越州旗。",
+    "m.contact": "联系方式", "m.footer": "合艾 Sangchan 路的保健按摩。Agi idup agi ngelaban."
+  });
+  add("th", {
+    "demo.banner": "ตัวอย่างเว็บไซต์โดย WebsProMakers สำหรับร้าน Michael Massage · ฉบับร่าง",
+    "demo.mapNote": "ตำแหน่งจริงของร้าน Michael Massage",
+    "demo.samplePrices": "ราคาเป็นเงินบาท จากป้ายหน้าร้าน (พ.ย. 2026) “สอบถาม” = ราคารอยืนยันกับร้าน",
+    "m.meta": "ไมเคิล นวดเพื่อสุขภาพ หาดใหญ่ – นวดไทย นวดน้ำมัน นวดเท้า ชั่วโมงละ 200 บาท",
+    "m.metaDesc": "ไมเคิล นวดเพื่อสุขภาพ ถนนแสงจันทร์ หาดใหญ่ นวดไทย นวดน้ำมัน และนวดเท้า ชั่วโมงละ 200 บาท เปิดถึงเที่ยงคืน พูดได้ทั้งมลายู อีบัน จีนกลาง กวางตุ้ง ฮกเกี้ยน อังกฤษ และไทย",
+    "m.nav.prices": "ราคา", "m.nav.lang": "เราพูดภาษาของคุณ", "m.nav.book": "จองคิว", "m.nav.visit": "ที่ตั้งร้าน", "m.cta.book": "จองเลย",
+    "m.hero.kicker": "ถนนแสงจันทร์ · ใจกลางหาดใหญ่",
+    "m.hero.t1": "นวดไทย นวดน้ำมัน นวดเท้า", "m.hero.t2": "ชั่วโมงละ 200 บาท",
+    "m.hero.sub": "หมอนวดฝีมือดี เจ้าของร้านเป็นกันเอง ร้านสะอาด เปิดทุกวันถึงเที่ยงคืน เดินเข้ามาได้เลยหรือจองทาง WhatsApp",
+    "m.hero.prices": "ดูราคา", "m.hero.rating": "5.0 บน Google · 340 รีวิว",
+    "m.strip.hours": "ทุกวัน · 10:00 – 00:00", "m.strip.price": "ชั่วโมงละ 200 บาท", "m.strip.lang": "พูดได้ 10 ภาษา", "m.strip.wifi": "Wi-Fi ฟรี",
+    "m.prices.label": "ราคา", "m.prices.title": "ราคาชัดเจน ไม่มีเซอร์ไพรส์", "m.prices.side": "นวดไทย นวดน้ำมัน นวดเท้า ราคาเดียวกัน ชั่วโมงละ 200 บาท",
+    "m.lang.label": "เราพูดภาษาของคุณ", "m.lang.title": "Selamat datang. 欢迎. ยินดีต้อนรับ",
+    "m.lang.p": "บอกเราว่าปวดตรงไหนด้วยภาษาของคุณเอง: มลายู ภาษาซาราวัก ภาษาจีนถิ่นต่าง ๆ อังกฤษ หรือไทย ไม่ต้องใช้ภาษามือหรือแอปแปลภาษา",
+    "m.alt.window": "หน้าต่างร้านที่บอกภาษาที่เราพูดได้", "m.alt.chairs": "เก้าอี้นวดเท้า", "m.alt.beds": "เตียงนวด", "m.alt.room": "ห้องนวด", "m.alt.front": "หน้าร้าน",
+    "m.why.label": "ทำไมต้องไมเคิล", "m.why.title": "คะแนนเต็ม 5.0 จากลูกค้า 340 คน",
+    "m.why.t1": "หมอนวดฝีมือดี", "m.why.d1": "ลูกค้าชมว่านวดหลังและไหล่ได้หนักและตรงจุด หายเมื่อย",
+    "m.why.t2": "เจ้าของร้านเป็นกันเอง", "m.why.d2": "“friendly owner” และ “friendly boss” ถูกพูดถึงอย่างละ 36 รีวิว",
+    "m.why.t3": "สะอาดและสบาย", "m.why.d3": "เก้าอี้นวดเท้าปรับเอนได้ และเตียงนวดแยก ดูแลสะอาดเสมอ",
+    "m.why.t4": "เปิดดึก", "m.why.d4": "เปิดถึงเที่ยงคืนทุกวัน เหมาะหลังมื้อเย็นหรือช้อปปิ้ง",
+    "m.gal.label": "ภายในร้าน", "m.gal.title": "ดูร้านก่อนมา", "m.gal.note": "ภาพจากลูกค้าบน Google Maps",
+    "m.rev.label": "รีวิว", "m.rev.title": "ลูกค้าพูดถึงเรา", "m.rev.out": "340 รีวิวบน Google",
+    "m.book.label": "จองคิว", "m.book.title": "ไม่ต้องรอคิว",
+    "m.book.sub": "เดินเข้ามาได้เลย มาเป็นกลุ่มหรือมาดึก? ส่งคำขอไว้ เราจะเตรียมที่นั่งให้",
+    "m.f.svc": "บริการ", "m.f.t1": "นวดไทย", "m.f.t2": "นวดน้ำมัน", "m.f.t3": "นวดเท้า", "m.f.t4": "หลังและไหล่", "m.f.t5": "ทำเล็บมือ / เท้า",
+    "m.f.dur": "ระยะเวลา", "m.f.ppl": "จำนวนคน", "m.f.msgPh": "ลงน้ำหนักมากหรือน้อย หมอนวดชายหรือหญิง…",
+    "m.f.submit": "ส่งคำขอ", "m.f.wa": "จองทาง WhatsApp",
+    "m.wa.msg": "สวัสดีครับ ขอจองนวดเท้า 2 คน คืนนี้ 21:00 น. ได้ไหม",
+    "m.visit.label": "ที่ตั้งร้าน", "m.visit.title": "169 ถนนแสงจันทร์", "m.h1": "ทุกวัน",
+    "m.h.note": "สังเกตป้ายสีเหลือง MICHAEL และธงซาราวักที่หน้าต่างร้าน",
+    "m.contact": "ติดต่อ", "m.footer": "นวดเพื่อสุขภาพ ถนนแสงจันทร์ หาดใหญ่"
+  });
+})();
+
+</script>
+<script>
+/* page.js */
+/* The Second Hatyai — dibuja la carta (datos en site-data.js) */
+(function () {
+  var root = document.getElementById("menu-root");
+  window.DEMO.onRender(function () { window.SITE.renderTabs(root, window.SITE_MENU, window.SITE_TAGS); });
+})();
+
+</script>
+</body>
+</html>
