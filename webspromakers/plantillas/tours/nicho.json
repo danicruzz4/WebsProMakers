@@ -4,6 +4,7 @@
   "hero": "foto",
   "formulario": "excursion",
   "icono": "map",
+  "secciones": ["destacados", "oferta", "galeria", "sobre", "reserva", "visita"],
   "fuentes": { "titulos": "Archivo Black", "texto": "Archivo" },
   "ui": {
     "nav.oferta": { "en": "Tours", "ms": "Lawatan", "zh": "行程", "es": "Excursiones" },

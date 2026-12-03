@@ -19,6 +19,7 @@
   "galeria.titulo": { "en": "Photos", "ms": "Foto", "zh": "图片", "es": "Fotos" },
   "precios": { "en": "Prices in Malaysian ringgit (RM).", "ms": "Harga dalam ringgit Malaysia (RM).", "zh": "价格以马来西亚令吉（RM）计。", "es": "Precios en ringgit malasios (RM)." },
   "desde": { "en": "from", "ms": "dari", "zh": "起", "es": "desde" },
+  "verMapa": { "en": "Show the map", "ms": "Lihat peta", "zh": "查看地图", "es": "Ver el mapa" },
   "mapa": { "en": "Map", "ms": "Peta", "zh": "地图", "es": "Mapa" },
   "form.nombre": { "en": "Name", "ms": "Nama", "zh": "姓名", "es": "Nombre" },
   "form.telefono": { "en": "Phone / WhatsApp", "ms": "Telefon / WhatsApp", "zh": "电话 / WhatsApp", "es": "Teléfono / WhatsApp" },

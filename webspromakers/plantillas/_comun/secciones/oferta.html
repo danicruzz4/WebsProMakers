@@ -1,0 +1,19 @@
+  <section class="section section--alt" id="oferta">
+    <div class="wrap">
+      <div class="of-head">
+        <div><p class="kicker">{{ui "nav.oferta"}}</p><h2>{{tr d.oferta.titulo}}</h2></div>
+        {{#if d.oferta.subtitulo}}<p>{{tr d.oferta.subtitulo}}</p>{{/if}}
+      </div>
+      <div data-tabs>
+        {{#if variasCategorias}}<div class="of-tabs" role="tablist">
+          {{#each categorias}}<button type="button" role="tab" data-tab="{{id}}">{{tr nombre}}</button>
+          {{/each}}
+        </div>{{/if}}
+        {{#each categorias}}<div role="tabpanel" data-panel="{{id}}">
+          {{> oferta-items}}
+        </div>
+        {{/each}}
+      </div>
+      {{#if hayPrecios}}<p class="of-note">{{ui "precios"}}{{#if d.oferta.nota}} {{tr d.oferta.nota}}{{/if}}</p>{{else}}{{#if d.oferta.nota}}<p class="of-note">{{tr d.oferta.nota}}</p>{{/if}}{{/if}}
+    </div>
+  </section>

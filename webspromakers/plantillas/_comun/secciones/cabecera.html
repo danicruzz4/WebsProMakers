@@ -1,0 +1,14 @@
+<header class="hd{{#if heroFoto}} hd--foto{{/if}}" data-demo-header>
+  <div class="wrap hd-in">
+    <a class="logo" href="#top">{{{logoHtml}}}</a>
+    <nav data-demo-nav aria-label="{{uit "menu"}}" data-i18n-aria="{{uik "menu"}}">
+      <ul>
+        {{#each nav}}<li><a href="#{{id}}" data-i18n="{{clave}}">{{texto}}</a></li>
+        {{/each}}
+      </ul>
+    </nav>
+    {{#if variosIdiomas}}<div class="lang" data-lang-switch><button class="lang-btn" type="button" aria-label="{{uit "idioma"}}" data-i18n-aria="{{uik "idioma"}}"><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-lang-current>{{idiomaCorto}}</span></button></div>{{/if}}
+    <a class="btn btn--sm hide-m" href="#oferta" data-i18n="{{uik "cta.oferta"}}">{{uit "cta.oferta"}}</a>
+    <button class="d-burger" type="button" aria-expanded="false" aria-label="{{uit "menu"}}" data-i18n-aria="{{uik "menu"}}"><span></span></button>
+  </div>
+</header>

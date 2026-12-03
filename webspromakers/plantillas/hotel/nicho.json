@@ -4,6 +4,7 @@
   "hero": "foto",
   "formulario": "habitacion",
   "icono": "bed",
+  "secciones": ["destacados", "sobre", "oferta", "galeria", "reserva", "visita"],
   "fuentes": { "titulos": "Playfair Display", "texto": "Inter" },
   "ui": {
     "nav.oferta": { "en": "Rooms", "ms": "Bilik", "zh": "客房", "es": "Habitaciones" },

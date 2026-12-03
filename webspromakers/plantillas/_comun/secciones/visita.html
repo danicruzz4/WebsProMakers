@@ -1,0 +1,23 @@
+  <section class="section" id="visita">
+    <div class="wrap visit">
+      <div data-reveal>
+        <p class="kicker">{{ui "nav.visita"}}</p>
+        <h2>{{d.zona}}</h2>
+        {{#if d.horario}}<h3>{{ui "horario"}}</h3>
+        <div class="hours">
+          {{#each d.horario}}<div><span>{{tr dias}}</span><b>{{tr horas}}</b></div>
+          {{/each}}
+        </div>{{/if}}
+        <h3>{{ui "contacto"}}</h3>
+        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span>{{d.contacto.direccion}}</span></p>
+        {{#if d.contacto.telefono}}<p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="tel:{{telHref}}" dir="ltr">{{d.contacto.telefono}}</a></p>{{/if}}
+        {{#if d.contacto.email}}<p class="line"><svg class="icon" aria-hidden="true"><use href="#d-mail"/></svg><a href="mailto:{{d.contacto.email}}">{{d.contacto.email}}</a></p>{{/if}}
+        <div class="acts">
+          <a class="btn" data-map-link="{{d.contacto.mapa}}" href="https://www.google.com/maps/search/?api=1&amp;query={{mapaQ}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg>{{ui "comoLlegar"}}</a>
+          {{#if wa}}<a class="btn btn--wa" href="#" data-wa="{{k d.textos.mensaje_whatsapp}}"><svg aria-hidden="true"><use href="#d-wa"/></svg>WhatsApp</a>{{/if}}
+          {{#if d.contacto.telefono}}<a class="btn btn--line" href="tel:{{telHref}}"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg>{{ui "llamar"}}</a>{{/if}}
+        </div>
+      </div>
+      <div class="map"><button class="map-btn" type="button" data-map-src="https://www.google.com/maps?q={{mapaQ}}&amp;output=embed"><span class="map-pin" aria-hidden="true"></span><b>{{ui "verMapa"}}</b><small>{{d.contacto.direccion}}</small></button></div>
+    </div>
+  </section>

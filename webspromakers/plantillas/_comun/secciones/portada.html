@@ -1,0 +1,15 @@
+  <section class="hero{{#if heroFoto}} hero--foto{{/if}}">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">{{tr d.textos.eslogan}}</p>
+        <h1>{{trh d.textos.titulo}}</h1>
+        <p class="lead">{{tr d.textos.intro}}</p>
+        <div class="acts">
+          <a class="btn" href="#oferta">{{ui "cta.oferta"}}</a>
+          {{#if wa}}<a class="btn btn--wa" href="#" data-wa="{{k d.textos.mensaje_whatsapp}}"><svg aria-hidden="true"><use href="#d-wa"/></svg>WhatsApp</a>{{else}}<a class="btn btn--line" href="#visita">{{ui "nav.visita"}}</a>{{/if}}
+        </div>
+        {{#if d.valoracion}}<div class="rating"><b>{{valoracionTxt}}</b><span class="stars" aria-hidden="true">★★★★★</span><span>{{d.valoracion.resenas}} {{ui "resenas"}}</span></div>{{/if}}
+      </div>
+      <div class="hero-pic ph">{{{portadaHtml}}}</div>
+    </div>
+  </section>

@@ -145,16 +145,34 @@ h1, h2, h3, h4 { font-family: var(--fh), Georgia, "Songti SC", serif; font-weigh
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* pie */
-.ft { border-top: 1px solid var(--line); padding: 32px 0 96px; color: var(--muted); font-size: 14px; }
+.ft { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
 .ft-in { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
 .social { display: flex; gap: 10px; }
 .social a { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--tx); }
 .social a:hover { border-color: var(--tx); }
 .social svg { width: 18px; height: 18px; }
 
-/* botón flotante de WhatsApp */
-.d-wa { position: fixed; right: 16px; bottom: 16px; z-index: 90; width: 58px; height: 58px; border-radius: 50%; background: #1fa855; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5); }
-.d-wa svg { width: 30px; height: 30px; }
+/* barra de acciones: WhatsApp, llamar y cómo llegar siempre a mano */
+.acciones { position: fixed; z-index: 95; left: 0; right: 0; bottom: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--line), 0 -10px 30px -20px rgba(0, 0, 0, .5); transition: transform .25s; }
+.escribiendo .acciones { transform: translateY(110%); }
+.acc { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 50px; padding: 0 8px; border-radius: var(--r); background: var(--bg2); color: var(--tx); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.acc svg { width: 20px; height: 20px; flex: none; }
+.acc--wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.acc--wa svg { width: 22px; height: 22px; }
+/* con 3 botones en móvil: icono encima del texto, para que quepa en todos los idiomas */
+.acciones--3 .acc { flex-direction: column; gap: 3px; min-height: 56px; padding: 4px; font-size: 12.5px; line-height: 1.15; white-space: normal; text-align: center; }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+/* mapa: botón que carga Google Maps solo si se pulsa */
+.map-btn { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; border: 0; cursor: pointer; text-align: center; color: #1b2a33; font: inherit;
+  background-color: #e6ecef;
+  background-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0), linear-gradient(90deg, rgba(0, 0, 0, .05) 1px, transparent 1px), linear-gradient(rgba(0, 0, 0, .05) 1px, transparent 1px);
+  background-size: 100% 10px, 10px 100%, 28px 28px, 28px 28px; background-position: 0 58%, 38% 0, 0 0, 0 0; background-repeat: no-repeat, no-repeat, repeat, repeat; }
+.map-pin { width: 44px; height: 44px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #e8453c; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .5); position: relative; }
+.map-pin::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #fff; }
+.map-btn b { font-size: 16px; background: #fff; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .4); margin-top: 6px; }
+.map-btn small { font-size: 13px; color: #4a5a63; max-width: 24em; }
+.map-btn:hover b { background: #1b2a33; color: #fff; }
 
 @media (min-width: 640px) {
   .strip ul { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 30px; }
@@ -184,4 +202,7 @@ h1, h2, h3, h4 { font-family: var(--fh), Georgia, "Songti SC", serif; font-weigh
   .book { grid-template-columns: .9fr 1.1fr; gap: 70px; }
   .visit { grid-template-columns: 1fr 1.2fr; gap: 60px; }
   .ft { padding-bottom: 40px; }
+  body { padding-bottom: 0; }
+  .acciones { left: auto; right: 20px; bottom: 20px; padding: 8px; border-radius: calc(var(--r) + 10px); grid-auto-columns: auto; }
+  .acc, .acciones--3 .acc { flex-direction: row; gap: 7px; padding: 0 18px; min-height: 46px; font-size: 15px; white-space: nowrap; }
 }

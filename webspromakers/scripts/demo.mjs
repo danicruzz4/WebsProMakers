@@ -18,6 +18,7 @@ const IDIOMAS_INFO = {
   zh: { code: "zh", label: "中文", short: "中文", html: "zh-CN" },
   es: { code: "es", label: "Español", short: "ES", html: "es" }
 };
+const OG_LOCALE = { en: "en_US", ms: "ms_MY", zh: "zh_CN", es: "es_ES" };
 const UNA_SOLA_VARIANTE = ["Archivo Black", "DM Serif Display"];
 const leer = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const leerJson = (...p) => JSON.parse(leer(...p));
@@ -59,9 +60,15 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const heroFoto = nicho.hero === "foto";
   const ref = (x) => (x == null ? null : typeof x === "string" ? { archivo: x } : x);
   const pedidas = new Map();
-  const pedir = (r, ancho) => { if (r) pedidas.set(r.archivo, Math.max(pedidas.get(r.archivo) || 0, ancho)); };
+  const pedir = (r, ancho, sufijo = "") => {
+    if (!r) return;
+    const clave = r.archivo + (sufijo ? "#" + sufijo : "");
+    pedidas.set(clave, { origen: r.archivo, ancho: Math.max(pedidas.get(clave)?.ancho || 0, ancho), sufijo });
+  };
   const f = d.fotos;
+  // La portada es la foto que más tarda en aparecer (LCP): versión pequeña para móvil y grande para ordenador.
   pedir(ref(f.portada), heroFoto ? 1600 : 1100);
+  pedir(ref(f.portada), heroFoto ? 800 : 720, "movil");
   (f.sobre || []).forEach((x) => pedir(ref(x), 900));
   (f.galeria || []).forEach((x) => pedir(ref(x), 800));
   pedir(ref(f.reserva), 900);
@@ -86,7 +93,11 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   }
 
   // ---------- contexto de la plantilla ----------
-  const portadaHtml = img(f.portada, d.nombre);
+  const portada = fotos.get(ref(f.portada).archivo), portadaMovil = fotos.get(ref(f.portada).archivo + "#movil");
+  const portadaSizes = heroFoto ? "100vw" : "(min-width: 960px) 50vw, 100vw";
+  const portadaSrcset = `${portadaMovil.src} ${portadaMovil.w}w, ${portada.src} ${portada.w}w`;
+  // src = la versión de móvil: si algo no entiende srcset, que baje la ligera.
+  const portadaHtml = img(f.portada, d.nombre).replace("<img ", `<img srcset="${portadaSrcset}" sizes="${portadaSizes}" `).replace(`src="${portada.src}"`, `src="${portadaMovil.src}"`);
   const sobreFotos = (f.sobre || []).map((x) => ({ html: img(x, d.nombre) }));
   const tieneUnidad = !!ui["precio.unidad"];
   const categorias = d.oferta.categorias.map((c, i) => ({
@@ -111,13 +122,9 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const k = d.contacto;
   const wa = !!k.whatsapp;
   const reserva = !!d.reserva && wa;
-  const nav = [
-    d.textos.sobre_texto && ["sobre", "nav.sobre"],
-    ["oferta", "nav.oferta"],
-    galeria.length && ["galeria", "nav.galeria"],
-    reserva && ["reserva", "nav.reserva"],
-    ["visita", "nav.visita"]
-  ].filter(Boolean).map(([id, u]) => ({ id, clave: motor.uiClave(u), texto: ui[u][principal] }));
+  const secciones = ordenSecciones(nicho);
+  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, reserva, visita: true };
+  const nav = secciones.filter((id) => enNav[id]).map((id) => ({ id, clave: motor.uiClave("nav." + id), texto: ui["nav." + id][principal] }));
   const redes = [["instagram", "Instagram", "ig"], ["facebook", "Facebook", "fb"], ["tiktok", "TikTok", "tt"]].filter(([r]) => k[r]).map(([r, nombre, icono]) => ({ url: k[r], nombre, icono }));
 
   const porIdioma = (fn) => Object.fromEntries(idiomas.map((l) => [l, fn(l)]));
@@ -136,6 +143,10 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     idiomaCorto: IDIOMAS_INFO[principal].short,
     htmlLang: IDIOMAS_INFO[principal].html,
     ogImage: `${url}og.jpg`,
+    ogLocale: OG_LOCALE[principal],
+    ogAlt: `${d.nombre} – ${d.zona}`,
+    portadaSrcset, portadaSizes,
+    numAcciones: 1 + (wa ? 1 : 0) + (k.telefono ? 1 : 0),
     valoracionTxt: d.valoracion ? d.valoracion.nota.toFixed(1) : "",
     telHref: k.telefono ? String(k.telefono).replace(/[^\d+]/g, "") : "",
     mapaQ: encodeURIComponent(k.mapa),
@@ -150,16 +161,23 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const vars = `:root { --bg: ${d.colores.fondo}; --bg2: ${d.colores.fondo2}; --tx: ${d.colores.texto}; --ac: ${d.colores.acento}; --ac2: ${d.colores.acento2}; --ac-tx: ${lum(d.colores.acento) > 0.4 ? "#111" : "#fff"}; --fh: "${fuentes.titulos}"; --ft: "${fuentes.texto}"; }`;
   ctx.css = [leer("public", "assets", "css", "demo-base.css"), vars, leer("plantillas", "_comun", "base.css"), leer("plantillas", d.nicho, "style.css")].join("\n");
 
+  // Secciones reutilizables: cada nicho elige cuáles y en qué orden (nicho.json → "secciones").
   const parciales = {
-    oferta: leer("plantillas", "_comun", `oferta-${nicho.oferta}.html`),
-    formulario: leer("plantillas", "_comun", `form-${nicho.formulario}.html`)
+    "oferta-items": leer("plantillas", "_comun", `oferta-${nicho.oferta}.html`),
+    formulario: leer("plantillas", "_comun", `form-${nicho.formulario}.html`),
+    cuerpo: ["portada", ...secciones].map((n) => `{{> ${n}}}`).join("\n\n")
   };
+  for (const n of [...SECCIONES, "portada", "cabecera", "pie", "barra"]) parciales[n] = leer("plantillas", "_comun", "secciones", `${n}.html`);
   const motorPagina = crearMotorConParciales(motor, parciales);
   let html = motorPagina.render(leer("plantillas", "_comun", "pagina.html"), ctx);
+  // Fondo alterno según el orden real de las secciones (cambia por nicho y si falta alguna).
+  let nSec = 0;
+  html = html.replace(/<section class="section(?: section--alt)?" id="/g, () => `<section class="section${nSec++ % 2 ? " section--alt" : ""}" id="`);
 
   // Textos que usa el JavaScript (no aparecen en el HTML).
   motor.uiClave("cerrar");
   motor.uiClave("form.intro");
+  motor.uiClave("mapa");
   for (const key of Object.keys(ui).filter((x) => x.startsWith("val."))) for (const l of idiomas) motor.dict[l][key] = ui[key][l];
 
   const config = {
@@ -205,12 +223,28 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
 }
 
 function crearMotorConParciales(motor, parciales) {
-  // El motor ya tiene registro de claves; aquí solo añadimos los parciales sin perderlo.
-  return { render: (src, ctx) => motor.render(src.replace(/\{\{>\s*(\w+)\s*\}\}/g, (m, n) => { if (!(n in parciales)) throw new Error(`falta el parcial ${n}`); return parciales[n]; }), ctx) };
+  // Sustituye {{> parcial}} (también dentro de otros parciales) y luego rellena con el motor, que guarda las claves de idioma.
+  const expandir = (src, nivel = 0) => {
+    if (nivel > 5) throw new Error("parciales anidados demasiadas veces");
+    return src.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (m, n) => { if (!(n in parciales)) throw new Error(`falta el parcial ${n}`); return expandir(parciales[n], nivel + 1); });
+  };
+  return { render: (src, ctx) => motor.render(expandir(src), ctx) };
+}
+
+// Secciones que puede ordenar cada nicho. La portada va siempre primero; la cabecera, el pie y la barra de acciones, siempre.
+export const SECCIONES = ["destacados", "sobre", "oferta", "galeria", "reserva", "visita"];
+export function ordenSecciones(nicho) {
+  const lista = nicho.secciones || SECCIONES;
+  const malas = lista.filter((n) => !SECCIONES.includes(n));
+  if (malas.length) throw new Error(`nicho.json: secciones desconocidas: ${malas.join(", ")} (valen: ${SECCIONES.join(", ")})`);
+  for (const n of ["oferta", "visita"]) if (!lista.includes(n)) throw new Error(`nicho.json: falta la sección obligatoria "${n}"`);
+  return lista;
 }
 
 function fuentesUrl(fu) {
-  const fam = (n) => `family=${encodeURIComponent(n).replace(/%20/g, "+")}${UNA_SOLA_VARIANTE.includes(n) ? "" : ":wght@400;500;600;700"}`;
+  // Solo los pesos que usan los estilos: menos archivos de fuente que descargar.
+  const pesos = (n) => (UNA_SOLA_VARIANTE.includes(n) ? "" : n === fu.texto && n === fu.titulos ? ":wght@400;500;600;700" : n === fu.texto ? ":wght@400;600;700" : ":wght@500;600");
+  const fam = (n) => `family=${encodeURIComponent(n).replace(/%20/g, "+")}${pesos(n)}`;
   const lista = [...new Set([fu.titulos, fu.texto])].map(fam).join("&");
   return `https://fonts.googleapis.com/css2?${lista}&display=swap`;
 }

@@ -75,6 +75,21 @@
     });
   }
 
+  /* mapa: el iframe de Google Maps pesa mucho, así que solo se carga al pulsar */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-map-src]");
+    if (!b) return;
+    var f = document.createElement("iframe");
+    f.src = b.getAttribute("data-map-src");
+    f.title = t("ui.mapa");
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    b.replaceWith(f);
+  });
+
+  /* la barra de acciones se aparta mientras se escribe en el formulario (teclado del móvil) */
+  document.addEventListener("focusin", function (e) { if (e.target.closest("form")) document.body.classList.add("escribiendo"); });
+  document.addEventListener("focusout", function (e) { if (e.target.closest("form")) document.body.classList.remove("escribiendo"); });
+
   document.body.insertAdjacentHTML("afterbegin", window.PP_SPRITE || "");
   W.boot();
   bindTabs(); bindNav(); bindForms();

@@ -1,0 +1,17 @@
+  {{#if d.textos.sobre_texto}}<section class="section" id="sobre">
+    <div class="wrap about{{#if sobreFotos}}{{else}} about--sin-fotos{{/if}}">
+      <div data-reveal>
+        <p class="kicker">{{ui "nav.sobre"}}</p>
+        <h2>{{tr d.textos.sobre_titulo}}</h2>
+        <p>{{tr d.textos.sobre_texto}}</p>
+        {{#if d.puntos}}<ul>
+          {{#each d.puntos}}<li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg>{{tr .}}</li>
+          {{/each}}
+        </ul>{{/if}}
+      </div>
+      {{#if sobreFotos}}<div class="about-pics" data-reveal data-lightbox>
+        {{#each sobreFotos}}<div class="ph">{{{html}}}</div>
+        {{/each}}
+      </div>{{/if}}
+    </div>
+  </section>{{/if}}

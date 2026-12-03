@@ -1,0 +1,22 @@
+  {{#if reserva}}<section class="section section--alt" id="reserva">
+    <div class="wrap book">
+      <div class="book-side" data-reveal>
+        <p class="kicker">{{ui "nav.reserva"}}</p>
+        <h2>{{ui "reserva.titulo"}}</h2>
+        <p>{{ui "reserva.sub"}}</p>
+        {{#if reservaFoto}}<div class="ph">{{{reservaFoto}}}</div>{{/if}}
+      </div>
+      <form data-wa-form data-reveal>
+        <div class="d-grid">
+          {{> formulario}}
+          <div class="d-field"><label for="f-name">{{ui "form.nombre"}}</label><input id="f-name" name="name" required autocomplete="name"></div>
+          <div class="d-field"><label for="f-phone">{{ui "form.telefono"}}</label><input id="f-phone" name="phone" type="tel" data-validate="phone" required autocomplete="tel"></div>
+          <div class="d-field full"><label for="f-msg">{{ui "form.mensaje"}}</label><textarea id="f-msg" name="message"></textarea></div>
+        </div>
+        <div class="acts">
+          <button class="btn btn--wa" type="submit"><svg aria-hidden="true"><use href="#d-wa"/></svg>{{ui "form.enviar"}}</button>
+          <small>{{ui "form.nota"}}</small>
+        </div>
+      </form>
+    </div>
+  </section>{{/if}}

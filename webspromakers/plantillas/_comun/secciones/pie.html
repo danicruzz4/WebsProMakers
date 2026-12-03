@@ -1,0 +1,9 @@
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span><b>{{d.nombre}}</b> · {{d.zona}}</span>
+    {{#if redes}}<div class="social">
+      {{#each redes}}<a href="{{url}}" target="_blank" rel="noopener" aria-label="{{nombre}}"><svg class="icon" aria-hidden="true"><use href="#d-{{icono}}"/></svg></a>
+      {{/each}}
+    </div>{{/if}}
+  </div>
+</footer>

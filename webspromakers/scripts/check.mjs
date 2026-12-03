@@ -5,7 +5,7 @@
 // - Los archivos enlazados (src/href locales) existen
 // - Las fotos usadas (data-photo) existen en photos.js o en las fotos de la propia página
 // - Propuestas: noindex, banner de propuesta y, en las generadas (propuestas/<slug>/),
-//   vista previa de WhatsApp (og:*), viewport de móvil y fotos WebP < 200 KB
+//   vista previa de WhatsApp (og:*), viewport de móvil, fotos WebP < 200 KB, barra de acciones y mapa al pulsar
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -96,6 +96,12 @@ for (const page of pages) {
         if (fs.existsSync(f) && fs.statSync(f).size > MAX_FOTO) warn(`foto de más de 200 KB: ${m[1]} (${Math.round(fs.statSync(f).size / 1024)} KB)`);
       });
       if (!/^<!DOCTYPE html>\n<!-- Generado con: npm run demo /.test(html)) warn("propuesta hecha a mano: se crean siempre con npm run demo <slug>");
+      else {
+        // Solo en las generadas: las propuestas antiguas no se tocan.
+        if (!/<meta property="og:image:alt" content="[^"]+">/.test(html)) warn("propuesta sin og:image:alt (vista previa de WhatsApp): vuelve a generarla");
+        if (!/<nav class="acciones/.test(markup)) warn("propuesta sin barra de WhatsApp/llamar/cómo llegar: vuelve a generarla");
+        if (/<iframe/.test(markup)) warn("mapa cargado de entrada: debe cargarse al pulsar (vuelve a generarla)");
+      }
     }
   }
 }

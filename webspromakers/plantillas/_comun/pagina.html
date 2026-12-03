@@ -9,16 +9,24 @@
   <meta name="description" data-i18n-content="{{k d.textos.meta_descripcion}}" content="{{d.textos.meta_descripcion}}">
   <meta name="theme-color" content="{{d.colores.fondo}}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{d.nombre}}">
+  <meta property="og:locale" content="{{ogLocale}}">
   <meta property="og:url" content="{{url}}">
   <meta property="og:title" content="{{titulo}}">
   <meta property="og:description" content="{{d.textos.meta_descripcion}}">
   <meta property="og:image" content="{{ogImage}}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="{{ogAlt}}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ogImage}}">
   <link rel="icon" href="data:image/svg+xml,{{{favicon}}}">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{fuentesUrl}}">
+  <link rel="preload" as="image" imagesrcset="{{portadaSrcset}}" imagesizes="{{portadaSizes}}" fetchpriority="high">
+  <!-- Fuentes sin bloquear el primer pintado: mientras llegan se ve la letra del sistema. -->
+  <link rel="preload" as="style" href="{{fuentesUrl}}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{fuentesUrl}}"></noscript>
   <style>
 {{{css}}}
   </style>
@@ -26,150 +34,14 @@
 <body>
 <div class="demo-banner"><span data-i18n="{{k banner}}">{{banner}}</span><a href="https://webspromakers-site.pages.dev/" target="_blank" rel="noopener">{{ui "banner.link"}}</a></div>
 
-<header class="hd{{#if heroFoto}} hd--foto{{/if}}" data-demo-header>
-  <div class="wrap hd-in">
-    <a class="logo" href="#top">{{{logoHtml}}}</a>
-    <nav data-demo-nav aria-label="{{uit "menu"}}" data-i18n-aria="{{uik "menu"}}">
-      <ul>
-        {{#each nav}}<li><a href="#{{id}}" data-i18n="{{clave}}">{{texto}}</a></li>
-        {{/each}}
-      </ul>
-    </nav>
-    {{#if variosIdiomas}}<div class="lang" data-lang-switch><button class="lang-btn" type="button" aria-label="{{uit "idioma"}}" data-i18n-aria="{{uik "idioma"}}"><svg class="icon" aria-hidden="true"><use href="#d-globe"/></svg><span data-lang-current>{{idiomaCorto}}</span></button></div>{{/if}}
-    <a class="btn btn--sm hide-m" href="#oferta" data-i18n="{{uik "cta.oferta"}}">{{uit "cta.oferta"}}</a>
-    <button class="d-burger" type="button" aria-expanded="false" aria-label="{{uit "menu"}}" data-i18n-aria="{{uik "menu"}}"><span></span></button>
-  </div>
-</header>
+{{> cabecera}}
 
 <main id="top">
-  <section class="hero{{#if heroFoto}} hero--foto{{/if}}">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">{{tr d.textos.eslogan}}</p>
-        <h1>{{trh d.textos.titulo}}</h1>
-        <p class="lead">{{tr d.textos.intro}}</p>
-        <div class="acts">
-          <a class="btn" href="#oferta">{{ui "cta.oferta"}}</a>
-          {{#if wa}}<a class="btn btn--wa" href="#" data-wa="{{k d.textos.mensaje_whatsapp}}"><svg aria-hidden="true"><use href="#d-wa"/></svg>WhatsApp</a>{{else}}<a class="btn btn--line" href="#visita">{{ui "nav.visita"}}</a>{{/if}}
-        </div>
-        {{#if d.valoracion}}<div class="rating"><b>{{valoracionTxt}}</b><span class="stars" aria-hidden="true">★★★★★</span><span>{{d.valoracion.resenas}} {{ui "resenas"}}</span></div>{{/if}}
-      </div>
-      <div class="hero-pic ph">{{{portadaHtml}}}</div>
-    </div>
-  </section>
-
-  {{#if d.destacados}}<div class="strip"><ul class="wrap">
-    {{#each d.destacados}}<li><svg class="icon" aria-hidden="true"><use href="#d-{{icono}}"/></svg>{{tr texto}}</li>
-    {{/each}}
-  </ul></div>{{/if}}
-
-  {{#if d.textos.sobre_texto}}<section class="section" id="sobre">
-    <div class="wrap about{{#if sobreFotos}}{{else}} about--sin-fotos{{/if}}">
-      <div data-reveal>
-        <p class="kicker">{{ui "nav.sobre"}}</p>
-        <h2>{{tr d.textos.sobre_titulo}}</h2>
-        <p>{{tr d.textos.sobre_texto}}</p>
-        {{#if d.puntos}}<ul>
-          {{#each d.puntos}}<li><svg class="icon" aria-hidden="true"><use href="#d-check"/></svg>{{tr .}}</li>
-          {{/each}}
-        </ul>{{/if}}
-      </div>
-      {{#if sobreFotos}}<div class="about-pics" data-reveal data-lightbox>
-        {{#each sobreFotos}}<div class="ph">{{{html}}}</div>
-        {{/each}}
-      </div>{{/if}}
-    </div>
-  </section>{{/if}}
-
-  <section class="section section--alt" id="oferta">
-    <div class="wrap">
-      <div class="of-head">
-        <div><p class="kicker">{{ui "nav.oferta"}}</p><h2>{{tr d.oferta.titulo}}</h2></div>
-        {{#if d.oferta.subtitulo}}<p>{{tr d.oferta.subtitulo}}</p>{{/if}}
-      </div>
-      <div data-tabs>
-        {{#if variasCategorias}}<div class="of-tabs" role="tablist">
-          {{#each categorias}}<button type="button" role="tab" data-tab="{{id}}">{{tr nombre}}</button>
-          {{/each}}
-        </div>{{/if}}
-        {{#each categorias}}<div role="tabpanel" data-panel="{{id}}">
-          {{> oferta}}
-        </div>
-        {{/each}}
-      </div>
-      {{#if hayPrecios}}<p class="of-note">{{ui "precios"}}{{#if d.oferta.nota}} {{tr d.oferta.nota}}{{/if}}</p>{{else}}{{#if d.oferta.nota}}<p class="of-note">{{tr d.oferta.nota}}</p>{{/if}}{{/if}}
-    </div>
-  </section>
-
-  {{#if galeria}}<section class="section" id="galeria">
-    <div class="wrap">
-      <p class="kicker">{{ui "nav.galeria"}}</p>
-      <h2>{{ui "galeria.titulo"}}</h2>
-      <div class="gal" data-lightbox>
-        {{#each galeria}}<div class="ph">{{{html}}}</div>
-        {{/each}}
-      </div>
-    </div>
-  </section>{{/if}}
-
-  {{#if reserva}}<section class="section section--alt" id="reserva">
-    <div class="wrap book">
-      <div class="book-side" data-reveal>
-        <p class="kicker">{{ui "nav.reserva"}}</p>
-        <h2>{{ui "reserva.titulo"}}</h2>
-        <p>{{ui "reserva.sub"}}</p>
-        {{#if reservaFoto}}<div class="ph">{{{reservaFoto}}}</div>{{/if}}
-      </div>
-      <form data-wa-form data-reveal>
-        <div class="d-grid">
-          {{> formulario}}
-          <div class="d-field"><label for="f-name">{{ui "form.nombre"}}</label><input id="f-name" name="name" required autocomplete="name"></div>
-          <div class="d-field"><label for="f-phone">{{ui "form.telefono"}}</label><input id="f-phone" name="phone" type="tel" data-validate="phone" required autocomplete="tel"></div>
-          <div class="d-field full"><label for="f-msg">{{ui "form.mensaje"}}</label><textarea id="f-msg" name="message"></textarea></div>
-        </div>
-        <div class="acts">
-          <button class="btn btn--wa" type="submit"><svg aria-hidden="true"><use href="#d-wa"/></svg>{{ui "form.enviar"}}</button>
-          <small>{{ui "form.nota"}}</small>
-        </div>
-      </form>
-    </div>
-  </section>{{/if}}
-
-  <section class="section" id="visita">
-    <div class="wrap visit">
-      <div data-reveal>
-        <p class="kicker">{{ui "nav.visita"}}</p>
-        <h2>{{d.zona}}</h2>
-        {{#if d.horario}}<h3>{{ui "horario"}}</h3>
-        <div class="hours">
-          {{#each d.horario}}<div><span>{{tr dias}}</span><b>{{tr horas}}</b></div>
-          {{/each}}
-        </div>{{/if}}
-        <h3>{{ui "contacto"}}</h3>
-        <p class="line"><svg class="icon" aria-hidden="true"><use href="#d-pin"/></svg><span>{{d.contacto.direccion}}</span></p>
-        {{#if d.contacto.telefono}}<p class="line"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg><a href="tel:{{telHref}}" dir="ltr">{{d.contacto.telefono}}</a></p>{{/if}}
-        {{#if d.contacto.email}}<p class="line"><svg class="icon" aria-hidden="true"><use href="#d-mail"/></svg><a href="mailto:{{d.contacto.email}}">{{d.contacto.email}}</a></p>{{/if}}
-        <div class="acts">
-          <a class="btn" data-map-link="{{d.contacto.mapa}}" href="https://www.google.com/maps/search/?api=1&amp;query={{mapaQ}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg>{{ui "comoLlegar"}}</a>
-          {{#if wa}}<a class="btn btn--wa" href="#" data-wa="{{k d.textos.mensaje_whatsapp}}"><svg aria-hidden="true"><use href="#d-wa"/></svg>WhatsApp</a>{{/if}}
-          {{#if d.contacto.telefono}}<a class="btn btn--line" href="tel:{{telHref}}"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg>{{ui "llamar"}}</a>{{/if}}
-        </div>
-      </div>
-      <div class="map"><iframe data-map="{{d.contacto.mapa}}" title="{{uit "mapa"}}" data-i18n-title="{{uik "mapa"}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    </div>
-  </section>
+{{> cuerpo}}
 </main>
 
-<footer class="ft">
-  <div class="wrap ft-in">
-    <span><b>{{d.nombre}}</b> · {{d.zona}}</span>
-    {{#if redes}}<div class="social">
-      {{#each redes}}<a href="{{url}}" target="_blank" rel="noopener" aria-label="{{nombre}}"><svg class="icon" aria-hidden="true"><use href="#d-{{icono}}"/></svg></a>
-      {{/each}}
-    </div>{{/if}}
-  </div>
-</footer>
-{{#if wa}}<a class="d-wa" href="#" data-wa="{{k d.textos.mensaje_whatsapp}}" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#d-wa"/></svg></a>{{/if}}
+{{> pie}}
+{{> barra}}
 <script>
 {{{scripts}}}
 </script>

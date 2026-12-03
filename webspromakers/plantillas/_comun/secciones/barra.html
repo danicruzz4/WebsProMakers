@@ -1,0 +1,5 @@
+<nav class="acciones acciones--{{numAcciones}}" aria-label="{{uit "contacto"}}" data-i18n-aria="{{uik "contacto"}}">
+  {{#if wa}}<a class="acc acc--wa" href="#" data-wa="{{k d.textos.mensaje_whatsapp}}"><svg aria-hidden="true"><use href="#d-wa"/></svg><span>WhatsApp</span></a>{{/if}}
+  {{#if d.contacto.telefono}}<a class="acc" href="tel:{{telHref}}"><svg class="icon" aria-hidden="true"><use href="#d-call"/></svg>{{ui "llamar"}}</a>{{/if}}
+  <a class="acc" href="https://www.google.com/maps/search/?api=1&amp;query={{mapaQ}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#d-map"/></svg>{{ui "comoLlegar"}}</a>
+</nav>

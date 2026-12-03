@@ -39,22 +39,29 @@ export async function og(buf) {
   throw new Error("no se consigue bajar la imagen de vista previa de 300 KB");
 }
 
-// Procesa todas las fotos pedidas. pedidas: Map(origen -> ancho máximo). Devuelve Map(origen -> {src, w, h, bytes}).
+// Procesa todas las fotos pedidas.
+// pedidas: Map(clave -> { origen, ancho, sufijo }). Una misma foto puede pedirse en varios tamaños (sufijo).
+// Devuelve Map(clave -> { src, w, h, bytes, buf }).
 export async function procesar(pedidas, dirFotos, dirImg) {
   fs.mkdirSync(dirImg, { recursive: true });
-  const out = new Map(), errores = [], usados = new Set();
-  for (const [origen, ancho] of pedidas) {
+  const out = new Map(), errores = [], usados = new Set(), leidas = new Map(), nombres = new Map();
+  for (const [clave, { origen, ancho, sufijo }] of pedidas) {
     try {
-      const buf = await leer(origen, dirFotos);
+      if (!leidas.has(origen)) leidas.set(origen, await leer(origen, dirFotos));
+      const buf = leidas.get(origen);
       const r = await aWebp(buf, ancho);
-      let base = path.basename(origen.split("?")[0]).replace(/\.[a-z0-9]+$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foto";
-      let nombre = base, n = 2;
-      while (usados.has(nombre)) nombre = `${base}-${n++}`;
+      if (!nombres.has(origen)) {
+        const base = path.basename(origen.split("?")[0]).replace(/\.[a-z0-9]+$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "foto";
+        let nombre = base, n = 2;
+        while ([...nombres.values()].includes(nombre)) nombre = `${base}-${n++}`;
+        nombres.set(origen, nombre);
+      }
+      const nombre = nombres.get(origen) + (sufijo ? "-" + sufijo : "");
       usados.add(nombre);
       fs.writeFileSync(path.join(dirImg, nombre + ".webp"), r.data);
-      out.set(origen, { src: `img/${nombre}.webp`, w: r.w, h: r.h, bytes: r.data.length, buf });
+      out.set(clave, { src: `img/${nombre}.webp`, w: r.w, h: r.h, bytes: r.data.length, buf });
     } catch (e) {
-      errores.push(e.message);
+      if (!errores.includes(e.message)) errores.push(e.message);
     }
   }
   // Quita fotos de generaciones anteriores que ya no se usan (la carpeta img/ es solo del generador).

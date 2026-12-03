@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import sharp from "sharp";
-import { generar } from "../scripts/demo.mjs";
+import { generar, ordenSecciones } from "../scripts/demo.mjs";
 import { validar } from "../scripts/demo/validar.mjs";
 import { MAX_BYTES } from "../scripts/demo/fotos.mjs";
 
@@ -55,7 +55,9 @@ test("genera la propuesta con todo lo obligatorio", async () => {
   assert.match(html, /RM 5/);
   assert.match(html, /"whatsapp":"60120000000"/);
   assert.match(html, /tel:\+60120000000/);
-  assert.match(html, /data-map="Pantai Tengah, Langkawi"/);
+  assert.match(html, /data-map-src="https:\/\/www\.google\.com\/maps\?q=Pantai%20Tengah%2C%20Langkawi&amp;output=embed"/);
+  // Vista previa de WhatsApp con foto y nombre del negocio.
+  for (const re of [/<meta property="og:site_name" content="Café Ejemplo">/, /<meta property="og:image:alt" content="Café Ejemplo – Pantai Tengah">/, /<meta property="og:locale" content="en_US">/, /<meta name="twitter:image" content="https:\/\/[^"]+\/og\.jpg">/]) assert.match(html, re);
   assert.doesNotMatch(html, /\{\{|\}\}/, "no quedan etiquetas de plantilla sin rellenar");
   assert.doesNotMatch(html, /No publicar/, "las notas internas no se publican");
   assert.ok(fs.existsSync(path.join(r.dir, "og.jpg")));
@@ -123,6 +125,45 @@ test("el validador exige inglés, malayo, slug y datos de contacto reales", () =
   assert.ok(err.includes('idiomas: falta "ms" (inglés y malayo son obligatorios)'));
   assert.ok(err.some((x) => x.startsWith("contacto.whatsapp:")));
   assert.ok(err.some((x) => x.startsWith("oferta.categorias[1].items[0].precio:")));
+});
+
+test("carga rápida: portada para móvil, fuentes sin bloquear y mapa solo al pulsar", async () => {
+  const r = await generar(SLUG, negocio(SLUG, base()));
+  const html = marcado(leerHtml(r));
+  assert.match(html, /<link rel="preload" as="image" imagesrcset="img\/portada-movil\.webp \d+w, img\/portada\.webp \d+w"[^>]*fetchpriority="high">/);
+  assert.match(html, /<img srcset="img\/portada-movil\.webp/);
+  assert.ok(fs.existsSync(path.join(r.dir, "img", "portada-movil.webp")));
+  assert.doesNotMatch(html.replace(/<noscript>[\s\S]*?<\/noscript>/g, ""), /<link rel="stylesheet" href="https:\/\/fonts/, "las fuentes no bloquean el primer pintado");
+  assert.doesNotMatch(html, /<iframe/, "el mapa no se carga hasta que se pulsa");
+});
+
+test("barra fija con WhatsApp, llamar y cómo llegar; solo los botones con datos", async () => {
+  const barra = (html) => html.match(/<nav class="acciones[\s\S]*?<\/nav>/)[0];
+  const r = await generar(SLUG, negocio(SLUG, base()));
+  const b = barra(marcado(leerHtml(r)));
+  assert.match(b, /acciones--3/);
+  assert.match(b, /class="acc acc--wa"/);
+  assert.match(b, /href="tel:\+60120000000"/);
+  assert.match(b, /href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=/);
+  const d = base();
+  d.contacto.whatsapp = null;
+  delete d.textos.mensaje_whatsapp;
+  d.reserva = false;
+  const b2 = barra(marcado(leerHtml(await generar("prueba-barra", negocio("prueba-barra", d)))));
+  assert.match(b2, /acciones--2/);
+  assert.doesNotMatch(b2, /acc--wa/);
+});
+
+test("secciones reutilizables: cada nicho elige el orden y no acepta nombres desconocidos", async () => {
+  const d = base();
+  d.nicho = "hotel";
+  const html = marcado(leerHtml(await generar("prueba-orden", negocio("prueba-orden", d))));
+  const ids = [...html.matchAll(/<section class="section[^"]*" id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ["sobre", "oferta", "galeria", "reserva", "visita"]);
+  const alt = [...html.matchAll(/<section class="section( section--alt)?"/g)].map((m) => Boolean(m[1]));
+  assert.deepEqual(alt, [false, true, false, true, false], "fondos alternos según el orden");
+  assert.throws(() => ordenSecciones({ secciones: ["oferta", "visita", "precios"] }), /secciones desconocidas: precios/);
+  assert.throws(() => ordenSecciones({ secciones: ["oferta"] }), /falta la sección obligatoria "visita"/);
 });
 
 test("sin WhatsApp no hay botones de WhatsApp ni formulario", async () => {

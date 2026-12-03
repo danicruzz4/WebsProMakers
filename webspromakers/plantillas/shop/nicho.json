@@ -4,6 +4,7 @@
   "hero": "partido",
   "formulario": "pedido",
   "icono": "bag",
+  "secciones": ["destacados", "oferta", "sobre", "galeria", "reserva", "visita"],
   "fuentes": { "titulos": "DM Serif Display", "texto": "Inter" },
   "ui": {
     "nav.oferta": { "en": "Products", "ms": "Produk", "zh": "商品", "es": "Productos" },
