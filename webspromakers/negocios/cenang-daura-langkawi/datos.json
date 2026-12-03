@@ -1,0 +1,387 @@
+{
+ "nicho": "tours",
+ "nombre": "D'Aura",
+ "zona": "Langkawi",
+ "idiomas": [
+  "en",
+  "ms",
+  "zh"
+ ],
+ "colores": {
+  "fondo": "#fbf6ef",
+  "fondo2": "#f1e6d6",
+  "texto": "#0f2a3d",
+  "acento": "#e2622a",
+  "acento2": "#0e7c86"
+ },
+ "logo": null,
+ "textos": {
+  "eslogan": {
+   "en": "Travel & Tours · Langkawi",
+   "ms": "Pelancongan & Lawatan · Langkawi",
+   "zh": "旅游与行程 · 浪卡威"
+  },
+  "titulo": {
+   "en": "Sunset cruises, mangrove tours <em>and island transport</em>",
+   "ms": "Pelayaran matahari terbenam, lawatan bakau <em>dan pengangkutan pulau</em>",
+   "zh": "日落游船、红树林之旅<em>与岛上交通</em>"
+  },
+  "intro": {
+   "en": "Shared or private boats at golden hour, guided mangrove trips in Kilim Geoforest Park, car rental, private island tours and ATV rides. One local team, one WhatsApp.",
+   "ms": "Bot kongsi atau persendirian ketika senja, lawatan bakau berpandu di Taman Geoforest Kilim, kereta sewa, lawatan pulau persendirian dan tunggangan ATV. Satu pasukan tempatan, satu WhatsApp.",
+   "zh": "黄昏时分的拼船或包船、基林地质森林公园红树林导览、租车、私人环岛游和越野车骑行。一个本地团队，一个 WhatsApp 就能搞定。"
+  },
+  "meta_descripcion": {
+   "en": "Sharing sunset cruises from RM 118, private charters from RM 2,180, mangrove tours, car rental, private tours and ATV rides in Langkawi.",
+   "ms": "Pelayaran matahari terbenam kongsi dari RM 118, sewa bot persendirian dari RM 2,180, lawatan bakau, kereta sewa, lawatan persendirian dan ATV di Langkawi.",
+   "zh": "浪卡威日落拼船游 RM 118 起，包船 RM 2,180 起，另有红树林之旅、租车、私人环岛游和越野车。"
+  },
+  "sobre_titulo": {
+   "en": "One team for your whole trip",
+   "ms": "Satu pasukan untuk seluruh percutian anda",
+   "zh": "一个团队，搞定整趟旅程"
+  },
+  "sobre_texto": {
+   "en": "D'Aura Langkawi Travel & Tours (Aura LGK Resources) arranges your sea and land plans: sunset cruises on seven boats, the mangrove tour, a car or a private driver, and ATV rides. Book online or on WhatsApp.",
+   "ms": "D'Aura Langkawi Travel & Tours (Aura LGK Resources) menguruskan rancangan laut dan darat anda: pelayaran matahari terbenam dengan tujuh bot, lawatan bakau, kereta atau pemandu persendirian, dan tunggangan ATV. Tempah dalam talian atau melalui WhatsApp.",
+   "zh": "D'Aura Langkawi Travel & Tours（Aura LGK Resources）为您安排海上和陆上行程：七艘船的日落游船、红树林之旅、租车或私人司机，以及越野车骑行。可在线预订或通过 WhatsApp 预订。"
+  },
+  "mensaje_whatsapp": {
+   "en": "Hi D'Aura! I found your website and would like more information.",
+   "ms": "Hai D'Aura! Saya jumpa laman web anda dan ingin maklumat lanjut.",
+   "zh": "您好 D'Aura！我看到了你们的网站，想了解更多信息。"
+  }
+ },
+ "destacados": [
+  {
+   "icono": "sun",
+   "texto": {
+    "en": "Sharing cruises from RM 118",
+    "ms": "Pelayaran kongsi dari RM 118",
+    "zh": "拼船游 RM 118 起"
+   }
+  },
+  {
+   "icono": "users",
+   "texto": {
+    "en": "Private charters from RM 2,180",
+    "ms": "Sewa bot persendirian dari RM 2,180",
+    "zh": "包船 RM 2,180 起"
+   }
+  },
+  {
+   "icono": "leaf",
+   "texto": {
+    "en": "Mangrove tour from RM 400",
+    "ms": "Lawatan bakau dari RM 400",
+    "zh": "红树林之旅 RM 400 起"
+   }
+  },
+  {
+   "icono": "clock",
+   "texto": {
+    "en": "Office: daily 9:00 – 17:00",
+    "ms": "Pejabat: setiap hari 9:00 – 17:00",
+    "zh": "办公时间：每天 9:00 – 17:00"
+   }
+  }
+ ],
+ "puntos": [
+  {
+   "en": "Online booking or WhatsApp",
+   "ms": "Tempahan dalam talian atau WhatsApp",
+   "zh": "可在线预订或 WhatsApp 预订"
+  },
+  {
+   "en": "Cars from economy to vans and buses",
+   "ms": "Kereta dari ekonomi hingga van dan bas",
+   "zh": "从经济型轿车到面包车和巴士"
+  },
+  {
+   "en": "Airport and hotel car delivery",
+   "ms": "Penghantaran kereta ke lapangan terbang dan hotel",
+   "zh": "机场和酒店送车服务"
+  }
+ ],
+ "oferta": {
+  "titulo": {
+   "en": "Cruises, tours & transport",
+   "ms": "Pelayaran, lawatan & pengangkutan",
+   "zh": "游船、行程与交通"
+  },
+  "subtitulo": {
+   "en": "Starting prices from D'Aura's booking page.",
+   "ms": "Harga permulaan dari halaman tempahan D'Aura.",
+   "zh": "起价来自 D'Aura 的预订页面。"
+  },
+  "nota": {
+   "en": "Final price, meeting point and what's included are confirmed with your booking.",
+   "ms": "Harga akhir, tempat berkumpul dan perkara yang termasuk disahkan semasa tempahan.",
+   "zh": "最终价格、集合地点和包含内容在预订时确认。"
+  },
+  "categorias": [
+   {
+    "nombre": {
+     "en": "Sharing sunset cruises",
+     "ms": "Pelayaran matahari terbenam kongsi",
+     "zh": "日落拼船游"
+    },
+    "items": [
+     {
+      "nombre": "Beauty Princess",
+      "precio": "118",
+      "desde": true,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793169742015_978f586d-f03f-40a3-be34-613a5ba94053.webp",
+      "descripcion": {
+       "en": "A shared boat along the coast at golden hour, the best-value way to see the sunset.",
+       "ms": "Bot kongsi di sepanjang pantai ketika senja, cara paling berbaloi untuk melihat matahari terbenam.",
+       "zh": "黄昏时沿海岸航行的拼船，最实惠的看日落方式。"
+      },
+      "etiquetas": [
+       "pop"
+      ]
+     },
+     {
+      "nombre": "Manta Oro",
+      "precio": "150",
+      "desde": true,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793450371903_e9620550-e07a-4175-8e60-e1705f402812.webp",
+      "descripcion": {
+       "en": "A shared catamaran past limestone islands while the sky turns orange.",
+       "ms": "Katamaran kongsi melepasi pulau batu kapur ketika langit bertukar jingga.",
+       "zh": "乘坐拼船双体船经过石灰岩岛屿，欣赏天空变成橙色。"
+      }
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Private charters",
+     "ms": "Sewa bot persendirian",
+     "zh": "包船"
+    },
+    "items": [
+     {
+      "nombre": "Masami",
+      "precio": null,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793108569739_ea42b711-f607-490d-9246-580fd3b94cbd.webp",
+      "descripcion": {
+       "en": "Your own boat for the sunset. From RM 2,180 for the whole boat.",
+       "ms": "Bot anda sendiri untuk matahari terbenam. Dari RM 2,180 untuk seluruh bot.",
+       "zh": "专属日落游船。整船 RM 2,180 起。"
+      },
+      "detalles": [
+       {
+        "en": "Price for the whole boat",
+        "ms": "Harga untuk seluruh bot",
+        "zh": "整船包租价格"
+       }
+      ]
+     },
+     {
+      "nombre": "Rubylite",
+      "precio": null,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793111550141_6a10c162-68d8-4622-bbeb-bc748380d9cc.webp",
+      "descripcion": {
+       "en": "A private sail for couples, families and special occasions. From RM 2,180 for the whole boat.",
+       "ms": "Pelayaran persendirian untuk pasangan, keluarga dan majlis istimewa. Dari RM 2,180 untuk seluruh bot.",
+       "zh": "适合情侣、家庭和特别场合的私人航行。整船 RM 2,180 起。"
+      },
+      "detalles": [
+       {
+        "en": "Price for the whole boat",
+        "ms": "Harga untuk seluruh bot",
+        "zh": "整船包租价格"
+       }
+      ]
+     },
+     {
+      "nombre": "Wayfinder",
+      "precio": null,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793456937739_794138d5-37c6-43b9-9ca5-4fc0dbb1f8ac.webp",
+      "descripcion": {
+       "en": "RM 2,688 for up to 15 guests, RM 150 per extra guest, maximum 25.",
+       "ms": "RM 2,688 untuk sehingga 15 orang, RM 150 setiap tetamu tambahan, maksimum 25.",
+       "zh": "15 人以内 RM 2,688，每增加一人 RM 150，最多 25 人。"
+      },
+      "detalles": [
+       {
+        "en": "Max. 25 guests",
+        "ms": "Maks. 25 orang",
+        "zh": "最多 25 人"
+       }
+      ]
+     },
+     {
+      "nombre": "Lumlee",
+      "precio": null,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793104383957_b4e87d2e-c6bb-4468-96d5-a426967e427b.webp",
+      "descripcion": {
+       "en": "A large private catamaran for bigger groups. From RM 5,000 for the whole boat.",
+       "ms": "Katamaran persendirian besar untuk kumpulan besar. Dari RM 5,000 untuk seluruh bot.",
+       "zh": "适合大团体的大型私人双体船。整船 RM 5,000 起。"
+      },
+      "detalles": [
+       {
+        "en": "Price for the whole boat",
+        "ms": "Harga untuk seluruh bot",
+        "zh": "整船包租价格"
+       }
+      ]
+     },
+     {
+      "nombre": "Eagle Magic 4",
+      "precio": null,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793458361977_09be7248-1367-4542-9189-d56a34d900ef.webp",
+      "descripcion": {
+       "en": "The top-tier private catamaran. From RM 7,000 for the whole boat.",
+       "ms": "Katamaran persendirian paling mewah. Dari RM 7,000 untuk seluruh bot.",
+       "zh": "顶级私人双体船。整船 RM 7,000 起。"
+      },
+      "detalles": [
+       {
+        "en": "Price for the whole boat",
+        "ms": "Harga untuk seluruh bot",
+        "zh": "整船包租价格"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Mangrove & land",
+     "ms": "Bakau & darat",
+     "zh": "红树林与陆上"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Langkawi Mangrove Tour",
+       "ms": "Lawatan Bakau Langkawi",
+       "zh": "浪卡威红树林之旅"
+      },
+      "precio": "400",
+      "desde": true,
+      "foto": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1794677260884_8d0b10ab-c847-4c4f-a7aa-9c33f2bc19f8.webp",
+      "descripcion": {
+       "en": "A guided boat trip through the river channels, caves and mangrove forest of Kilim Geoforest Park.",
+       "ms": "Lawatan bot berpandu melalui alur sungai, gua dan hutan bakau di Taman Geoforest Kilim.",
+       "zh": "乘船导览基林地质森林公园的河道、洞穴和红树林。"
+      },
+      "etiquetas": [
+       "pop"
+      ]
+     },
+     {
+      "nombre": {
+       "en": "Car rental",
+       "ms": "Kereta sewa",
+       "zh": "租车"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOlv9L3KRmsswuzuw9JLIxEXfSuH2oCE8FxqdYQa9JzXhP03-4PhywWOIu1QT-TzkAhWz3RygsPAV0FokunYVHfxVcLIek6DUqdGEDp-LrJ2KW8fe0SRCNRJ6XeLHQ-GgjxyCjXPgcKg8X=w900-k-no",
+      "descripcion": {
+       "en": "Self drive, short or long term, with comprehensive insurance and airport or hotel delivery.",
+       "ms": "Pandu sendiri, jangka pendek atau panjang, dengan insurans komprehensif dan penghantaran ke lapangan terbang atau hotel.",
+       "zh": "自驾，短租或长租，含全险，可送车到机场或酒店。"
+      },
+      "detalles": [
+       {
+        "en": "Axia, Myvi, Almera, Vios, City",
+        "ms": "Axia, Myvi, Almera, Vios, City",
+        "zh": "Axia、Myvi、Almera、Vios、City"
+       },
+       {
+        "en": "MPV: Veloz, Alza, Xpander",
+        "ms": "MPV: Veloz, Alza, Xpander",
+        "zh": "MPV：Veloz、Alza、Xpander"
+       },
+       {
+        "en": "Vans and buses for groups",
+        "ms": "Van dan bas untuk kumpulan",
+        "zh": "团体可用面包车和巴士"
+       }
+      ]
+     },
+     {
+      "nombre": {
+       "en": "Private island tour",
+       "ms": "Lawatan pulau persendirian",
+       "zh": "私人环岛游"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RCYpXKd9whqGjGO2ehyy4g33-UcZrvlHXX66EKpIv8dzLBCw5gSJz9FxfAMVrOA1G78wDRbAI8-woFDFfFGFT3gh51VixlJ4ZjIg8ZhojLA14129ywVOevetFlZg9hiwnPH19345dBm2b1=w900-k-no",
+      "descripcion": {
+       "en": "Your own driver and a flexible itinerary: Eagle Square, SkyCab, Seven Wells, Kilim, Dayang Bunting, Kuah and more.",
+       "ms": "Pemandu sendiri dan jadual fleksibel: Dataran Lang, SkyCab, Telaga Tujuh, Kilim, Dayang Bunting, Kuah dan banyak lagi.",
+       "zh": "专属司机，行程灵活：鹰广场、缆车、七仙井、基林、孕妇岛、瓜镇等。"
+      },
+      "detalles": [
+       {
+        "en": "Sedan, MPV, van or bus",
+        "ms": "Sedan, MPV, van atau bas",
+        "zh": "轿车、MPV、面包车或巴士"
+       }
+      ]
+     },
+     {
+      "nombre": {
+       "en": "ATV ride",
+       "ms": "Tunggangan ATV",
+       "zh": "越野车骑行"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RZHsuxI254Txy4Tg4R4bvOHeV2g4yIRGgFU2JntIqOoqTAs8nxmuZ7joartyzdfikJSxDDay2D37DyYPuBzYyhyWilnkKYUA_NJ7aFUeYk03lwxk09opOLLJqtOKGgD0axE0Tj638IfzU=w900-k-no",
+      "descripcion": {
+       "en": "Jungle trails and a waterfall view, with a safety briefing and experienced guides. Beginners welcome.",
+       "ms": "Laluan hutan dan pemandangan air terjun, dengan taklimat keselamatan dan pemandu berpengalaman. Pemula dialu-alukan.",
+       "zh": "丛林小径和瀑布美景，有安全讲解和经验丰富的向导。欢迎新手。"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fotos": {
+  "portada": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793169742079_5b8d02df-eaf6-41b5-8d5a-2533a6ec9d76.webp",
+  "sobre": [
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793450372040_c0e212cc-736c-4337-8698-7ea224d6227f.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1794677260914_50689025-da73-4bf5-b190-507fa96a6365.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793104384013_f69e8d51-e2fe-43cd-b1ee-959db6eb65c2.webp"
+  ],
+  "galeria": [
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793169742056_84462f8c-6fa1-49b9-8205-acab4423450c.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793450372023_25570787-6cdc-4778-a4c6-2608acec688e.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793108610813_000f564f-98c3-420b-a02e-921b527ef079.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793456937764_56e8a71b-055e-402c-8206-33739e6f2d9f.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793458362089_4455cc03-1513-47bf-b069-41368d76e1ae.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1794677008928_57e8aa27-3a65-47e3-8c05-60ec949f519a.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793104384060_ead0c430-777a-4723-94ae-425dc042a8c9.webp",
+   "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1794677008973_ac5a23ab-7a01-45d5-978b-26879a006f7b.webp"
+  ],
+  "reserva": "https://pfyvcdpkompqtqhveafj.supabase.co/storage/v1/object/public/media-public/organizations/98d19289-136c-4fdc-8c3e-619aeacf4929/root/1793450371965_d12b8723-f5eb-4ee8-9b87-0ce8fa1e9dd2.webp"
+ },
+ "horario": [
+  {
+   "dias": {
+    "en": "Mon – Sun (office)",
+    "ms": "Isnin – Ahad (pejabat)",
+    "zh": "周一至周日（办公室）"
+   },
+   "horas": "9:00 – 17:00"
+  }
+ ],
+ "contacto": {
+  "direccion": "No. 44, Kampung Gelam, 07000 Langkawi, Kedah",
+  "mapa": "D'Aura Langkawi Travel & Tours, Kampung Gelam, Langkawi",
+  "telefono": "+60 11-3550 9588",
+  "whatsapp": "601135509588",
+  "email": "muz.may@gmail.com",
+  "instagram": "https://www.instagram.com/d.aura_langkawi",
+  "facebook": "https://www.facebook.com/DAuraLangkawiPackage/",
+  "tiktok": null
+ },
+ "reserva": true,
+ "notas_internas": "Datos de su página de reservas d-aura-langkawi-traveltours.bookwithkong.com (precios comprobados 03/12/2026), folletos de su ficha de Google Maps (coches, tour privado, ATV) y demo HTML que nos pasó Daniel. Dirección de esa demo, sin verificar. Segundo teléfono en folletos: +60 12-257 5332. Fotos de su página de reservas y ficha de Google Maps: pedir permiso o fotos propias antes de la web definitiva. Sin valoración de Google comprobada. WhatsApp confirmado (wa.me en su página de reservas)."
+}
