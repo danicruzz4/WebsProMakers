@@ -2,81 +2,372 @@
   "nicho": "restaurant",
   "nombre": "New Water Garden Hawker Centre",
   "zona": "Kuah Town",
-  "idiomas": ["en", "ms", "zh"],
-  "colores": { "fondo": "#fbf8f2", "fondo2": "#efe6d6", "texto": "#1e2320", "acento": "#a8261c", "acento2": "#1d5a47" },
-  "fuentes": { "titulos": "DM Serif Display", "texto": "Jost" },
+  "idiomas": [
+    "en",
+    "ms",
+    "zh"
+  ],
+  "colores": {
+    "fondo": "#fbf8f2",
+    "fondo2": "#efe6d6",
+    "texto": "#1e2320",
+    "acento": "#a8261c",
+    "acento2": "#1d5a47"
+  },
+  "fuentes": {
+    "titulos": "DM Serif Display",
+    "texto": "Jost"
+  },
   "logo": null,
   "textos": {
-    "eslogan": { "en": "Hawker stalls by day, tai chow by night · Kuah", "ms": "Gerai penjaja waktu siang, tai chow waktu malam · Kuah", "zh": "白天小贩档口，晚上煮炒 · 瓜埠" },
-    "titulo": { "en": "Breakfast from 6:30, <em>noodles, chicken rice and more</em> in Kuah Town", "ms": "Sarapan dari 6:30, <em>mi, nasi ayam dan banyak lagi</em> di Pekan Kuah", "zh": "早上 6:30 开门，<em>面食、鸡饭应有尽有</em>，就在瓜埠市中心" },
-    "intro": { "en": "About a dozen stalls under one roof on Jalan Pandak Mayah 6: kuey teow soup, prawn mee, wantan mee, chicken rice and kuih in the morning, and stir-fried dishes in the evening. Open every day until 11 pm.", "ms": "Kira-kira sedozen gerai di bawah satu bumbung di Jalan Pandak Mayah 6: sup kuey teow, mi udang, mi wantan, nasi ayam dan kuih pada waktu pagi, dan masakan goreng pada waktu malam. Dibuka setiap hari sehingga 11 malam.", "zh": "位于 Jalan Pandak Mayah 6，约十几个档口集中在一起：早上有粿条汤、虾面、云吞面、鸡饭和糕点，晚上供应煮炒。每天营业至晚上 11 点。" },
-    "meta_descripcion": { "en": "New Water Garden Hawker Centre, Kuah Town, Langkawi: local Chinese hawker stalls from 6:30 am and tai chow at night. 4.0 on Google from 422 reviews.", "ms": "New Water Garden Hawker Centre, Pekan Kuah, Langkawi: gerai penjaja Cina tempatan dari 6:30 pagi dan tai chow pada waktu malam. 4.0 di Google daripada 422 ulasan.", "zh": "兰卡威瓜埠 New Water Garden Hawker Centre：早上 6:30 起的本地华人小贩档口，晚上煮炒。Google 422 条评价 4.0 分。" },
-    "sobre_titulo": { "en": "Breakfast before your boat trip", "ms": "Sarapan sebelum trip bot anda", "zh": "出海前的早餐好去处" },
-    "sobre_texto": { "en": "A classic local kopitiam in the centre of Kuah. Guests staying in town come here for an early breakfast before island hopping or the mangrove tour. In the morning it is busy and lively; from about 5 pm the space turns into a tai chow with stir-fried dishes.", "ms": "Kopitiam tempatan klasik di tengah Pekan Kuah. Tetamu yang menginap di pekan datang ke sini untuk sarapan awal sebelum island hopping atau lawatan hutan bakau. Pagi sibuk dan meriah; dari kira-kira 5 petang ia menjadi tai chow dengan masakan goreng.", "zh": "瓜埠市中心的传统本地咖啡店。住在镇上的游客常在跳岛游或红树林之旅前来这里吃早餐。早上热闹，大约下午 5 点后变成煮炒，供应各式炒菜。" }
+    "eslogan": {
+      "en": "Hawker stalls by day, tai chow by night · Kuah",
+      "ms": "Gerai penjaja waktu siang, tai chow waktu malam · Kuah",
+      "zh": "白天小贩档口，晚上煮炒 · 瓜埠"
+    },
+    "titulo": {
+      "en": "Breakfast from 6:30, <em>noodles, chicken rice and more</em> in Kuah Town",
+      "ms": "Sarapan dari 6:30, <em>mi, nasi ayam dan banyak lagi</em> di Pekan Kuah",
+      "zh": "早上 6:30 开门，<em>面食、鸡饭应有尽有</em>，就在瓜埠市中心"
+    },
+    "intro": {
+      "en": "About a dozen stalls under one roof on Jalan Pandak Mayah 6: kuey teow soup, prawn mee, wantan mee, chicken rice and kuih in the morning, and stir-fried dishes in the evening. Open every day until 11 pm.",
+      "ms": "Kira-kira sedozen gerai di bawah satu bumbung di Jalan Pandak Mayah 6: sup kuey teow, mi udang, mi wantan, nasi ayam dan kuih pada waktu pagi, dan masakan goreng pada waktu malam. Dibuka setiap hari sehingga 11 malam.",
+      "zh": "位于 Jalan Pandak Mayah 6，约十几个档口集中在一起：早上有粿条汤、虾面、云吞面、鸡饭和糕点，晚上供应煮炒。每天营业至晚上 11 点。"
+    },
+    "meta_descripcion": {
+      "en": "New Water Garden Hawker Centre, Kuah Town, Langkawi: local Chinese hawker stalls from 6:30 am and tai chow at night. 4.0 on Google from 422 reviews.",
+      "ms": "New Water Garden Hawker Centre, Pekan Kuah, Langkawi: gerai penjaja Cina tempatan dari 6:30 pagi dan tai chow pada waktu malam. 4.0 di Google daripada 422 ulasan.",
+      "zh": "兰卡威瓜埠 New Water Garden Hawker Centre：早上 6:30 起的本地华人小贩档口，晚上煮炒。Google 422 条评价 4.0 分。"
+    },
+    "sobre_titulo": {
+      "en": "Breakfast before your boat trip",
+      "ms": "Sarapan sebelum trip bot anda",
+      "zh": "出海前的早餐好去处"
+    },
+    "sobre_texto": {
+      "en": "A classic local kopitiam in the centre of Kuah. Guests staying in town come here for an early breakfast before island hopping or the mangrove tour. In the morning it is busy and lively; from about 5 pm the space turns into a tai chow with stir-fried dishes.",
+      "ms": "Kopitiam tempatan klasik di tengah Pekan Kuah. Tetamu yang menginap di pekan datang ke sini untuk sarapan awal sebelum island hopping atau lawatan hutan bakau. Pagi sibuk dan meriah; dari kira-kira 5 petang ia menjadi tai chow dengan masakan goreng.",
+      "zh": "瓜埠市中心的传统本地咖啡店。住在镇上的游客常在跳岛游或红树林之旅前来这里吃早餐。早上热闹，大约下午 5 点后变成煮炒，供应各式炒菜。"
+    }
   },
   "destacados": [
-    { "icono": "clock", "texto": { "en": "Every day 6:30 – 23:00", "ms": "Setiap hari 6:30 – 23:00", "zh": "每天 6:30 – 23:00" } },
-    { "icono": "users", "texto": { "en": "About a dozen stalls", "ms": "Kira-kira sedozen gerai", "zh": "约十几个档口" } },
-    { "icono": "sun", "texto": { "en": "Hawker stalls by day, tai chow from about 5 pm", "ms": "Gerai penjaja waktu siang, tai chow dari kira-kira 5 petang", "zh": "白天小贩档口，约下午 5 点起煮炒" } },
-    { "icono": "pin", "texto": { "en": "Jalan Pandak Mayah 6, Kuah Town", "ms": "Jalan Pandak Mayah 6, Pekan Kuah", "zh": "Jalan Pandak Mayah 6，瓜埠市中心" } }
+    {
+      "icono": "clock",
+      "texto": {
+        "en": "Every day 6:30 – 23:00",
+        "ms": "Setiap hari 6:30 – 23:00",
+        "zh": "每天 6:30 – 23:00"
+      }
+    },
+    {
+      "icono": "users",
+      "texto": {
+        "en": "About a dozen stalls",
+        "ms": "Kira-kira sedozen gerai",
+        "zh": "约十几个档口"
+      }
+    },
+    {
+      "icono": "sun",
+      "texto": {
+        "en": "Hawker stalls by day, tai chow from about 5 pm",
+        "ms": "Gerai penjaja waktu siang, tai chow dari kira-kira 5 petang",
+        "zh": "白天小贩档口，约下午 5 点起煮炒"
+      }
+    },
+    {
+      "icono": "pin",
+      "texto": {
+        "en": "Jalan Pandak Mayah 6, Kuah Town",
+        "ms": "Jalan Pandak Mayah 6, Pekan Kuah",
+        "zh": "Jalan Pandak Mayah 6，瓜埠市中心"
+      }
+    }
   ],
   "puntos": [
-    { "en": "Most dishes around RM 8 – 10, according to guest reviews", "ms": "Kebanyakan hidangan sekitar RM 8 – 10, menurut ulasan pelanggan", "zh": "根据顾客评价，大部分菜品约 RM 8 – 10" },
-    { "en": "Kuey teow soup that locals recommend: the small bowl is already big", "ms": "Sup kuey teow yang disyorkan orang tempatan: mangkuk kecil pun sudah besar", "zh": "本地人推荐的粿条汤：小碗份量就很足" },
-    { "en": "Spacious and airy, with plenty of fans", "ms": "Luas dan berangin, dengan banyak kipas", "zh": "空间宽敞，风扇很多" }
+    {
+      "en": "Most dishes around RM 8 – 10, according to guest reviews",
+      "ms": "Kebanyakan hidangan sekitar RM 8 – 10, menurut ulasan pelanggan",
+      "zh": "根据顾客评价，大部分菜品约 RM 8 – 10"
+    },
+    {
+      "en": "Kuey teow soup that locals recommend: the small bowl is already big",
+      "ms": "Sup kuey teow yang disyorkan orang tempatan: mangkuk kecil pun sudah besar",
+      "zh": "本地人推荐的粿条汤：小碗份量就很足"
+    },
+    {
+      "en": "Spacious and airy, with plenty of fans",
+      "ms": "Luas dan berangin, dengan banyak kipas",
+      "zh": "空间宽敞，风扇很多"
+    }
   ],
-  "valoracion": { "nota": 4.0, "resenas": 422 },
+  "valoracion": {
+    "nota": 4.0,
+    "resenas": 422
+  },
   "oferta": {
-    "titulo": { "en": "What to eat", "ms": "Apa nak makan", "zh": "吃什么" },
-    "subtitulo": { "en": "Dishes guests mention most in their reviews.", "ms": "Hidangan yang paling banyak disebut dalam ulasan pelanggan.", "zh": "顾客评价中最常提到的菜品。" },
-    "nota": { "en": "Prices in RM, from guest reviews (2024 – 2026), to be confirmed with each stall. Photos are for illustration and will be replaced with your own.", "ms": "Harga dalam RM, daripada ulasan pelanggan (2024 – 2026), untuk disahkan dengan setiap gerai. Gambar hanya sebagai ilustrasi dan akan diganti dengan gambar anda sendiri.", "zh": "价格单位为 RM，取自顾客评价（2024 – 2026），以各档口确认为准。图片仅供示意，将换成您自己的照片。" },
+    "titulo": {
+      "en": "What to eat",
+      "ms": "Apa nak makan",
+      "zh": "吃什么"
+    },
+    "subtitulo": {
+      "en": "Dishes guests mention most in their reviews.",
+      "ms": "Hidangan yang paling banyak disebut dalam ulasan pelanggan.",
+      "zh": "顾客评价中最常提到的菜品。"
+    },
+    "nota": {
+      "en": "Prices in RM, from guest reviews (2024 – 2026), to be confirmed with each stall.",
+      "ms": "Harga dalam RM, daripada ulasan pelanggan (2024 – 2026), untuk disahkan dengan setiap gerai.",
+      "zh": "价格单位为 RM，取自顾客评价（2024 – 2026），以各档口确认为准。"
+    },
     "categorias": [
       {
-        "nombre": { "en": "Morning & lunch", "ms": "Pagi & tengah hari", "zh": "早餐与午餐" },
+        "nombre": {
+          "en": "Morning & lunch",
+          "ms": "Pagi & tengah hari",
+          "zh": "早餐与午餐"
+        },
         "items": [
-          { "nombre": { "en": "Kuey teow soup", "ms": "Sup kuey teow", "zh": "阿义现煮粿条汤" }, "descripcion": { "en": "Fishballs with no fishy smell. Even the small bowl is generous.", "ms": "Bebola ikan tanpa bau hanyir. Mangkuk kecil pun banyak.", "zh": "鱼丸没有腥味，小碗份量也很足。" }, "precio": null, "etiquetas": ["rev"] },
-          { "nombre": { "en": "Prawn mee", "ms": "Mi udang", "zh": "虾面" }, "descripcion": { "en": "A very flavourful prawn noodle soup.", "ms": "Sup mi udang yang sangat berperisa.", "zh": "汤头非常浓郁的虾面。" }, "precio": "8", "etiquetas": ["pop"] },
-          { "nombre": { "en": "Chicken rice with roast pork", "ms": "Nasi ayam dengan daging babi panggang", "zh": "鸡饭配烧肉" }, "precio": "7–8" },
-          { "nombre": { "en": "Wantan mee", "ms": "Mi wantan", "zh": "云吞面" }, "precio": null },
-          { "nombre": { "en": "Pan mee", "ms": "Pan mee", "zh": "板面" }, "precio": null },
-          { "nombre": { "en": "White curry mee", "ms": "Kari mi putih", "zh": "白咖喱面" }, "precio": null },
-          { "nombre": { "en": "Teochew porridge", "ms": "Bubur Teochew", "zh": "潮州粥" }, "precio": null },
-          { "nombre": "Nasi lemak", "precio": null },
-          { "nombre": "Kuih", "descripcion": { "en": "Local cakes for breakfast or tea time.", "ms": "Kuih tempatan untuk sarapan atau minum petang.", "zh": "早餐或下午茶的本地糕点。" }, "precio": null }
+          {
+            "nombre": {
+              "en": "Kuey teow soup",
+              "ms": "Sup kuey teow",
+              "zh": "阿义现煮粿条汤"
+            },
+            "descripcion": {
+              "en": "Fishballs with no fishy smell. Even the small bowl is generous.",
+              "ms": "Bebola ikan tanpa bau hanyir. Mangkuk kecil pun banyak.",
+              "zh": "鱼丸没有腥味，小碗份量也很足。"
+            },
+            "precio": null,
+            "etiquetas": [
+              "rev"
+            ]
+          },
+          {
+            "nombre": {
+              "en": "Prawn mee",
+              "ms": "Mi udang",
+              "zh": "虾面"
+            },
+            "descripcion": {
+              "en": "A very flavourful prawn noodle soup.",
+              "ms": "Sup mi udang yang sangat berperisa.",
+              "zh": "汤头非常浓郁的虾面。"
+            },
+            "precio": "8",
+            "etiquetas": [
+              "pop"
+            ]
+          },
+          {
+            "nombre": {
+              "en": "Char kway teow",
+              "ms": "Char kway teow",
+              "zh": "炒粿条"
+            },
+            "descripcion": {
+              "en": "Flat rice noodles fried with prawns, egg and bean sprouts.",
+              "ms": "Kuey teow goreng dengan udang, telur dan taugeh.",
+              "zh": "鲜虾、鸡蛋和豆芽炒粿条。"
+            },
+            "precio": null,
+            "foto": "char-kway-teow.jpg"
+          },
+          {
+            "nombre": {
+              "en": "Chicken rice with roast pork",
+              "ms": "Nasi ayam dengan daging babi panggang",
+              "zh": "鸡饭配烧肉"
+            },
+            "precio": "7–8"
+          },
+          {
+            "nombre": {
+              "en": "Wantan mee",
+              "ms": "Mi wantan",
+              "zh": "云吞面"
+            },
+            "precio": null
+          },
+          {
+            "nombre": {
+              "en": "Pan mee",
+              "ms": "Pan mee",
+              "zh": "板面"
+            },
+            "precio": null
+          },
+          {
+            "nombre": {
+              "en": "White curry mee",
+              "ms": "Kari mi putih",
+              "zh": "白咖喱面"
+            },
+            "precio": null
+          },
+          {
+            "nombre": {
+              "en": "Teochew porridge",
+              "ms": "Bubur Teochew",
+              "zh": "潮州粥"
+            },
+            "precio": null
+          },
+          {
+            "nombre": "Nasi lemak",
+            "precio": null
+          },
+          {
+            "nombre": "Kuih",
+            "descripcion": {
+              "en": "Local cakes for breakfast or tea time.",
+              "ms": "Kuih tempatan untuk sarapan atau minum petang.",
+              "zh": "早餐或下午茶的本地糕点。"
+            },
+            "precio": null
+          }
         ]
       },
       {
-        "nombre": { "en": "Evening tai chow", "ms": "Tai chow malam", "zh": "晚间煮炒" },
+        "nombre": {
+          "en": "Evening tai chow",
+          "ms": "Tai chow malam",
+          "zh": "晚间煮炒"
+        },
         "items": [
-          { "nombre": { "en": "Hokkien mee", "ms": "Mi Hokkien", "zh": "福建面" }, "descripcion": { "en": "With crispy pork lard.", "ms": "Dengan lemak babi rangup.", "zh": "配香脆猪油渣。" }, "precio": null },
-          { "nombre": { "en": "Yong Chow fried rice", "ms": "Nasi goreng Yong Chow", "zh": "扬州炒饭" }, "descripcion": { "en": "Plenty of wok hei.", "ms": "Penuh wok hei.", "zh": "镬气十足。" }, "precio": null, "etiquetas": ["rev"] },
-          { "nombre": { "en": "Cantonese Yin Yong", "ms": "Yin Yong Kantonis", "zh": "广府鸳鸯" }, "precio": null },
-          { "nombre": { "en": "Fried glass noodles with seafood", "ms": "Tanghun goreng makanan laut", "zh": "海鲜炒冬粉" }, "precio": null },
-          { "nombre": { "en": "Dong Po pork", "ms": "Daging babi Dong Po", "zh": "东坡肉" }, "precio": null }
+          {
+            "nombre": {
+              "en": "Hokkien mee",
+              "ms": "Mi Hokkien",
+              "zh": "福建面"
+            },
+            "descripcion": {
+              "en": "With crispy pork lard.",
+              "ms": "Dengan lemak babi rangup.",
+              "zh": "配香脆猪油渣。"
+            },
+            "precio": null
+          },
+          {
+            "nombre": {
+              "en": "Yong Chow fried rice",
+              "ms": "Nasi goreng Yong Chow",
+              "zh": "扬州炒饭"
+            },
+            "descripcion": {
+              "en": "Plenty of wok hei.",
+              "ms": "Penuh wok hei.",
+              "zh": "镬气十足。"
+            },
+            "precio": null,
+            "etiquetas": [
+              "rev"
+            ]
+          },
+          {
+            "nombre": {
+              "en": "Cantonese Yin Yong",
+              "ms": "Yin Yong Kantonis",
+              "zh": "广府鸳鸯"
+            },
+            "precio": null
+          },
+          {
+            "nombre": {
+              "en": "Fried glass noodles with seafood",
+              "ms": "Tanghun goreng makanan laut",
+              "zh": "海鲜炒冬粉"
+            },
+            "precio": null
+          },
+          {
+            "nombre": {
+              "en": "Dong Po pork",
+              "ms": "Daging babi Dong Po",
+              "zh": "东坡肉"
+            },
+            "precio": null
+          }
         ]
       },
       {
-        "nombre": { "en": "Drinks", "ms": "Minuman", "zh": "饮料" },
+        "nombre": {
+          "en": "Drinks",
+          "ms": "Minuman",
+          "zh": "饮料"
+        },
         "items": [
-          { "nombre": "Milo Kosong", "descripcion": { "en": "Thick, the way locals like it.", "ms": "Pekat, macam orang tempatan suka.", "zh": "浓郁，本地人最爱。" }, "precio": "3" },
-          { "nombre": { "en": "Beer", "ms": "Bir", "zh": "啤酒" }, "precio": "3.50" },
-          { "nombre": { "en": "Chinese tea", "ms": "Teh Cina", "zh": "中国茶" }, "precio": null }
+          {
+            "nombre": "Milo Kosong",
+            "descripcion": {
+              "en": "Thick, the way locals like it.",
+              "ms": "Pekat, macam orang tempatan suka.",
+              "zh": "浓郁，本地人最爱。"
+            },
+            "precio": "3"
+          },
+          {
+            "nombre": {
+              "en": "Beer",
+              "ms": "Bir",
+              "zh": "啤酒"
+            },
+            "precio": "3.50"
+          },
+          {
+            "nombre": {
+              "en": "Chinese tea",
+              "ms": "Teh Cina",
+              "zh": "中国茶"
+            },
+            "precio": null
+          }
         ]
       }
     ]
   },
   "fotos": {
-    "portada": { "archivo": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=1600&q=80", "alt": { "en": "Bowl of noodle soup", "ms": "Semangkuk sup mi", "zh": "一碗汤面" }, "placeholder": true },
-    "sobre": [
-      { "archivo": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80", "alt": { "en": "Rice bowl", "ms": "Semangkuk nasi", "zh": "一碗饭" }, "placeholder": true },
-      { "archivo": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1200&q=80", "alt": { "en": "Dishes on the table", "ms": "Hidangan di atas meja", "zh": "桌上的菜品" }, "placeholder": true },
-      { "archivo": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1200&q=80", "alt": { "en": "Curry", "ms": "Kari", "zh": "咖喱" }, "placeholder": true }
+    "portada": {
+      "archivo": "char-kway-teow.jpg",
+      "alt": {
+        "en": "Char kway teow with prawns",
+        "ms": "Char kway teow dengan udang",
+        "zh": "鲜虾炒粿条"
+      }
+    },
+    "sobre": null,
+    "galeria": [
+      {
+        "archivo": "fachada.jpg",
+        "alt": {
+          "en": "New Water Garden Hawker Centre on Jalan Pandak Mayah, Kuah",
+          "ms": "New Water Garden Hawker Centre di Jalan Pandak Mayah, Kuah",
+          "zh": "位于瓜埠 Jalan Pandak Mayah 的新水园小贩中心"
+        }
+      },
+      {
+        "archivo": "char-kway-teow.jpg",
+        "alt": {
+          "en": "Char kway teow",
+          "ms": "Char kway teow",
+          "zh": "炒粿条"
+        }
+      }
     ],
-    "galeria": null,
     "reserva": null
   },
   "horario": [
-    { "dias": { "en": "Every day", "ms": "Setiap hari", "zh": "每天" }, "horas": "6:30 – 23:00" }
+    {
+      "dias": {
+        "en": "Every day",
+        "ms": "Setiap hari",
+        "zh": "每天"
+      },
+      "horas": "6:30 – 23:00"
+    }
   ],
   "contacto": {
     "direccion": "Jalan Pandak Mayah 6, Pusat Bandar Kuah, 07000 Kuah, Langkawi, Kedah",
@@ -89,5 +380,5 @@
     "tiktok": null
   },
   "reserva": false,
-  "notas_internas": "Google Maps (places) 03/12/2026: 'New Water Garden Hawker Centre, Kuah Town, Langkawi', 4,0 (422), 6:30–23:00 diario, tel. +60 12-487 8688, precio nivel 1. Platos y precios: Wanderlog (reseñas Google): prawn mee RM8 y Milo kosong RM3 (Aurora B), cerveza RM3,50 y fideos/chicken rice ~RM7–8 (Jakenach), mayoría RM8–10 (Mike O), cena tai chow desde 17:00 (MICHAEL C), kuey teow soup 阿义现煮 (Lau). Hay otra ficha 'Water Garden LGK Restaurant 水乡海鲜饭店' (89 Jalan Pandak Mayah 5, +60 12-473 7332, 15–23 h): posible negocio de la noche en el mismo sitio; NO usada, confirmar con el dueño. WhatsApp sin comprobar: solo teléfono. FOTOS: genéricas de Unsplash como provisionales (no se pudo abrir la ficha de Maps); sustituir por fotos de la ficha o del dueño. Reseña negativa sobre el baño: no se menciona."
+  "notas_internas": "Google Maps (places) 03/12/2026: 'New Water Garden Hawker Centre, Kuah Town, Langkawi', 4,0 (422), 6:30–23:00 diario, tel. +60 12-487 8688, precio nivel 1. Platos y precios: Wanderlog (reseñas Google): prawn mee RM8 y Milo kosong RM3 (Aurora B), cerveza RM3,50 y fideos/chicken rice ~RM7–8 (Jakenach), mayoría RM8–10 (Mike O), cena tai chow desde 17:00 (MICHAEL C), kuey teow soup 阿义现煮 (Lau). Hay otra ficha 'Water Garden LGK Restaurant 水乡海鲜饭店' (89 Jalan Pandak Mayah 5, +60 12-473 7332, 15–23 h): posible negocio de la noche en el mismo sitio; NO usada, confirmar con el dueño. WhatsApp sin comprobar: solo teléfono. FOTOS: de la ficha de Wanderlog (fotos de usuarios de Google): fachada con el letrero 'New Water Garden Hawker Centre LGK 新水园小贩中心' y plato de char kway teow (recortado sin manos). Foto del comedor descartada por caras de clientes. Pedir permiso o fotos propias antes de la web definitiva. Reseña negativa sobre el baño: no se menciona."
 }
