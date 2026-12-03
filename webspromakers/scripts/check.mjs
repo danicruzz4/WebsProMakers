@@ -4,14 +4,18 @@
 // - Lee tanto los scripts enlazados como los incrustados en la página
 // - Los archivos enlazados (src/href locales) existen
 // - Las fotos usadas (data-photo) existen en photos.js o en las fotos de la propia página
-// - Propuestas: noindex, banner de propuesta y, en las generadas (propuestas/<slug>/),
-//   vista previa de WhatsApp (og:*), viewport de móvil, fotos WebP < 200 KB, barra de acciones y mapa al pulsar
+// - Propuestas (todas): noindex, banner de propuesta, Open Graph (og:title, og:description,
+//   og:image con URL https), fotos WebP locales < 200 KB y enlaces de WhatsApp que funcionen
+//   (wa.me/<número internacional>, sin botones de demo ni botones sin número).
+//   En las generadas (propuestas/<slug>/), además: viewport, lazy, barra de acciones y mapa al pulsar.
+// Si hay algún problema, termina con error (exit 1).
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
+const ROOT = process.env.CHECK_ROOT ? path.resolve(process.env.CHECK_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
+const SITE = "https://webspromakers-site.pages.dev/";
 const LANGS_WEB = ["ms", "es", "zh"];
 const MAX_FOTO = 200 * 1024;
 let problems = 0;
@@ -22,6 +26,41 @@ const pages = walk(ROOT).filter((f) => f.endsWith(".html") && !f.endsWith("404.h
 const photosSrc = fs.readFileSync(path.join(ROOT, "assets/js/photos.js"), "utf8");
 const photoKeys = new Set([...photosSrc.matchAll(/"([a-z0-9-]+)":\s*"/g)].map((m) => m[1]));
 const SKIP = ["core.js", "site.js", "qr.js", "config.js", "photos.js"];
+
+// Número de WhatsApp válido para wa.me: solo cifras, con prefijo de país y sin 0 delante (ej. 60123456789).
+const numeroWaValido = (n) => /^[1-9]\d{9,14}$/.test(String(n || ""));
+
+// Comprueba los enlaces de WhatsApp de una propuesta. Devuelve la lista de problemas.
+function problemasWhatsApp(markup, numeroConfig) {
+  const out = [];
+  for (const m of markup.matchAll(/href="(https?:\/\/(?:wa\.me|api\.whatsapp\.com)[^"]*)"/g)) {
+    const u = m[1].replace(/&amp;/g, "&");
+    const num = (u.match(/wa\.me\/([^?/#]*)/) || u.match(/[?&]phone=([^&#]*)/) || [])[1];
+    if (!numeroWaValido(num)) out.push(`enlace de WhatsApp sin número válido: ${m[1]} (usa wa.me/<prefijo país + número>, solo cifras)`);
+    const texto = (u.match(/[?&]text=([^&#]*)/) || [])[1];
+    if (texto) { try { decodeURIComponent(texto); } catch { out.push(`enlace de WhatsApp con el texto mal codificado: ${m[1]}`); } }
+  }
+  if (/\sdata-demo="wa"/.test(markup)) out.push('botón de WhatsApp de demo (data-demo="wa"): abre un aviso, no WhatsApp');
+  if (/\sdata-wa(?:-form)?[\s=>]/.test(markup) && !numeroWaValido(numeroConfig)) out.push(`botones de WhatsApp sin número válido en WPM_CONFIG.contact.whatsapp ("${numeroConfig || ""}"): no abren WhatsApp`);
+  return out;
+}
+
+// Fotos de una propuesta: todas locales, en WebP y de menos de 200 KB. Devuelve la lista de problemas.
+function problemasFotos(html, markup, resolve) {
+  const out = new Set(), refs = new Set();
+  for (const m of markup.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)) refs.add(m[1]);
+  for (const m of markup.matchAll(/\s(?:srcset|imagesrcset)="([^"]+)"/g)) for (const c of m[1].split(",")) refs.add(c.trim().split(/\s+/)[0]);
+  for (const m of html.matchAll(/url\(\s*['"]?([^'")]+\.(?:jpe?g|png|gif|webp|avif)(?:\?[^'")]*)?)['"]?\s*\)/gi)) refs.add(m[1]);
+  if (/\sdata-photo="/.test(markup)) out.add("fotos cargadas desde fuera (data-photo → Unsplash): tienen que ser WebP locales");
+  for (const r of refs) {
+    if (!r || r.startsWith("data:")) continue;
+    if (/^https?:/.test(r)) { out.add(`foto externa: ${r.slice(0, 80)} (tiene que ser un WebP local)`); continue; }
+    if (!/\.webp$/i.test(r.split("?")[0])) out.add(`foto que no es WebP: ${r}`);
+    const f = resolve(r.split("?")[0]);
+    if (fs.existsSync(f) && fs.statSync(f).size > MAX_FOTO) out.add(`foto de más de 200 KB: ${r} (${Math.round(fs.statSync(f).size / 1024)} KB)`);
+  }
+  return [...out];
+}
 
 // Entorno mínimo para ejecutar los scripts de la página y recoger sus textos.
 // window.WPM es fijo: si un script (core.js incrustado) intenta sustituirlo, se ignora.
@@ -81,23 +120,25 @@ for (const page of pages) {
   for (const m of markup.matchAll(/data-photo="([a-z0-9-]+)"/g)) if (!pageKeys.has(m[1])) warn("foto no definida: " + m[1]);
 
   // propuestas
-  if (rel.startsWith("propuestas" + path.sep)) {
+  const relU = rel.split(path.sep).join("/");
+  if (relU.startsWith("propuestas/")) {
+    const generada = /^propuestas\/[^/]+\/index\.html$/.test(relU);
+    const qrImpresion = /^propuestas\/[^/]+\/qr\.html$/.test(relU); // hoja con el QR para enseñar en persona: no se comparte por WhatsApp
     if (!/<meta name="robots" content="noindex/.test(html)) warn("propuesta sin meta robots noindex");
-    if (path.basename(rel) !== "qr.html" && !/class="demo-banner"/.test(html)) warn("propuesta sin banner de 'no es la web oficial'");
-    if (/^propuestas\/[^/]+\/index\.html$/.test(rel.split(path.sep).join("/"))) {
+    if (!qrImpresion) {
+      if (!/class="demo-banner"/.test(html)) warn("propuesta sin banner de 'no es la web oficial'");
       for (const p of ["og:title", "og:description", "og:image"]) if (!new RegExp(`<meta property="${p}" content="[^"]+">`).test(html)) warn(`propuesta sin ${p} (vista previa de WhatsApp)`);
+      const ogImg = (html.match(/<meta property="og:image" content="([^"]+)">/) || [])[1];
+      if (ogImg && !/^https:\/\//.test(ogImg)) warn(`og:image tiene que ser una URL completa https:// (WhatsApp no lee rutas relativas): ${ogImg}`);
+      if (ogImg && ogImg.startsWith(SITE) && !fs.existsSync(path.join(ROOT, ogImg.slice(SITE.length).split("?")[0]))) warn(`falta la imagen de og:image: ${ogImg}`);
+      problemasFotos(html, markup, resolve).forEach(warn);
+      problemasWhatsApp(markup, ((sandbox.WPM_CONFIG || {}).contact || {}).whatsapp).forEach(warn);
+    }
+    if (generada) {
       if (!/<meta name="viewport" content="width=device-width/.test(html)) warn("propuesta sin viewport de móvil (width=device-width)");
-      const imgs = [...markup.matchAll(/<img [^>]*src="([^"]+)"[^>]*>/g)];
-      imgs.forEach((m, i) => {
-        if (i > 0 && !/loading="lazy"/.test(m[0])) warn(`foto sin loading="lazy": ${m[1]}`);
-        if (/^https?:/.test(m[1])) return;
-        if (!/\.webp$/.test(m[1])) warn(`foto que no es WebP: ${m[1]}`);
-        const f = resolve(m[1]);
-        if (fs.existsSync(f) && fs.statSync(f).size > MAX_FOTO) warn(`foto de más de 200 KB: ${m[1]} (${Math.round(fs.statSync(f).size / 1024)} KB)`);
-      });
+      [...markup.matchAll(/<img [^>]*src="([^"]+)"[^>]*>/g)].forEach((m, i) => { if (i > 0 && !/loading="lazy"/.test(m[0])) warn(`foto sin loading="lazy": ${m[1]}`); });
       if (!/^<!DOCTYPE html>\n<!-- Generado con: npm run demo /.test(html)) warn("propuesta hecha a mano: se crean siempre con npm run demo <slug>");
       else {
-        // Solo en las generadas: las propuestas antiguas no se tocan.
         if (!/<meta property="og:image:alt" content="[^"]+">/.test(html)) warn("propuesta sin og:image:alt (vista previa de WhatsApp): vuelve a generarla");
         if (!/<nav class="acciones/.test(markup)) warn("propuesta sin barra de WhatsApp/llamar/cómo llegar: vuelve a generarla");
         if (/<iframe/.test(markup)) warn("mapa cargado de entrada: debe cargarse al pulsar (vuelve a generarla)");
