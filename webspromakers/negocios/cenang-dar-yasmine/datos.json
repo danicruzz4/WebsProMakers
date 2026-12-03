@@ -1,0 +1,253 @@
+{
+ "nicho": "hotel",
+ "nombre": "Dar Yasmine",
+ "zona": "Pantai Cenang",
+ "idiomas": [
+  "en",
+  "ms",
+  "zh"
+ ],
+ "colores": {
+  "fondo": "#fbf8f1",
+  "fondo2": "#efe5d2",
+  "texto": "#1f2f33",
+  "acento": "#b04a2a",
+  "acento2": "#2a6a6e"
+ },
+ "logo": null,
+ "textos": {
+  "eslogan": {
+   "en": "Guesthouse & sailing · Pantai Cenang",
+   "ms": "Rumah tumpangan & belayar · Pantai Cenang",
+   "zh": "民宿与帆船 · 珍南海滩"
+  },
+  "titulo": {
+   "en": "A garden guesthouse <em>two minutes from the beach</em>",
+   "ms": "Rumah tumpangan bertaman <em>dua minit dari pantai</em>",
+   "zh": "带花园的民宿，<em>离海滩两分钟</em>"
+  },
+  "intro": {
+   "en": "Private rooms and dorm beds around a garden with a pool and hammocks, on a quiet lane off Pantai Cenang. Your host Jai also takes guests out sailing.",
+   "ms": "Bilik persendirian dan katil dorm di sekeliling taman dengan kolam dan buaian, di lorong tenang berhampiran Pantai Cenang. Tuan rumah anda, Jai, juga membawa tetamu belayar.",
+   "zh": "私人客房和宿舍床位围绕着带泳池和吊床的花园，位于珍南海滩旁一条安静的小巷。房东 Jai 还会带客人出海航行。"
+  },
+  "meta_descripcion": {
+   "en": "Dar Yasmine, Lorong Surau, Pantai Cenang: private rooms and a women's dorm around a garden pool, a two-minute walk from the beach, and sailing trips with your host Jai.",
+   "ms": "Dar Yasmine, Lorong Surau, Pantai Cenang: bilik persendirian dan dorm wanita di sekeliling kolam taman, dua minit berjalan kaki ke pantai, dan pelayaran bersama tuan rumah Jai.",
+   "zh": "珍南海滩 Lorong Surau 的 Dar Yasmine：私人客房和女生宿舍，环绕花园泳池，步行两分钟到海滩，还有房东 Jai 带领的帆船之旅。"
+  },
+  "sobre_titulo": {
+   "en": "Small, relaxed and close to everything",
+   "ms": "Kecil, santai dan dekat dengan semua",
+   "zh": "小巧、悠闲、出行方便"
+  },
+  "sobre_texto": {
+   "en": "Dar Yasmine sits on Lorong Surau, a couple of minutes' walk from Cenang beach, restaurants and shops, but away from the main road. Guests mention the pool and hammocks, the bookshelf, the shared kitchen with coffee and tea, and Jai, a well-travelled host who helps with onward transport.",
+   "ms": "Dar Yasmine terletak di Lorong Surau, beberapa minit berjalan kaki ke Pantai Cenang, restoran dan kedai, tetapi jauh dari jalan utama. Tetamu menyebut kolam dan buaian, rak buku, dapur kongsi dengan kopi dan teh, dan Jai, tuan rumah yang banyak mengembara dan membantu urusan pengangkutan.",
+   "zh": "Dar Yasmine 位于 Lorong Surau，步行几分钟即可到达珍南海滩、餐厅和商店，又远离主路。客人常提到泳池和吊床、书架、提供咖啡和茶的公共厨房，以及见多识广、会帮忙安排后续交通的房东 Jai。"
+  },
+  "mensaje_whatsapp": {
+   "en": "Hi Dar Yasmine! Do you have a room for these dates? Check-in: ... Check-out: ... Guests: ...",
+   "ms": "Hai Dar Yasmine! Ada bilik untuk tarikh ini? Daftar masuk: ... Daftar keluar: ... Tetamu: ...",
+   "zh": "您好 Dar Yasmine！这些日期有空房吗？入住：... 退房：... 人数：..."
+  }
+ },
+ "destacados": [
+  {
+   "icono": "pool",
+   "texto": {
+    "en": "Pool and hammocks in the garden",
+    "ms": "Kolam dan buaian di taman",
+    "zh": "花园泳池和吊床"
+   }
+  },
+  {
+   "icono": "pin",
+   "texto": {
+    "en": "2 minutes' walk to Cenang beach",
+    "ms": "2 minit berjalan ke Pantai Cenang",
+    "zh": "步行 2 分钟到珍南海滩"
+   }
+  },
+  {
+   "icono": "wifi",
+   "texto": {
+    "en": "Free WiFi",
+    "ms": "WiFi percuma",
+    "zh": "免费 WiFi"
+   }
+  },
+  {
+   "icono": "coffee",
+   "texto": {
+    "en": "Shared kitchen, coffee and tea",
+    "ms": "Dapur kongsi, kopi dan teh",
+    "zh": "公共厨房，咖啡和茶"
+   }
+  }
+ ],
+ "puntos": [
+  {
+   "en": "Women-only dorm",
+   "ms": "Dorm khas wanita",
+   "zh": "女生专用宿舍"
+  },
+  {
+   "en": "Hot shower, fridge and hairdryer in the dorm",
+   "ms": "Pancuran air panas, peti sejuk dan pengering rambut di dorm",
+   "zh": "宿舍有热水淋浴、冰箱和吹风机"
+  },
+  {
+   "en": "Help booking onward transport",
+   "ms": "Bantuan menempah pengangkutan seterusnya",
+   "zh": "协助预订后续交通"
+  }
+ ],
+ "oferta": {
+  "titulo": {
+   "en": "Rooms & sailing",
+   "ms": "Bilik & belayar",
+   "zh": "客房与帆船"
+  },
+  "subtitulo": {
+   "en": "Send your dates on WhatsApp for availability and price.",
+   "ms": "Hantar tarikh anda melalui WhatsApp untuk kekosongan dan harga.",
+   "zh": "通过 WhatsApp 发送日期，查询空房和价格。"
+  },
+  "nota": {
+   "en": "Rates on request. On Booking.com, stays for 4–5 December 2026 started from RM 70 per night.",
+   "ms": "Harga atas permintaan. Di Booking.com, penginapan untuk 4–5 Disember 2026 bermula dari RM 70 semalam.",
+   "zh": "价格请咨询。Booking.com 上 2026 年 12 月 4–5 日的住宿每晚 RM 70 起。"
+  },
+  "categorias": [
+   {
+    "nombre": {
+     "en": "Rooms",
+     "ms": "Bilik",
+     "zh": "客房"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Private room with air conditioning",
+       "ms": "Bilik persendirian berhawa dingin",
+       "zh": "带空调的私人客房"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TsWzedYnUy1a3l9axaW824kKBlhrYbF2IbCzdgC5pS2yZByiu-IgtFU5GYpdX1CSgZ-OSE12A6h3bm8wtpPkaD7J44XpKCfttyw6_Ib-C_CwFhz0YQ3k461UvW6YTqg8y2iLxdft0lYZU=w1600",
+      "descripcion": {
+       "en": "Double bed with mosquito net; some rooms also have a bunk bed or a sofa.",
+       "ms": "Katil kelamin dengan kelambu; sesetengah bilik ada katil dua tingkat atau sofa.",
+       "zh": "双人床配蚊帐；部分房间另有上下铺或沙发。"
+      }
+     },
+     {
+      "nombre": {
+       "en": "Private room with fan",
+       "ms": "Bilik persendirian berkipas",
+       "zh": "带风扇的私人客房"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SoHYB03GBXsAVvMhBvhGxU3IwM-k7-YeHvtVIsroXb2-9PQQ9yo0OEpi0cW6jaaZEHzS5pEJbeOyA6YdwPQLuouSy7llhKyPy-B-kinB8bljC2zc3cNk1vonBofDHZzeduyH7T6Wa2cZRl=w1600",
+      "descripcion": {
+       "en": "A simpler, cheaper option with a ceiling fan.",
+       "ms": "Pilihan lebih ringkas dan murah dengan kipas siling.",
+       "zh": "更简单实惠，配吊扇。"
+      }
+     },
+     {
+      "nombre": {
+       "en": "Bed in the women's dorm",
+       "ms": "Katil di dorm wanita",
+       "zh": "女生宿舍床位"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QgeKR6DQWCmAQF_-05ZMKYcnqnY8U_ERU2duPIqVydvAwnrY3Hnu_a5j-5TWaM_E0pGfzfFUbycS0LpVpfxaWPbalXdR_r4DIVNfhvciNbQcO-uNvq-pnkwvDXyXLWiIDh9bRZD4K2lqCX=w1600",
+      "etiquetas": [
+       "pop"
+      ],
+      "descripcion": {
+       "en": "Hot shower, fridge, hairdryer and a hot and cold water dispenser, with a sheltered seating area outside.",
+       "ms": "Pancuran air panas, peti sejuk, pengering rambut dan dispenser air panas dan sejuk, dengan ruang duduk berbumbung di luar.",
+       "zh": "热水淋浴、冰箱、吹风机和冷热饮水机，门外有遮阳座位区。"
+      }
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Sailing",
+     "ms": "Belayar",
+     "zh": "帆船"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Sailing with Captain Jai",
+       "ms": "Belayar bersama Kapten Jai",
+       "zh": "与 Jai 船长一起航行"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QKJqE48gbEQBt_sDW_qmQH6qxE-nLT-D3tTqItmz9Wdr95XK2oDHKOj6y2HwVefA9XzkRR9nzTy8SeUMcprM3F4T8sJSXdKbns0KPoFU4mY9RBozNdKYcliVZ3jlDqCt4LAAZu24ReTxDZ=w1600",
+      "descripcion": {
+       "en": "Jai takes guests out on his sailing boat. Ask about sunset trips and sailing classes.",
+       "ms": "Jai membawa tetamu keluar dengan bot layarnya. Tanya tentang pelayaran matahari terbenam dan kelas belayar.",
+       "zh": "Jai 会带客人乘他的帆船出海。可咨询日落航行和帆船课程。"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fotos": {
+  "portada": "https://lh3.googleusercontent.com/grass-cs/AABkmLfUVjG0rL_QMWi2BW3NX5sraBPuIfgphBj3BX7W_lHmNx5QlsDiuPU7sWa6dqVAI_Xpi5oMBzTgCHu3sPu2PsfJjpUJFuPH6uSKvC5290pbh3uMy1yVkW5xgS-wLP5AdxbgRt89-IDLQ7Tv=w1600",
+  "sobre": [
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q6v6t7r4l3kVAF3e2BdIE8N2wTZSBJuBo7viDUgoLX8925HKQhmQ8e1leh_CfyfXJZXEJxc-MwVOVZOPFsP60H3QycnhEs2mheaadFZZ5EcNz9Ua7adAQN1OM_gj6ZLiWUXxjf=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9StA-gS4cew5IbGyuzilQ6eHkBh9NOL-TLInh0dIEE1HemgKUDTk8YJj9HNTEMwqbcmQX_2ZsVD_Ejhle_dvcWs0aKUZR2KbJXDIkTIisheUQQPSXnjDQvlrx7WLdP_LocqpsY=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QbYHZ5573hp0IVsaNd2gZXp3TMeScdpmNuzpY8hSEs8uDndBzHosiA8GrBQ2gk_U24HafEXdtn-M8ypouGcOIBAPAvgWJX4vUIN0Mt8WV9o3rO9Ayu0FO7mGYL0TpX9LK3dGRFRpHl4EdI=w1600"
+  ],
+  "galeria": [
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qn9YqSIVbedH5wNxW12Ei0biqIlA-dMPcp3xO_0Z-UsYVyjQLOYcxF-OKyQNS4LQgrtjoK2FqPKZFz9O4E3B3rYmhF0OVN3cRZ0mAlT1pZZMZfOT1dxdNPjHdgfeUo0_LtbFV6Ug=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SdzpPzERZ4OmAOOyuj81fz3JpLy12oTgSdouA0Te3gwncYAuABK2nJlCJlzfCwItYycc-gSJMuic5Yt3oiTcVlkBqHtw1HyzP63GLLC6dG3ZhsD-dqOsndvNHSSG7tJXCnIzJM-PzPlafr=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TO6ayEGxptI5sALznD7O2J2Nl7a9RmMW_voyubdQMAF-QOSAAGnCauuZjSJXPpb6QhsTauiS3Fp83yr9JEcEH-FXXldPucb7XZ2h7_B1vL1Z3ki4GJFvMMCVv2DK4vHORzK3OKHsQll7Gi=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RUKPhi0jlmwIDN6c_e_BZ2nACL-OB-8hEXoB0PqBZkBfRLbrSKzj6G4lE1t2YdTCa-SRCr36Waldbgl5bbIZNonm9OwziWw_bU2cOlSXWztAux7xI10cgtAkCoYq21xUC56Hm2=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RcUZg-ZijyFXGYvU1XjBRVxEmaEPJf6VsUGecnhSWgiV5RpaQPdDU8OPydiha87irKRnEisCpkegs1J2994kl-yxM-FKcxYoadayd6PNvdssYWYE9xmFNRAlWP7m_PmenHnYDer2uvETPc=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9So335dS0mHxeEuXWSpKc9j2sVVULAPx5GJdKZUiavciNQB8__kh1qxfYJUAfGIs7ye5mIEA_cbPup7XH2ktDsMsWoUCU71dDmqhdfohdZfD59GoJ1ZBfU7PKfE0oivyJeCmT8=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-Wl6tsHn2lapHykO5gFBVtvECaB54miyzsUpYTdYC347JLTsLJWfk7x-UKKwotkEOJ_kca2BeCTmMY-8LAHe_KcUMluCPYQG1GfEXDJxbBOSHA9U7NjMvSsTXbUefw6rkKp-m6msyPmhd=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SVxO12EIS5qUAenhRbgLuhfvrfq_jBdJGpIZMPhObw3rh1InzanHoiPoYJe4NZeup2eu2b82YTKr6w9DeYFCYDLTijSy4GKvB4lIfX1WjtZ1D9HUl0ZUNEty5W_wSpJh8MZZPYApUqYxcO=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rt9yuKumrPpWqXjz2qzAy_4hMexyZj4JETpTz4DIvqHJdYEFrUpZ0NZm7uVG-b-CkbXlL5iG3yJGerip4nM1t9MAyiIS3Nel0i9QrDfYd9ScFFRWm8ov6-QQDBDXtzApnsirjk=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TTzh5QEwQsU2b0-hblSeoIubO0f7L91k6U0Sm7BctIRwqIoxuk9WELLthYeRMabZE83diEtMNSshVDS1_r7QdxnT7MtVjWJCfQx7xawfDKWWuHbiIt0-DXqJtvmmIlZb8n8di7c2h9T-8=w1600"
+  ],
+  "reserva": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T1LSj9lWY5eJYzp1zKNWz3VFAQRrr6II-eJGi1Yj4C58mGKOanPVSxO77vVfss1DOXSxAWgwDP1UOmArAto4W2Fr-aCmjYXfDAHdobkra3k-hHzIhDnO0riNFSXr18mOuXTraW=w1600"
+ },
+ "horario": [
+  {
+   "dias": {
+    "en": "Check-in",
+    "ms": "Daftar masuk",
+    "zh": "入住"
+   },
+   "horas": "16:00 – 23:30"
+  },
+  {
+   "dias": {
+    "en": "Check-out",
+    "ms": "Daftar keluar",
+    "zh": "退房"
+   },
+   "horas": "8:00 – 12:00"
+  }
+ ],
+ "contacto": {
+  "direccion": "Lot 2324, Lorong Surau, Pantai Cenang, Kampung Lubok Buaya, 07000 Langkawi, Kedah",
+  "mapa": "Dar Yasmine Motel, Lorong Surau, Pantai Cenang, Langkawi",
+  "telefono": "+60 19-295 5009",
+  "whatsapp": "60192955009",
+  "email": null,
+  "instagram": null,
+  "facebook": null,
+  "tiktok": null
+ },
+ "reserva": true,
+ "notas_internas": "Google Maps 03/12/2026: 'Dar Yasmine Motel and Yatcht', 4,1 (119 reseñas), Booking 8,4 (384): no se muestra la nota (el generador solo admite Google). Tel. 019-295 5009 (wa.me en su Facebook, según la lista de campaña). Check-in/out de su ficha de Booking (vía routard). Habitaciones con y sin aire: deducido de una reseña ('pedí una habitación sin aire'). Dorm femenino: reseña de Iratxe Lizarazu. Dorm: reseña de Booking (wifi, ducha caliente, nevera, secador, dispensador). Vela con Jai: reseñas en Wanderlog. Algunas reseñas negativas sobre limpieza y mantenimiento: no se muestran. Fotos de la ficha de Google Maps: pedir permiso antes de la web definitiva."
+}
