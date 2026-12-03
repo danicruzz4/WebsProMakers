@@ -1,0 +1,10 @@
+/* Tienda — sacado de public/demos/shop: minimalista, esquinas rectas, mucho blanco. */
+:root { --r: 0px; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.01em; }
+.btn { font-weight: 500; font-size: 15px; }
+.hero h1 em { font-style: italic; }
+.card { border: 0; background: none; }
+.card .ph { aspect-ratio: 1; }
+.card-body { padding: 14px 0 0; }
+.card-body h3 { font-size: 21px; }
+.of-tabs button { border-radius: 0; }

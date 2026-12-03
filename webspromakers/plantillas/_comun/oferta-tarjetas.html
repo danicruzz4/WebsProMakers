@@ -1,0 +1,12 @@
+<div class="cards">
+            {{#each items}}<article class="card" data-reveal>
+              {{#if fotoHtml}}<div class="ph" data-lightbox>{{{fotoHtml}}}</div>{{/if}}
+              <div class="card-body">
+                <h3>{{tr nombre}}{{#each etiquetas}} <span class="tag">{{tr .}}</span>{{/each}}</h3>
+                {{#if detalles}}<ul class="card-det">{{#each detalles}}<li>{{tr .}}</li>{{/each}}</ul>{{/if}}
+                {{#if descripcion}}<p>{{tr descripcion}}</p>{{/if}}
+                {{#if precioTxt}}<p class="card-price">{{#if desde}}{{ui "desde"}} {{/if}}{{precioTxt}}{{#if unidad}} <small>{{ui "precio.unidad"}}</small>{{/if}}</p>{{/if}}
+              </div>
+            </article>
+            {{/each}}
+          </div>

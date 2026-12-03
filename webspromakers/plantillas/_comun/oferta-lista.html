@@ -1,0 +1,8 @@
+<div class="m-list">
+            {{#each items}}<article class="m-item{{#if fotoHtml}}{{else}} no-photo{{/if}}">
+              {{#if fotoHtml}}<div class="m-photo ph">{{{fotoHtml}}}</div>{{/if}}
+              <div class="m-text"><h4>{{tr nombre}}{{#each etiquetas}} <span class="tag">{{tr .}}</span>{{/each}}</h4>{{#if descripcion}}<p>{{tr descripcion}}</p>{{/if}}</div>
+              {{#if precioTxt}}<b class="m-price">{{precioTxt}}</b>{{/if}}
+            </article>
+            {{/each}}
+          </div>

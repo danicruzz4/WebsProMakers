@@ -1,0 +1,14 @@
+{
+  "base": "public/demos/restaurant",
+  "oferta": "lista",
+  "hero": "foto",
+  "formulario": "mesa",
+  "icono": "check",
+  "fuentes": { "titulos": "Cormorant Garamond", "texto": "Jost" },
+  "ui": {
+    "nav.oferta": { "en": "Menu", "ms": "Menu", "zh": "菜单", "es": "Carta" },
+    "cta.oferta": { "en": "See the menu", "ms": "Lihat menu", "zh": "查看菜单", "es": "Ver la carta" },
+    "reserva.titulo": { "en": "Book a table", "ms": "Tempah meja", "zh": "预订座位", "es": "Reserva mesa" },
+    "reserva.sub": { "en": "Send your request and the restaurant confirms it by WhatsApp.", "ms": "Hantar permintaan anda dan restoran akan mengesahkannya melalui WhatsApp.", "zh": "发送您的需求，餐厅会通过 WhatsApp 确认。", "es": "Envía tu petición y el restaurante te la confirma por WhatsApp." }
+  }
+}

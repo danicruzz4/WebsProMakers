@@ -1,0 +1,275 @@
+// Generador de propuestas:  npm run demo <slug>
+// Lee negocios/<slug>/datos.json (+ fotos/) y construye public/propuestas/<slug>/
+// a partir de la plantilla del nicho (plantillas/<nicho>/ + plantillas/_comun/).
+// Las propuestas se crean siempre así: nunca a mano.
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { validar, placeholders } from "./demo/validar.mjs";
+import { crearMotor, esc, esIdiomas } from "./demo/plantilla.mjs";
+import { procesar, og } from "./demo/fotos.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const SITE = "https://webspromakers-site.pages.dev";
+const IDIOMAS_INFO = {
+  en: { code: "en", label: "English", short: "EN", html: "en" },
+  ms: { code: "ms", label: "Bahasa Melayu", short: "BM", html: "ms" },
+  zh: { code: "zh", label: "中文", short: "中文", html: "zh-CN" },
+  es: { code: "es", label: "Español", short: "ES", html: "es" }
+};
+const UNA_SOLA_VARIANTE = ["Archivo Black", "DM Serif Display"];
+const leer = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
+const leerJson = (...p) => JSON.parse(leer(...p));
+
+class ErrorDatos extends Error {
+  constructor(errores) { super(errores.join("\n")); this.errores = errores; }
+}
+
+// ---------- colores ----------
+function lum(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+// ---------- generador ----------
+export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"), dirSalida = path.join(ROOT, "public", "propuestas"), site = SITE } = {}) {
+  const dirNegocio = path.join(dirNegocios, slug);
+  const fJson = path.join(dirNegocio, "datos.json");
+  if (!fs.existsSync(fJson)) throw new ErrorDatos([`no existe ${path.relative(ROOT, fJson)}`]);
+  let d;
+  try { d = JSON.parse(fs.readFileSync(fJson, "utf8")); } catch (e) { throw new ErrorDatos([`datos.json no es JSON válido: ${e.message}`]); }
+
+  const errores = validar(d, slug);
+  if (!errores.length) {
+    if (contraste(d.colores.texto, d.colores.fondo) < 4.5) errores.push(`colores: texto sobre fondo no se lee bien (contraste ${contraste(d.colores.texto, d.colores.fondo).toFixed(1)}, mínimo 4.5)`);
+    if (contraste(d.colores.texto, d.colores.fondo2) < 4.5) errores.push(`colores: texto sobre fondo2 no se lee bien (contraste ${contraste(d.colores.texto, d.colores.fondo2).toFixed(1)}, mínimo 4.5)`);
+  }
+  if (errores.length) throw new ErrorDatos(errores);
+
+  const nicho = leerJson("plantillas", d.nicho, "nicho.json");
+  const uiBase = leerJson("plantillas", "_comun", "ui.json");
+  delete uiBase._comentario;
+  const ui = { ...uiBase, ...nicho.ui };
+  const idiomas = d.idiomas, principal = idiomas[0];
+  const avisos = [];
+
+  // ---------- fotos ----------
+  const heroFoto = nicho.hero === "foto";
+  const ref = (x) => (x == null ? null : typeof x === "string" ? { archivo: x } : x);
+  const pedidas = new Map();
+  const pedir = (r, ancho) => { if (r) pedidas.set(r.archivo, Math.max(pedidas.get(r.archivo) || 0, ancho)); };
+  const f = d.fotos;
+  pedir(ref(f.portada), heroFoto ? 1600 : 1100);
+  (f.sobre || []).forEach((x) => pedir(ref(x), 900));
+  (f.galeria || []).forEach((x) => pedir(ref(x), 800));
+  pedir(ref(f.reserva), 900);
+  pedir(ref(d.logo), 300);
+  for (const c of d.oferta.categorias) for (const it of c.items) pedir(ref(it.foto), nicho.oferta === "lista" ? 240 : 700);
+
+  const dirOut = path.join(dirSalida, slug);
+  const { fotos, errores: errFotos } = await procesar(pedidas, path.join(dirNegocio, "fotos"), path.join(dirOut, "img"));
+  if (errFotos.length) throw new ErrorDatos(errFotos.map((e) => "fotos: " + e));
+
+  const motor = crearMotor({ parciales: {}, ui, idiomas, principal });
+  const attrI18n = (obj, attr) => (esIdiomas(obj) ? ` data-i18n-${attr}="${motor.registrar(obj)}"` : "");
+  const texto = (obj) => (esIdiomas(obj) ? obj[principal] : String(obj));
+  let primera = true;
+  function img(x, altPorDefecto) {
+    const r = ref(x);
+    if (!r) return null;
+    const ft = fotos.get(r.archivo), alt = r.alt || altPorDefecto;
+    const carga = primera ? ' fetchpriority="high"' : ' loading="lazy"';
+    primera = false;
+    return `<img src="${ft.src}" width="${ft.w}" height="${ft.h}" alt="${esc(texto(alt))}"${attrI18n(alt, "alt")}${carga} decoding="async">`;
+  }
+
+  // ---------- contexto de la plantilla ----------
+  const portadaHtml = img(f.portada, d.nombre);
+  const sobreFotos = (f.sobre || []).map((x) => ({ html: img(x, d.nombre) }));
+  const tieneUnidad = !!ui["precio.unidad"];
+  const categorias = d.oferta.categorias.map((c, i) => ({
+    id: `cat-${i + 1}`,
+    nombre: c.nombre,
+    items: c.items.map((it) => ({
+      nombre: it.nombre,
+      descripcion: it.descripcion || null,
+      detalles: it.detalles || [],
+      etiquetas: (it.etiquetas || []).map((t) => ui["tag." + t]),
+      precioTxt: it.precio != null ? `RM ${it.precio}` : null,
+      desde: !!it.desde,
+      unidad: tieneUnidad && it.precio != null,
+      fotoHtml: img(it.foto, it.nombre)
+    }))
+  }));
+  const galeria = (f.galeria || []).map((x) => ({ html: img(x, d.nombre) }));
+  const reservaFoto = img(f.reserva, d.nombre);
+  const opciones = d.oferta.categorias.flatMap((c) => c.items).map((it) => ({ html: `<option${esIdiomas(it.nombre) ? ` data-i18n="${motor.registrar(it.nombre)}"` : ""}>${esc(texto(it.nombre))}</option>` }));
+  const hayPrecios = d.oferta.categorias.some((c) => c.items.some((it) => it.precio != null));
+
+  const k = d.contacto;
+  const wa = !!k.whatsapp;
+  const reserva = !!d.reserva && wa;
+  const nav = [
+    d.textos.sobre_texto && ["sobre", "nav.sobre"],
+    ["oferta", "nav.oferta"],
+    galeria.length && ["galeria", "nav.galeria"],
+    reserva && ["reserva", "nav.reserva"],
+    ["visita", "nav.visita"]
+  ].filter(Boolean).map(([id, u]) => ({ id, clave: motor.uiClave(u), texto: ui[u][principal] }));
+  const redes = [["instagram", "Instagram", "ig"], ["facebook", "Facebook", "fb"], ["tiktok", "TikTok", "tt"]].filter(([r]) => k[r]).map(([r, nombre, icono]) => ({ url: k[r], nombre, icono }));
+
+  const porIdioma = (fn) => Object.fromEntries(idiomas.map((l) => [l, fn(l)]));
+  const banner = porIdioma((l) => ui.banner[l].replace("{b}", d.nombre));
+  const titulo = porIdioma((l) => `${d.nombre} | ${esIdiomas(d.textos.eslogan) ? d.textos.eslogan[l] : d.textos.eslogan}`);
+  const logoHtml = d.logo
+    ? img(d.logo, d.nombre).replace(/ loading="lazy"| fetchpriority="high"/, "")
+    : `<span class="logo-ic"><svg class="icon" aria-hidden="true"><use href="#d-${nicho.icono}"/></svg></span>${esc(d.nombre)}`;
+  const url = `${site}/propuestas/${slug}/`;
+
+  const ctx = {
+    d, slug, url, titulo, banner, nav, redes, galeria, categorias, opciones, reservaFoto, sobreFotos: sobreFotos.length ? sobreFotos : null,
+    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios,
+    variasCategorias: categorias.length > 1,
+    variosIdiomas: idiomas.length > 1,
+    idiomaCorto: IDIOMAS_INFO[principal].short,
+    htmlLang: IDIOMAS_INFO[principal].html,
+    ogImage: `${url}og.jpg`,
+    valoracionTxt: d.valoracion ? d.valoracion.nota.toFixed(1) : "",
+    telHref: k.telefono ? String(k.telefono).replace(/[^\d+]/g, "") : "",
+    mapaQ: encodeURIComponent(k.mapa),
+    favicon: encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${d.colores.acento}"/><text x="32" y="43" font-family="Georgia,serif" font-size="32" font-weight="700" text-anchor="middle" fill="${lum(d.colores.acento) > 0.4 ? "#111" : "#fff"}">${esc(d.nombre.trim()[0].toUpperCase())}</text></svg>`),
+    fuentesUrl: fuentesUrl(d.fuentes || nicho.fuentes),
+    css: "",
+    scripts: "/*__SCRIPTS__*/"
+  };
+
+  // ---------- CSS y JS incrustados (la propuesta no depende de cambios futuros en las plantillas) ----------
+  const fuentes = d.fuentes || nicho.fuentes;
+  const vars = `:root { --bg: ${d.colores.fondo}; --bg2: ${d.colores.fondo2}; --tx: ${d.colores.texto}; --ac: ${d.colores.acento}; --ac2: ${d.colores.acento2}; --ac-tx: ${lum(d.colores.acento) > 0.4 ? "#111" : "#fff"}; --fh: "${fuentes.titulos}"; --ft: "${fuentes.texto}"; }`;
+  ctx.css = [leer("public", "assets", "css", "demo-base.css"), vars, leer("plantillas", "_comun", "base.css"), leer("plantillas", d.nicho, "style.css")].join("\n");
+
+  const parciales = {
+    oferta: leer("plantillas", "_comun", `oferta-${nicho.oferta}.html`),
+    formulario: leer("plantillas", "_comun", `form-${nicho.formulario}.html`)
+  };
+  const motorPagina = crearMotorConParciales(motor, parciales);
+  let html = motorPagina.render(leer("plantillas", "_comun", "pagina.html"), ctx);
+
+  // Textos que usa el JavaScript (no aparecen en el HTML).
+  motor.uiClave("cerrar");
+  motor.uiClave("form.intro");
+  for (const key of Object.keys(ui).filter((x) => x.startsWith("val."))) for (const l of idiomas) motor.dict[l][key] = ui[key][l];
+
+  const config = {
+    contact: { whatsapp: k.whatsapp || "", phone: k.telefono || "", email: k.email || "" },
+    social: { instagram: k.instagram || "", facebook: k.facebook || "", tiktok: k.tiktok || "" },
+    map: { query: k.mapa },
+    languages: idiomas.map((l) => ({ code: l, label: IDIOMAS_INFO[l].label, short: IDIOMAS_INFO[l].short }))
+  };
+  const sprite = leer("public", "assets", "js", "demo.js").match(/var SPRITE = ('[\s\S]*?');\n/);
+  if (!sprite) throw new Error("no encuentro los iconos (SPRITE) en public/assets/js/demo.js");
+  const textos = idiomas.map((l) => `WPM.addStrings(${JSON.stringify(l)}, ${JSON.stringify(motor.dict[l])});`).join("\n");
+  const js = [
+    `window.WPM_CONFIG = ${JSON.stringify(config)};`,
+    leer("public", "assets", "js", "core.js"),
+    textos,
+    `window.PP_SPRITE = ${sprite[1]};`,
+    leer("plantillas", "_comun", "motor.js")
+  ].join("\n");
+  html = html.replace("/*__SCRIPTS__*/", () => js.replace(/<\/script/gi, "<\\/script"));
+
+  // ---------- escribir ----------
+  fs.mkdirSync(dirOut, { recursive: true });
+  fs.writeFileSync(path.join(dirOut, "index.html"), html);
+  fs.writeFileSync(path.join(dirOut, "og.jpg"), await og(fotos.get(ref(f.portada).archivo).buf));
+  const qr = qrSvg(url, d.nombre);
+  fs.writeFileSync(path.join(dirOut, "qr.svg"), qr);
+  fs.writeFileSync(path.join(dirOut, "qr.html"), paginaQr(d, url, qr, nicho.oferta === "lista" ? qrSvg(url + "#oferta", d.nombre) : null));
+
+  // ---------- informe ----------
+  if (!k.whatsapp) avisos.push("sin WhatsApp: no hay botón de WhatsApp ni formulario");
+  if (!k.email) avisos.push("sin email");
+  if (!d.horario) avisos.push("sin horario: la sección de horario no aparece");
+  if (!hayPrecios) avisos.push("sin precios en la oferta");
+  if (!d.textos.sobre_texto) avisos.push("sin texto 'sobre el negocio': sección quitada");
+  if (!galeria.length) avisos.push("sin galería");
+  if (d.reserva && !wa) avisos.push("reserva pedida pero sin WhatsApp: formulario quitado");
+  return {
+    url, dir: dirOut, avisos,
+    placeholders: placeholders(d),
+    fotos: [...fotos.values()].map((x) => ({ src: x.src, kb: Math.ceil(x.bytes / 1024) })),
+    bytesHtml: Buffer.byteLength(html)
+  };
+}
+
+function crearMotorConParciales(motor, parciales) {
+  // El motor ya tiene registro de claves; aquí solo añadimos los parciales sin perderlo.
+  return { render: (src, ctx) => motor.render(src.replace(/\{\{>\s*(\w+)\s*\}\}/g, (m, n) => { if (!(n in parciales)) throw new Error(`falta el parcial ${n}`); return parciales[n]; }), ctx) };
+}
+
+function fuentesUrl(fu) {
+  const fam = (n) => `family=${encodeURIComponent(n).replace(/%20/g, "+")}${UNA_SOLA_VARIANTE.includes(n) ? "" : ":wght@400;500;600;700"}`;
+  const lista = [...new Set([fu.titulos, fu.texto])].map(fam).join("&");
+  return `https://fonts.googleapis.com/css2?${lista}&display=swap`;
+}
+
+function qrSvg(texto, nombre) {
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(leer("public", "assets", "js", "qr.js"), sandbox);
+  return sandbox.module.exports.toSVG(texto, { dark: "#111111", light: "#ffffff", label: `QR ${esc(nombre)}` });
+}
+
+function paginaQr(d, url, qr, qrCarta) {
+  const tarjeta = (svg, titulo) => `<figure>${svg}<figcaption><b>${esc(titulo)}</b><span>${esc(url.replace(/^https:\/\//, ""))}${titulo.includes("Menu") ? "#oferta" : ""}</span></figcaption></figure>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QR · ${esc(d.nombre)}</title>
+<style>
+body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #111; background: #fff; display: grid; place-items: center; min-height: 100vh; }
+main { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; padding: 30px; }
+figure { margin: 0; width: min(320px, 80vw); text-align: center; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { display: grid; gap: 4px; margin-top: 10px; }
+figcaption span { font-size: 13px; color: #555; word-break: break-all; }
+p { text-align: center; font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<main>
+${tarjeta(qr, d.nombre)}
+${qrCarta ? tarjeta(qrCarta, "Menu · " + d.nombre) : ""}
+</main>
+<p>Propuesta de diseño de WebsProMakers · no es la web oficial</p>
+</body>
+</html>
+`;
+}
+
+// ---------- línea de comandos ----------
+const esCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (esCli) {
+  const slug = process.argv[2];
+  if (!slug) {
+    console.log("Uso: npm run demo <slug>\n  Lee negocios/<slug>/datos.json y crea public/propuestas/<slug>/\n  Campos de datos.json: negocios/LEEME.md");
+    process.exit(1);
+  }
+  try {
+    const r = await generar(slug);
+    console.log(`✓ Propuesta generada: ${path.relative(ROOT, r.dir)}/`);
+    console.log(`  Enlace (tras el push): ${r.url}`);
+    console.log(`  HTML: ${Math.round(r.bytesHtml / 1024)} KB · fotos: ${r.fotos.map((x) => `${x.src} ${x.kb} KB`).join(", ")}`);
+    if (r.placeholders.length) console.log("  Placeholders marcados:\n" + r.placeholders.map((p) => "    - " + p).join("\n"));
+    if (r.avisos.length) console.log("  Datos que faltan:\n" + r.avisos.map((a) => "    - " + a).join("\n"));
+  } catch (e) {
+    if (e instanceof ErrorDatos) {
+      console.log(`✗ No se ha generado ${slug}. Corrige negocios/${slug}/datos.json:\n` + e.errores.map((x) => "  - " + x).join("\n"));
+    } else console.log("✗ Error: " + (e.stack || e.message));
+    process.exitCode = 1;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "base": "public/demos/shop",
+  "oferta": "tarjetas",
+  "hero": "partido",
+  "formulario": "pedido",
+  "icono": "bag",
+  "fuentes": { "titulos": "DM Serif Display", "texto": "Inter" },
+  "ui": {
+    "nav.oferta": { "en": "Products", "ms": "Produk", "zh": "商品", "es": "Productos" },
+    "cta.oferta": { "en": "See the products", "ms": "Lihat produk", "zh": "查看商品", "es": "Ver productos" },
+    "reserva.titulo": { "en": "Ask or order", "ms": "Tanya atau pesan", "zh": "咨询或下单", "es": "Pregunta o encarga" },
+    "reserva.sub": { "en": "Tell the shop what you are looking for and it replies by WhatsApp.", "ms": "Beritahu kedai apa yang anda cari dan kedai akan membalas melalui WhatsApp.", "zh": "告诉店家您想找什么，店家会通过 WhatsApp 回复。", "es": "Dile a la tienda qué buscas y te responde por WhatsApp." },
+    "form.item": { "en": "Product", "ms": "Produk", "zh": "商品", "es": "Producto" },
+    "nav.reserva": { "en": "Order", "ms": "Pesan", "zh": "下单", "es": "Encargar" }
+  }
+}

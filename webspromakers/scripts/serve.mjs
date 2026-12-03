@@ -18,6 +18,7 @@ function parseHeaders() {
   for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
     if (!line.trim() || line.trim().startsWith("#")) continue;
     if (!/^\s/.test(line)) { cur = { pattern: line.trim(), headers: {} }; rules.push(cur); }
+    else if (cur && line.trim().startsWith("!")) cur.headers[line.trim().slice(1).trim()] = null; // "! Cabecera" = quitarla (como Cloudflare)
     else if (cur) { const i = line.indexOf(":"); cur.headers[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
   }
   return rules;
@@ -29,6 +30,7 @@ function headersFor(url) {
     const re = new RegExp("^" + r.pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
     if (re.test(url)) Object.assign(out, r.headers);
   }
+  for (const k of Object.keys(out)) if (out[k] === null) delete out[k];
   return out;
 }
 

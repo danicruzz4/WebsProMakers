@@ -1,0 +1,8 @@
+/* Restaurante — sacado de public/demos/restaurant: líneas finas, esquinas casi rectas, tipografía clásica. */
+:root { --r: 4px; }
+h1, h2, h3, h4 { font-weight: 600; }
+.btn { font-weight: 500; letter-spacing: .02em; }
+.m-text h4 { font-size: 23px; }
+.of-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 0 6px; margin-right: 12px; }
+.of-tabs button[aria-selected="true"] { background: none; color: var(--tx); border-color: var(--ac); }
+.of-tabs { border-bottom: 1px solid var(--line); }

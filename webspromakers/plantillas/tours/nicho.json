@@ -1,0 +1,16 @@
+{
+  "base": "public/demos/tours",
+  "oferta": "tarjetas",
+  "hero": "foto",
+  "formulario": "excursion",
+  "icono": "map",
+  "fuentes": { "titulos": "Archivo Black", "texto": "Archivo" },
+  "ui": {
+    "nav.oferta": { "en": "Tours", "ms": "Lawatan", "zh": "行程", "es": "Excursiones" },
+    "cta.oferta": { "en": "See the tours", "ms": "Lihat lawatan", "zh": "查看行程", "es": "Ver excursiones" },
+    "reserva.titulo": { "en": "Book a tour", "ms": "Tempah lawatan", "zh": "预订行程", "es": "Reserva una excursión" },
+    "reserva.sub": { "en": "Choose the tour and date and the team confirms it by WhatsApp.", "ms": "Pilih lawatan dan tarikh, dan pasukan akan mengesahkannya melalui WhatsApp.", "zh": "选择行程和日期，团队会通过 WhatsApp 确认。", "es": "Elige excursión y fecha y el equipo te la confirma por WhatsApp." },
+    "form.item": { "en": "Tour", "ms": "Lawatan", "zh": "行程", "es": "Excursión" },
+    "precio.unidad": { "en": "per person", "ms": "seorang", "zh": "每人", "es": "por persona" }
+  }
+}

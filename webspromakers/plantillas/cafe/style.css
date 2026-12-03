@@ -1,0 +1,14 @@
+/* Café — sacado de public/demos/cafe: bordes gruesos, sombras desplazadas, formas redondas. */
+:root { --r: 16px; }
+.btn { border: 2px solid var(--tx); box-shadow: 4px 4px 0 var(--tx); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tx); filter: none; }
+.btn--line { background: var(--bg); color: var(--tx); }
+.hero-pic { border: 2px solid var(--tx); box-shadow: 8px 8px 0 var(--tx); border-radius: 200px 200px 24px 24px; }
+.hero h1 em { font-weight: 500; }
+.of-tabs button { border: 2px solid var(--tx); color: var(--tx); border-radius: 14px; }
+.card, .book form, .map { border: 2px solid var(--tx); box-shadow: 4px 4px 0 var(--tx); }
+.m-photo { border: 2px solid var(--tx); }
+.strip { background: var(--tx); color: var(--bg); border: 0; }
+.strip ul { color: inherit; }
+.strip svg { color: var(--ac); }
+.gal .ph, .about-pics .ph { border: 2px solid var(--tx); border-radius: 16px; }

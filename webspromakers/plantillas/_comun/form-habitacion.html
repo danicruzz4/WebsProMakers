@@ -1,0 +1,4 @@
+<div class="d-field"><label for="f-in">{{ui "form.entrada"}}</label><input id="f-in" name="checkin" type="date" required></div>
+          <div class="d-field"><label for="f-out">{{ui "form.salida"}}</label><input id="f-out" name="checkout" type="date" required data-after="f-in"></div>
+          <div class="d-field"><label for="f-adults">{{ui "form.adultos"}}</label><select id="f-adults" name="adults" required><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="d-field"><label for="f-item">{{ui "form.item"}}</label><select id="f-item" name="item"><option value="" data-i18n="{{uik "form.elegir"}}">{{uit "form.elegir"}}</option>{{#each opciones}}{{{html}}}{{/each}}</select></div>

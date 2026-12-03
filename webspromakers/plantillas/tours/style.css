@@ -1,0 +1,8 @@
+/* Excursiones — sacado de public/demos/tours: titulares fuertes, tarjetas redondeadas, aire de aventura. */
+:root { --r: 14px; }
+h1, h2, h3, h4 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; }
+[data-lang="zh"] h1, [data-lang="zh"] h2, [data-lang="zh"] h3 { text-transform: none; }
+.btn { border-radius: 999px; font-weight: 700; }
+.card { border: 0; box-shadow: 0 20px 44px -30px rgba(0, 0, 0, .55); }
+.card-body h3 { font-size: 22px; }
+.card-price { font-size: 22px; }

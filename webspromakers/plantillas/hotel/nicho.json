@@ -1,0 +1,16 @@
+{
+  "base": "public/demos/hotel",
+  "oferta": "tarjetas",
+  "hero": "foto",
+  "formulario": "habitacion",
+  "icono": "bed",
+  "fuentes": { "titulos": "Playfair Display", "texto": "Inter" },
+  "ui": {
+    "nav.oferta": { "en": "Rooms", "ms": "Bilik", "zh": "客房", "es": "Habitaciones" },
+    "cta.oferta": { "en": "See the rooms", "ms": "Lihat bilik", "zh": "查看客房", "es": "Ver habitaciones" },
+    "reserva.titulo": { "en": "Check availability", "ms": "Semak kekosongan", "zh": "查询空房", "es": "Consulta disponibilidad" },
+    "reserva.sub": { "en": "Send your dates and the hotel replies by WhatsApp with availability and price.", "ms": "Hantar tarikh anda dan hotel akan membalas melalui WhatsApp dengan kekosongan dan harga.", "zh": "发送您的日期，酒店会通过 WhatsApp 回复空房和价格。", "es": "Envía tus fechas y el hotel te responde por WhatsApp con disponibilidad y precio." },
+    "form.item": { "en": "Room type", "ms": "Jenis bilik", "zh": "房型", "es": "Tipo de habitación" },
+    "precio.unidad": { "en": "per night", "ms": "semalam", "zh": "每晚", "es": "por noche" }
+  }
+}

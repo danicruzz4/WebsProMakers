@@ -1,0 +1,7 @@
+/* Hotel — sacado de public/demos/hotel: elegante, mucho aire, esquinas suaves. */
+:root { --r: 10px; }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.01em; }
+.btn { border-radius: 999px; font-weight: 500; }
+.kicker { letter-spacing: .24em; }
+.card { box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .45); }
+.card-body h3 { font-size: 26px; }
