@@ -1,0 +1,325 @@
+{
+ "nicho": "tours",
+ "nombre": "SAFF",
+ "zona": "Pantai Cenang",
+ "idiomas": [
+  "en",
+  "ms",
+  "zh"
+ ],
+ "colores": {
+  "fondo": "#f5fbfd",
+  "fondo2": "#e1f2f8",
+  "texto": "#0d2b3e",
+  "acento": "#c81f6f",
+  "acento2": "#0f74a6"
+ },
+ "logo": null,
+ "textos": {
+  "eslogan": {
+   "en": "SAFF Watersport · Pantai Cenang beach",
+   "ms": "Sukan air · Pantai Cenang",
+   "zh": "水上运动 · 珍南海滩"
+  },
+  "titulo": {
+   "en": "Jet skis, island tours <em>and parasailing</em>",
+   "ms": "Jet ski, lawatan pulau <em>dan paraseiling</em>",
+   "zh": "水上摩托、跳岛游<em>与滑翔伞</em>"
+  },
+  "intro": {
+   "en": "Ride a Sea-Doo jet ski off Pantai Cenang, join a guided jet ski tour of the islands or fly over the beach by parasail. Find us at kiosk no. 2 on the beach.",
+   "ms": "Tunggang jet ski Sea-Doo di Pantai Cenang, sertai lawatan pulau dengan jet ski berpandu atau terbang di atas pantai dengan paraseiling. Cari kami di kiosk no. 2 di pantai.",
+   "zh": "在珍南海滩骑 Sea-Doo 水上摩托，参加有向导的水上摩托跳岛游，或乘滑翔伞飞越海滩。我们在海滩 2 号摊位。"
+  },
+  "meta_descripcion": {
+   "en": "SAFF Watersport on Pantai Cenang beach: jet ski rides, guided jet ski island tours, parasailing, banana boat and more. Kiosk no. 2, open 9:00–18:00, closed Tuesday.",
+   "ms": "SAFF Watersport di Pantai Cenang: jet ski, lawatan pulau dengan jet ski berpandu, paraseiling, bot pisang dan banyak lagi. Kiosk no. 2, buka 9:00–18:00, tutup hari Selasa.",
+   "zh": "珍南海滩 SAFF Watersport：水上摩托、有向导的水上摩托跳岛游、滑翔伞、香蕉船等。2 号摊位，9:00–18:00 营业，周二休息。"
+  },
+  "sobre_titulo": {
+   "en": "Your water sports team on Cenang beach",
+   "ms": "Pasukan sukan air anda di Pantai Cenang",
+   "zh": "您在珍南海滩的水上运动团队"
+  },
+  "sobre_texto": {
+   "en": "SAFF Watersport runs jet skis and water activities from kiosk no. 2 on Pantai Cenang. Guests mention a friendly team, competitive prices and well-kept Sea-Doo jet skis, and families come back for the island tours.",
+   "ms": "SAFF Watersport menjalankan jet ski dan aktiviti air dari kiosk no. 2 di Pantai Cenang. Pelanggan memuji pasukan yang mesra, harga yang kompetitif dan jet ski Sea-Doo yang terjaga, dan keluarga suka lawatan pulaunya.",
+   "zh": "SAFF Watersport 在珍南海滩 2 号摊位经营水上摩托和各类水上活动。顾客称赞团队友好、价格实惠、Sea-Doo 水上摩托保养良好，家庭游客尤其喜欢跳岛游。"
+  },
+  "mensaje_whatsapp": {
+   "en": "Hi SAFF! I'd like to book a jet ski. Date: ... People: ...",
+   "ms": "Hai SAFF! Saya ingin tempah jet ski. Tarikh: ... Orang: ...",
+   "zh": "您好 SAFF！我想预订水上摩托。日期：... 人数：..."
+  }
+ },
+ "destacados": [
+  {
+   "icono": "clock",
+   "texto": {
+    "en": "9:00 – 18:00 · closed Tuesday",
+    "ms": "9:00 – 18:00 · tutup Selasa",
+    "zh": "9:00 – 18:00 · 周二休息"
+   }
+  },
+  {
+   "icono": "pin",
+   "texto": {
+    "en": "Kiosk no. 2, Pantai Cenang beach",
+    "ms": "Kiosk no. 2, Pantai Cenang",
+    "zh": "珍南海滩 2 号摊位"
+   }
+  },
+  {
+   "icono": "shield",
+   "texto": {
+    "en": "Briefing before you ride",
+    "ms": "Taklimat sebelum menunggang",
+    "zh": "出发前有安全讲解"
+   }
+  },
+  {
+   "icono": "users",
+   "texto": {
+    "en": "Families and groups welcome",
+    "ms": "Keluarga dan kumpulan dialu-alukan",
+    "zh": "欢迎家庭和团体"
+   }
+  }
+ ],
+ "puntos": [
+  {
+   "en": "Sea-Doo jet skis",
+   "ms": "Jet ski Sea-Doo",
+   "zh": "Sea-Doo 水上摩托"
+  },
+  {
+   "en": "Guided island tours by jet ski",
+   "ms": "Lawatan pulau berpandu dengan jet ski",
+   "zh": "有向导的水上摩托跳岛游"
+  },
+  {
+   "en": "Book your slot on WhatsApp",
+   "ms": "Tempah slot anda melalui WhatsApp",
+   "zh": "通过 WhatsApp 预订时段"
+  }
+ ],
+ "oferta": {
+  "titulo": {
+   "en": "Rides & tours",
+   "ms": "Aktiviti & lawatan",
+   "zh": "项目与行程"
+  },
+  "subtitulo": {
+   "en": "Ask on WhatsApp for today's prices and free slots.",
+   "ms": "Tanya harga dan slot kosong hari ini melalui WhatsApp.",
+   "zh": "通过 WhatsApp 询问当天价格和空档。"
+  },
+  "nota": {
+   "en": "Activities and tour routes from SAFF's board on the beach. Prices change with the season: ask us.",
+   "ms": "Aktiviti dan laluan lawatan dari papan SAFF di pantai. Harga berubah mengikut musim: tanya kami.",
+   "zh": "项目和路线取自 SAFF 海滩上的展示牌。价格随季节变化，请咨询。"
+  },
+  "categorias": [
+   {
+    "nombre": {
+     "en": "Jet ski",
+     "ms": "Jet ski",
+     "zh": "水上摩托"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Jet ski ride",
+       "ms": "Tunggangan jet ski",
+       "zh": "水上摩托骑行"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/grass-cs/AABkmLe1eooasxpfKt7YLozyzXY8Wlwq1Vzb5eHiyIefVvTo_v9KFwpCMfFiZ7OI9n2cRJIXuRNMj2_wFLbSEGzPykHbGgwOd88w1Y2LsrXdyr5TghEKfCg1n1hlf7jhZ0taI7UiEkPH=w1600",
+      "etiquetas": [
+       "pop"
+      ],
+      "detalles": [
+       {
+        "en": "30 minutes",
+        "ms": "30 minit",
+        "zh": "30 分钟"
+       }
+      ],
+      "descripcion": {
+       "en": "Ride a Sea-Doo along Pantai Cenang.",
+       "ms": "Tunggang Sea-Doo di sepanjang Pantai Cenang.",
+       "zh": "沿珍南海滩骑 Sea-Doo。"
+      }
+     },
+     {
+      "nombre": {
+       "en": "Jet ski tour · 3 islands",
+       "ms": "Lawatan jet ski · 3 pulau",
+       "zh": "水上摩托游 · 3 岛"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/grass-cs/AABkmLffgVtPQmq1tm0_aG6FJQbHuc2unPfGz2tN4LNgvS1Y7LGrNSig4Kap5uX89qsVYkYnFKVUzDVoykJJCi2QtyK0yzQg-M8vYhrqZ4e1vtThgsVJUykOKT0Sh68WJEhed1E2GHq2hw=w1600",
+      "detalles": [
+       {
+        "en": "3 hours",
+        "ms": "3 jam",
+        "zh": "3 小时"
+       }
+      ],
+      "descripcion": {
+       "en": "Guided island hopping: Dayang Bunting (freshwater lake), Singa Besar (eagle watching) and Beras Basah (swimming).",
+       "ms": "Lawatan pulau berpandu: Dayang Bunting (tasik air tawar), Singa Besar (melihat helang) dan Beras Basah (berenang).",
+       "zh": "向导带队跳岛：孕妇岛（淡水湖）、新加巴沙岛（观鹰）和米粒岛（游泳）。"
+      }
+     },
+     {
+      "nombre": {
+       "en": "Jet ski tour · 8 islands",
+       "ms": "Lawatan jet ski · 8 pulau",
+       "zh": "水上摩托游 · 8 岛"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QtTB4fUG445iSPoApJz08Irf4msxFJExJe4Ozk0YfeVIGF2f-wx82s3gjHGZ4weirGt6skfjx6sJlO1lkMZF3wJpiJOMSgRvK3nJmkZWxyBpJRwZSVZ-2kxnHDMlH8nhu2_HQ7=w1600",
+      "detalles": [
+       {
+        "en": "4 hours",
+        "ms": "4 jam",
+        "zh": "4 小时"
+       }
+      ],
+      "descripcion": {
+       "en": "See 8 islands and stop at 4, including Dayang Bunting lake, Singa Besar, Beras Basah and Intan Island for snorkelling.",
+       "ms": "Lihat 8 pulau dan singgah di 4, termasuk Tasik Dayang Bunting, Singa Besar, Beras Basah dan Pulau Intan untuk snorkeling.",
+       "zh": "游览 8 座岛屿并在其中 4 座停靠，包括孕妇岛湖、新加巴沙岛、米粒岛和英丹岛浮潜。"
+      }
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "On the beach",
+     "ms": "Di pantai",
+     "zh": "海滩项目"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Parasailing",
+       "ms": "Paraseiling",
+       "zh": "滑翔伞"
+      },
+      "precio": null,
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qb3nuWK71py4JAJpXjV7qv3qEh0fXxsmMSXBYEdC94rUsnfORXp5oaiScMUc8uDzGqdIjHW9VL9vUeTDpzVJ-jvqMbk7Te5NE5Vna2kaawSxpmuZvyE_g2N2zlnGDuBxuglKAT=w1600",
+      "etiquetas": [
+       "pop"
+      ],
+      "descripcion": {
+       "en": "Fly over Pantai Cenang, launched from the boat.",
+       "ms": "Terbang di atas Pantai Cenang, dilancarkan dari bot.",
+       "zh": "从船上起飞，飞越珍南海滩。"
+      }
+     },
+     {
+      "nombre": {
+       "en": "Banana boat",
+       "ms": "Bot pisang",
+       "zh": "香蕉船"
+      },
+      "precio": null
+     },
+     {
+      "nombre": {
+       "en": "Sofa or donut boat",
+       "ms": "Bot sofa atau donat",
+       "zh": "沙发船或甜甜圈船"
+      },
+      "precio": null
+     },
+     {
+      "nombre": {
+       "en": "Wakeboard & waterski",
+       "ms": "Wakeboard & ski air",
+       "zh": "尾波板与滑水"
+      },
+      "precio": null
+     },
+     {
+      "nombre": {
+       "en": "Snorkelling trip",
+       "ms": "Snorkeling",
+       "zh": "浮潜"
+      },
+      "precio": null
+     },
+     {
+      "nombre": {
+       "en": "Island hopping by boat",
+       "ms": "Lawatan pulau dengan bot",
+       "zh": "乘船跳岛游"
+      },
+      "precio": null
+     },
+     {
+      "nombre": {
+       "en": "Private mangrove boat",
+       "ms": "Bot bakau persendirian",
+       "zh": "私人红树林船"
+      },
+      "precio": null
+     }
+    ]
+   }
+  ]
+ },
+ "fotos": {
+  "portada": "https://lh3.googleusercontent.com/grass-cs/AABkmLffgVtPQmq1tm0_aG6FJQbHuc2unPfGz2tN4LNgvS1Y7LGrNSig4Kap5uX89qsVYkYnFKVUzDVoykJJCi2QtyK0yzQg-M8vYhrqZ4e1vtThgsVJUykOKT0Sh68WJEhed1E2GHq2hw=w1600",
+  "sobre": [
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S3iyN5hi6IGntqzXAszQNgUfs_ian8XEb-pFs7l7gm0cZC3t3hBPDB1UdPit7SMHTxjjVGUH59w1zXWLXlY--kq4RKhRfY7zXbt61dORisFQzRqggXrWqYCyusReQB3-SfKUZ5KQ=w1600",
+   "https://lh3.googleusercontent.com/grass-cs/AABkmLe1eooasxpfKt7YLozyzXY8Wlwq1Vzb5eHiyIefVvTo_v9KFwpCMfFiZ7OI9n2cRJIXuRNMj2_wFLbSEGzPykHbGgwOd88w1Y2LsrXdyr5TghEKfCg1n1hlf7jhZ0taI7UiEkPH=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qb3nuWK71py4JAJpXjV7qv3qEh0fXxsmMSXBYEdC94rUsnfORXp5oaiScMUc8uDzGqdIjHW9VL9vUeTDpzVJ-jvqMbk7Te5NE5Vna2kaawSxpmuZvyE_g2N2zlnGDuBxuglKAT=w1600"
+  ],
+  "galeria": [
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QtTB4fUG445iSPoApJz08Irf4msxFJExJe4Ozk0YfeVIGF2f-wx82s3gjHGZ4weirGt6skfjx6sJlO1lkMZF3wJpiJOMSgRvK3nJmkZWxyBpJRwZSVZ-2kxnHDMlH8nhu2_HQ7=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9REZZvBJ6ExL5cOI0aT_HXKg5nRj9FyFWSz6k6qUUboi2hWxDKUKKmBgIfYwjaUn4JW-vKnHs83DzdfgguQDeHgnDcEpxsre_hGGw2uOv4gfMKOQowJr6cDFUOfmM_l_EgmwyyE=w1600",
+   "https://lh3.googleusercontent.com/grass-cs/AABkmLdtDeGpZVl4r47wzTOuqzPiT0d9DY9tEDa5lqpUzTIRGgXjFVq6vLzi0mVuhVlPGyO9a23P3us6nA_grGU2-Dh65OyHk-rNnGAHlluadrondQCyJBhroxcAjJ68yPEdG4cxUxUjzw=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q97P2LhdnUV1Y9T86i2JxNPUufj5shKZ0ijQdxF__EKeQQVx8Uhs5uf43TW3KSRt40NiDpyk8jSQo8Ws5nkT1gANj7B7nEBTd3zC4M2s-gwplk7ghuCyWJ9posK0HqbNfyZZ7dWg=w1600",
+   "https://lh3.googleusercontent.com/grass-cs/AABkmLd2LYn04zslkwtCb_7ci-apXqVFYz8YnOwMDaTc5UWvisao2uxJ1Udfezj8lW12SONqkRl_BMbXzR16-l2QEAkeumClfkZWcJz1oEjWwiq_WrnASTefnseQcN4SzqvFL51GYIJw=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RhOyWIVCSK6LLSsA0_Uw-YI_QpEbtM6DTFr1rMC6SV5lk9GQULeVQh0T3sV0BdkLzO08_bitC7mRQFTlFFBT1VjBEBwg2u2_iSOEAifpXrsf96dGbCuak4pVAn1vS0lnh2gIMK=w1600"
+  ],
+  "reserva": "https://lh3.googleusercontent.com/grass-cs/AABkmLdtDeGpZVl4r47wzTOuqzPiT0d9DY9tEDa5lqpUzTIRGgXjFVq6vLzi0mVuhVlPGyO9a23P3us6nA_grGU2-Dh65OyHk-rNnGAHlluadrondQCyJBhroxcAjJ68yPEdG4cxUxUjzw=w1600"
+ },
+ "horario": [
+  {
+   "dias": {
+    "en": "Wed – Mon",
+    "ms": "Rabu – Isnin",
+    "zh": "周三至周一"
+   },
+   "horas": "9:00 – 18:00"
+  },
+  {
+   "dias": {
+    "en": "Tuesday",
+    "ms": "Selasa",
+    "zh": "周二"
+   },
+   "horas": {
+    "en": "Closed",
+    "ms": "Tutup",
+    "zh": "休息"
+   }
+  }
+ ],
+ "contacto": {
+  "direccion": "Kiosk MPLBP no. 2, Pantai Cenang, Jalan Temoyong, 07000 Langkawi, Kedah",
+  "mapa": "SAFF Watersports, Pantai Cenang, Langkawi",
+  "telefono": "+60 12-542 9143",
+  "whatsapp": "60197692553",
+  "email": null,
+  "instagram": null,
+  "facebook": "https://m.facebook.com/Saff-Watersport-1571725646398164/",
+  "tiktok": null
+ },
+ "reserva": true,
+ "notas_internas": "Google Maps 03/12/2026: 4,1 (62 reseñas, 10 de 1 estrella: no se muestra), horario, teléfono 012-542 9143, kiosk no. 2. WhatsApp 019-769 2553 (wasap.my en su Facebook, según la lista de campaña). Actividades y rutas de tours: cartel de la playa en foto sin fecha; precios del cartel (jet ski 30 min RM 180, paquete B RM 550, C RM 650) no se usan porque GetYourGuide vende hoy la moto 30 min a 280 MYR. Reseñas: Sara Alharbi (jet ski, sofa boat, parasailing; precios competitivos), Mouna Toumi (Sea-Doo, tour familiar). Fotos de la ficha de Google Maps: pedir permiso antes de la web definitiva."
+}
