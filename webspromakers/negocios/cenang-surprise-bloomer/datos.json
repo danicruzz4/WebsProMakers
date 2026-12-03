@@ -1,0 +1,576 @@
+{
+ "nicho": "cafe",
+ "nombre": "Surprise Bloomer",
+ "zona": "Pantai Cenang",
+ "idiomas": [
+  "en",
+  "ms",
+  "zh"
+ ],
+ "colores": {
+  "fondo": "#fbf7f1",
+  "fondo2": "#f1e6d8",
+  "texto": "#221d19",
+  "acento": "#9e4f24",
+  "acento2": "#2b2622"
+ },
+ "logo": null,
+ "textos": {
+  "eslogan": {
+   "en": "Cheesecakes, smoothies & coffee · Cenang",
+   "ms": "Kek keju, smoothie & kopi · Cenang",
+   "zh": "芝士蛋糕、奶昔与咖啡 · 珍南"
+  },
+  "titulo": {
+   "en": "Homemade cheesecakes <em>and good coffee</em> on Pantai Cenang",
+   "ms": "Kek keju buatan sendiri <em>dan kopi sedap</em> di Pantai Cenang",
+   "zh": "珍南海滩的<em>自制芝士蛋糕与好咖啡</em>"
+  },
+  "intro": {
+   "en": "Burnt cheesecake from RM 10 a slice, croissants and cinnamon rolls in the morning, smoothies and speciality coffee until late. Eat in, take away or order a whole cake.",
+   "ms": "Kek keju bakar dari RM 10 sepotong, croissant dan roti kayu manis pada waktu pagi, smoothie dan kopi istimewa sehingga lewat malam. Makan di sini, bungkus atau tempah kek penuh.",
+   "zh": "焦香芝士蛋糕每块 RM 10 起，早上有可颂和肉桂卷，奶昔和特调咖啡供应到深夜。可堂食、外带或订整个蛋糕。"
+  },
+  "meta_descripcion": {
+   "en": "Surprise Bloomer Chenang: homemade cheesecakes, croissants, smoothies and coffee on Jalan Pantai Chenang. 4.9 on Google from 213 reviews. Whole cheesecakes to order.",
+   "ms": "Surprise Bloomer Chenang: kek keju buatan sendiri, croissant, smoothie dan kopi di Jalan Pantai Chenang. 4.9 di Google daripada 213 ulasan. Kek keju penuh boleh ditempah.",
+   "zh": "珍南 Surprise Bloomer：自制芝士蛋糕、可颂、奶昔和咖啡，位于 Jalan Pantai Chenang。Google 213 条评价 4.9 分。可预订整个芝士蛋糕。"
+  },
+  "sobre_titulo": {
+   "en": "Small café, big cheesecakes",
+   "ms": "Kafe kecil, kek keju yang hebat",
+   "zh": "小咖啡馆，大芝士蛋糕"
+  },
+  "sobre_texto": {
+   "en": "Surprise Bloomer is a small café on Jalan Pantai Chenang. The cheesecake comes up in 53 Google reviews, followed by the barista and the cinnamon roll. Guests also order whole cakes for birthdays, ready to pick up.",
+   "ms": "Surprise Bloomer ialah kafe kecil di Jalan Pantai Chenang. Kek keju disebut dalam 53 ulasan Google, diikuti barista dan roti kayu manis. Pelanggan juga menempah kek penuh untuk hari jadi, sedia untuk diambil.",
+   "zh": "Surprise Bloomer 是 Jalan Pantai Chenang 上的一家小咖啡馆。53 条 Google 评价提到芝士蛋糕，其次是咖啡师和肉桂卷。也有客人预订整个蛋糕庆祝生日，到店自取。"
+  }
+ },
+ "destacados": [
+  {
+   "icono": "clock",
+   "texto": {
+    "en": "9:00 – 12:00 and 18:00 – 23:30 · closed Monday",
+    "ms": "9:00 – 12:00 dan 18:00 – 23:30 · tutup Isnin",
+    "zh": "9:00 – 12:00 及 18:00 – 23:30 · 周一休息"
+   }
+  },
+  {
+   "icono": "coffee",
+   "texto": {
+    "en": "Breakfast combo: croissant + coffee, RM 16",
+    "ms": "Kombo sarapan: croissant + kopi, RM 16",
+    "zh": "早餐套餐：可颂 + 咖啡，RM 16"
+   }
+  },
+  {
+   "icono": "bag",
+   "texto": {
+    "en": "Eat in, take away or delivery",
+    "ms": "Makan di sini, bungkus atau penghantaran",
+    "zh": "堂食、外带或外送"
+   }
+  },
+  {
+   "icono": "pin",
+   "texto": {
+    "en": "Jalan Pantai Chenang",
+    "ms": "Jalan Pantai Chenang",
+    "zh": "Jalan Pantai Chenang"
+   }
+  }
+ ],
+ "puntos": [
+  {
+   "en": "Cheesecake by the slice or whole, 1.2 kg",
+   "ms": "Kek keju sepotong atau penuh, 1.2 kg",
+   "zh": "芝士蛋糕可单块或整个（1.2 公斤）"
+  },
+  {
+   "en": "Croissants and cinnamon rolls every morning",
+   "ms": "Croissant dan roti kayu manis setiap pagi",
+   "zh": "每天早上有可颂和肉桂卷"
+  },
+  {
+   "en": "Smoothies and iced teas from RM 8",
+   "ms": "Smoothie dan teh ais dari RM 8",
+   "zh": "奶昔和冰茶 RM 8 起"
+  }
+ ],
+ "valoracion": {
+  "nota": 4.9,
+  "resenas": 213
+ },
+ "oferta": {
+  "titulo": {
+   "en": "Menu",
+   "ms": "Menu",
+   "zh": "菜单"
+  },
+  "subtitulo": {
+   "en": "Prices in RM, from the café's menu on Google Maps.",
+   "ms": "Harga dalam RM, dari menu kafe di Google Maps.",
+   "zh": "价格单位为 RM，取自咖啡馆在 Google 地图上的菜单。"
+  },
+  "nota": {
+   "en": "Add vanilla, caramel or hazelnut to any coffee for RM 2. Prices to be confirmed with the café.",
+   "ms": "Tambah vanila, karamel atau hazelnut pada mana-mana kopi dengan RM 2. Harga untuk disahkan dengan kafe.",
+   "zh": "任意咖啡可加香草、焦糖或榛子风味，RM 2。价格以店家确认为准。"
+  },
+  "categorias": [
+   {
+    "nombre": {
+     "en": "Cheesecake slices",
+     "ms": "Kek keju sepotong",
+     "zh": "芝士蛋糕（单块）"
+    },
+    "items": [
+     {
+      "nombre": "Burnt Cheesecake",
+      "precio": "10",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q9jRghtd_sefZRQYJUNgZJx4XqIPQjlkh2jfum3xKK0shJn0tE54q0v0EVCDwADGWmBBDKTNSeLW9jtLduEhd_vhalYw216IH6tYtx_BND9hXXYbDPo3m0RqWONSirpDwuRu4qBMnec2pe=w1600",
+      "etiquetas": [
+       "pop"
+      ]
+     },
+     {
+      "nombre": "Tiramisu Burnt Cheesecake",
+      "precio": "14"
+     },
+     {
+      "nombre": "Pistachio",
+      "precio": "14"
+     },
+     {
+      "nombre": "Biscoff",
+      "precio": "12",
+      "foto": "https://lh3.googleusercontent.com/grass-cs/AABkmLeMVWQw5SK0UKotkdYzw-sDWzJ_oT6dmGnHaaor-eNJ5hGuVfFQLi22mRT9jh_lP3u80PcG1SuvuyMtMIVU5G9Ob2x0Xhq3hEIaIhpWwszLCMgwvu74Vo0VEtlAqgCqtvsEoigiQNw8nINM=w1600"
+     },
+     {
+      "nombre": "Oreo",
+      "precio": "12",
+      "foto": "https://lh3.googleusercontent.com/grass-cs/AABkmLd1VJ2EBJ_wzz_YCJe746YG4QnWVTOfFhLDlwWRbjgLQk2DtRieNQIDv6YV9KdO0J-psLI-kEyQHPfKgVODVP_4FFTe6WtE49u1bEe86sO5mCzvlpDWo-opneghkOITcnXCheFN=w1600"
+     },
+     {
+      "nombre": "Blueberry",
+      "precio": "12",
+      "foto": "https://lh3.googleusercontent.com/grass-cs/AABkmLdPQikGBVDu2oJ3i-OmbSg6WU73ql8ulbmbE9xPfTZBtSo9EqdHqmBVf0bZlyHFX5VySc7fMyMP2cTHlkcVc219XwK2dxCv0kdKZTgNMZ_Y0L4JMrcVy8bNK2vVVLDQucgonk6SaIkkirw=w1600"
+     },
+     {
+      "nombre": "Pandan",
+      "precio": "12",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SWbBszYaKa036LQddhTbIh8YGcdbnwoZ5BTN7er94zqNslli-S9z2wqIn6zcLJOn8I8YxRbkg9yNPrLcpbl9xK7FVbxjVy8u6iddD3i2uv9gUtQxHAAxlo5EHYJn21olFuQjvD54_VcamK=w1600"
+     },
+     {
+      "nombre": "Mango",
+      "precio": "12"
+     },
+     {
+      "nombre": "Strawberry",
+      "precio": "12"
+     },
+     {
+      "nombre": "Chocolate",
+      "precio": "12"
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Whole cheesecakes",
+     "ms": "Kek keju penuh",
+     "zh": "整个芝士蛋糕"
+    },
+    "items": [
+     {
+      "nombre": "Burnt Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ]
+     },
+     {
+      "nombre": "Tiramisu Cheesecake",
+      "precio": "130",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Classic Italian taste with a creamy twist.",
+       "ms": "Rasa klasik Itali dengan sentuhan berkrim.",
+       "zh": "经典意式风味，口感绵密。"
+      }
+     },
+     {
+      "nombre": "Chocolate Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Rich, velvety and indulgent.",
+       "ms": "Kaya, lembut dan memanjakan.",
+       "zh": "浓郁丝滑。"
+      }
+     },
+     {
+      "nombre": "Biscoff Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Caramel and cookies.",
+       "ms": "Karamel dan biskut.",
+       "zh": "焦糖与饼干。"
+      }
+     },
+     {
+      "nombre": "Blueberry Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Fruity and fresh.",
+       "ms": "Rasa buah yang segar.",
+       "zh": "果香清新。"
+      }
+     },
+     {
+      "nombre": "Strawberry Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Naturally sweet and refreshing.",
+       "ms": "Manis semula jadi dan menyegarkan.",
+       "zh": "天然清甜。"
+      }
+     },
+     {
+      "nombre": "Cookies & Cream Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "For cookie lovers.",
+       "ms": "Untuk peminat biskut.",
+       "zh": "饼干爱好者之选。"
+      }
+     },
+     {
+      "nombre": "Pistachio Cheesecake",
+      "precio": "130",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Nutty and creamy.",
+       "ms": "Rasa kacang dan berkrim.",
+       "zh": "坚果香浓，口感绵密。"
+      }
+     },
+     {
+      "nombre": "Salted Caramel Macadamia Cheesecake",
+      "precio": "130",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Sweet, salty and balanced.",
+       "ms": "Manis, masin dan seimbang.",
+       "zh": "甜咸平衡。"
+      }
+     },
+     {
+      "nombre": "Mango Cheesecake",
+      "precio": "100",
+      "detalles": [
+       {
+        "en": "1.2 kg",
+        "ms": "1.2 kg",
+        "zh": "1.2 公斤"
+       }
+      ],
+      "descripcion": {
+       "en": "Tropical and smooth.",
+       "ms": "Tropika dan lembut.",
+       "zh": "热带风味，口感顺滑。"
+      }
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Breakfast & pastries",
+     "ms": "Sarapan & pastri",
+     "zh": "早餐与酥点"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Breakfast combo: croissant + coffee",
+       "ms": "Kombo sarapan: croissant + kopi",
+       "zh": "早餐套餐：可颂 + 咖啡"
+      },
+      "precio": "16",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QS20uSnKrDH7PNePdEr7yNOMYco66Gh4j_c0Mbh30wAIHtPjUT9n5CO2H7joYMJClengnplosy0MGoeWgbf3g8_fsbJMMfGRrr0MRkt3BFvpnpJvTtZUsU1ZV7z8mGSux50S9dESc0IbH1=w1600",
+      "etiquetas": [
+       "pop"
+      ],
+      "detalles": [
+       {
+        "en": "9:00 – 12:00",
+        "ms": "9:00 – 12:00",
+        "zh": "9:00 – 12:00"
+       }
+      ]
+     },
+     {
+      "nombre": "Plain Croissant",
+      "precio": "10",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qdj0m04eGKZ-OKsk5bugLwqq_-q4481ORPWl8xOcNeCPluEXnx_tJf2E9IpDbj7fZzVfJdgKQrsIW3NXkNNBNcu8d1ZtyYE8bbpqJQzSsdDUMLUcHBOB0d2nNR9zS9MKECKj70TzdJFahr=w1600"
+     },
+     {
+      "nombre": "Chocolate Croissant",
+      "precio": "14"
+     },
+     {
+      "nombre": "Almond Croissant",
+      "precio": "14"
+     },
+     {
+      "nombre": "Cinnamon Roll",
+      "precio": "12",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SUAsoZQELnt7MpggDrwZErD3__oxq955HEqrZsGE4ZmdBjpbd0E6Y5cC4o19e-VENygonvYvxQa66qxgrVgLpixbDREi-SGv3z-p71c0xYgDkF2tRyAshm_wZjfKW-LhtPkBDD8kQsQStC=w1600",
+      "etiquetas": [
+       "pop"
+      ]
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Coffee & tea",
+     "ms": "Kopi & teh",
+     "zh": "咖啡与茶"
+    },
+    "items": [
+     {
+      "nombre": "Spanish Latte",
+      "precio": "14",
+      "foto": "https://lh3.googleusercontent.com/grass-cs/AABkmLdyTblTJ5hYaYH909DC8ZQ_NvaWaWUUCoO7pimoJhYlFh_RY8ErwU3NFqqLMbF_ExP5ez-O3pxjCMGhYZWdkwgGCjgPiQ6AtKhM8Hv5XcpbIITSXwG7amz5g5wtbC1YajWCx9p4PZ1bfe0=w1600",
+      "etiquetas": [
+       "pop"
+      ]
+     },
+     {
+      "nombre": "Latte Gula Melaka",
+      "precio": "14"
+     },
+     {
+      "nombre": "Tiramisu Cappuccino",
+      "precio": "14"
+     },
+     {
+      "nombre": "Latte Strawberry",
+      "precio": "14"
+     },
+     {
+      "nombre": "Vanilla Cooler",
+      "precio": "14"
+     },
+     {
+      "nombre": "Coffee Berry Blast",
+      "precio": "14"
+     },
+     {
+      "nombre": "Cool Caramel",
+      "precio": "14"
+     },
+     {
+      "nombre": "Espresso",
+      "precio": "9"
+     },
+     {
+      "nombre": "Americano",
+      "precio": "10"
+     },
+     {
+      "nombre": "Latte",
+      "precio": "11"
+     },
+     {
+      "nombre": "Cappuccino",
+      "precio": "11"
+     },
+     {
+      "nombre": "Mocha",
+      "precio": "12"
+     },
+     {
+      "nombre": "Hot Chocolate",
+      "precio": "11"
+     },
+     {
+      "nombre": {
+       "en": "Black or green tea",
+       "ms": "Teh hitam atau hijau",
+       "zh": "红茶或绿茶"
+      },
+      "precio": "7"
+     }
+    ]
+   },
+   {
+    "nombre": {
+     "en": "Smoothies & iced tea",
+     "ms": "Smoothie & teh ais",
+     "zh": "奶昔与冰茶"
+    },
+    "items": [
+     {
+      "nombre": {
+       "en": "Smoothie",
+       "ms": "Smoothie",
+       "zh": "奶昔"
+      },
+      "precio": "12",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9DqWatFXRZPrr_ACT4zCk_T4_-mkF1pr86umHnRzFh15WuXqcGIHBFsnIklvp9ndPQYB8vNTNapn-QOUGp_S36ouDrLGO2tEDCIB3nt2xYQppQgVEchpZB0jC8DSJ3LAjoki8icBsLb8=w1600",
+      "detalles": [
+       {
+        "en": "Strawberry, blueberry, mixed berry, mango, pineapple, peach, banana or orange",
+        "ms": "Strawberi, blueberi, beri campur, mangga, nanas, pic, pisang atau oren",
+        "zh": "草莓、蓝莓、混合莓、芒果、菠萝、桃子、香蕉或橙子"
+       }
+      ]
+     },
+     {
+      "nombre": {
+       "en": "Strawberry or banana chocolate",
+       "ms": "Coklat strawberi atau pisang",
+       "zh": "草莓或香蕉巧克力"
+      },
+      "precio": "14"
+     },
+     {
+      "nombre": {
+       "en": "Iced black tea",
+       "ms": "Teh hitam ais",
+       "zh": "冰红茶"
+      },
+      "precio": "8"
+     },
+     {
+      "nombre": {
+       "en": "Flavoured iced tea",
+       "ms": "Teh ais berperisa",
+       "zh": "风味冰茶"
+      },
+      "precio": "10",
+      "foto": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S9ct_fZCpIaAlJI7aCwiXPZK-QnC2_2P2KXLCt0JaxL9bVg90hcKQPfvhLA34gLZ1_i31jbI0WldwQ0LRMK3MmprMgbbgBub9CMJjgeQKp9DZBptkS52QCd_61fZdgZ2o-GkhgLQZRcC74=w1600",
+      "detalles": [
+       {
+        "en": "Lychee, lemon, ginger, lemongrass, peach, strawberry, mango or orange",
+        "ms": "Laici, lemon, halia, serai, pic, strawberi, mangga atau oren",
+        "zh": "荔枝、柠檬、姜、香茅、桃子、草莓、芒果或橙子"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fotos": {
+  "portada": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sj5lyrHtz5_rGGwUqvicQ0J-ccNRzi3wk7LN0wovMeP5V-vb_T0rawUln4E9W_DyjylZArNtomNOD3LanKulGPPlP03SFHpc0UtB1Qvmgg0pp6-YjJp5jRaSPEGhuRC0OE9oWiG73H3i7n=w1600",
+  "sobre": [
+   "https://lh3.googleusercontent.com/grass-cs/AABkmLeNP6MpdZofuKQcrIijlfmLxMyBL2hBbxdxxvKxgAZrjkjhk6cp2xnb9VLMxHezCXhV4DKowx45Vp_TmFlGuClXk-hPlHrrsMKuumf-FAmwUmuTuw1C66zKt3y1hktjgN7PYbs8QQgAVpU=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S-HFR5NbfccvBLXMkfAWxfL__f3onBHMzfab0VQQt7N7ACrFC3LJ_meISbdcInzwmlYgvzRYH-r1NYMja6mGdtZ3xzgsycQnH3UhCdTy-k9TK62xu2BjyjaBXDCbu8zV0NBJcIpEZNKQM=w1600",
+   "https://lh3.googleusercontent.com/grass-cs/AABkmLe35b9MoWbJee1FWiyAQTew19QuSYxxCnVkgx0wpwBruV6qIsSb1hq-UlzmEJ1afw2g_DyWSmJRGTG9flTbfP8u5L-hv01TmAgEZIJWi6Ax0fQTiOnotf24qn5VM6KWCCQ-aqNRpsrHIR_T=w1600"
+  ],
+  "galeria": [
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RqSPZzKpp6zBOqSdTBx9E8I6kHQpXNKwTUQFnPDanT_V9-2CeYj6fS66j363oFhDlUbhduPBusFGhsQWi0eEC1Ylf3Iovqev66S2_2jHBsYXhSS_toZL2-scyEngA33SVHTAhJ3cEFdxw=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RpOdLEBzTcnreJQUIdhcrFG2Qga3dfECki3Eqj1hVDauCmJqYj0tkDwhn01lAxcL6Ri2w2W7gKihyAe4REupqEqHkPy5KEHjnLSPqb-f8xqFXxXOVDOyLgPz2wY7dKI7UW-9QtwayZXV0=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWaa9T9DMVMbbQXkizpRrcykk7ncn3fJC7IkRp2NiueknvOab4ayqDtbPEztnUd5zSpr43LSGZP3XXh7LqUFyyFCgUogx7crV_35fkYGwKEQI3Y6J0yxtpONItkqoPEhH6xLKXFw=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Siag4gUysIZI9U8z4XUoB4S78iWnQst53NuAeClEec7cGQeffwNIJ5qvSW2ZWrILZCA40zHowHZyPAvcvI19ex_iXMvW1sEUDwZC2vahuTcxCH81HPtF0OJXn55rWVZAZcvBwBnQtwMn4=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SsJ-Xx4joSJxw7Ynb0CCOM3frBSjJb1vDrzgeVVT44bWm2gc_R8rewlll2dhkAdG7VSKTOQy1MLgmr9jsafljSfgBzSaKYL4VBW8IR4notR2JpcWSz6FocgkkECqvUn-edOvcqN8QUS1I=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ToCT1Kn3Nmoy6DUTTtmOU-ISem390_xIm1UkVnN8453fi_JlkocwlaGyMV1EBkoTYTXzBtaIDJBzCiYG71fAxdfHgKMpqcgBVEH-s6jdwiN17kebkkEyu3r_MOqYf0K_pnymToh0Hh5WSd=w1600",
+   "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sx0EjU_5mIlElklV5_XZciPFmrc93WohcTQlaRV8XoNKYNXBrUvZZ78Rd5sHnEf9ETLVS4vTZehAqUny0VOo5xC4CGXcc6XmyjRqqhlorAcSUiZY5RzVTCcLqWOGTfxCLEsF7WzY5wdRM=w1600"
+  ],
+  "reserva": "https://lh3.googleusercontent.com/grass-cs/AABkmLeNP6MpdZofuKQcrIijlfmLxMyBL2hBbxdxxvKxgAZrjkjhk6cp2xnb9VLMxHezCXhV4DKowx45Vp_TmFlGuClXk-hPlHrrsMKuumf-FAmwUmuTuw1C66zKt3y1hktjgN7PYbs8QQgAVpU=w1600"
+ },
+ "horario": [
+  {
+   "dias": {
+    "en": "Tue – Sun",
+    "ms": "Selasa – Ahad",
+    "zh": "周二至周日"
+   },
+   "horas": "9:00 – 12:00 · 18:00 – 23:30"
+  },
+  {
+   "dias": {
+    "en": "Monday",
+    "ms": "Isnin",
+    "zh": "周一"
+   },
+   "horas": {
+    "en": "Closed",
+    "ms": "Tutup",
+    "zh": "休息"
+   }
+  }
+ ],
+ "contacto": {
+  "direccion": "Jalan Pantai Chenang, Pantai Chenang, 07000 Langkawi, Kedah",
+  "mapa": "Surprise Bloomer Chenang, Jalan Pantai Chenang, Langkawi",
+  "telefono": "+60 12-434 1618",
+  "whatsapp": null,
+  "email": null,
+  "instagram": null,
+  "facebook": null,
+  "tiktok": null
+ },
+ "reserva": false,
+ "notas_internas": "Google Maps 03/12/2026: 'Surprise Bloomer Chenang (Cheese Cakes, Smoothies & Coffee)', cafetería, 4,9 (213 reseñas), 1–20 RM. Carta y precios: pestaña Carta de su ficha (subida por el negocio). Combo desayuno RM 16 (9:00–12:00): foto de su cartel. Temas de reseñas: tarta de queso 53, barista 9, roll de canela 9. WhatsApp sin comprobar: solo teléfono. Instagram @surprisebloomer aparece en una foto: sin comprobar, no se pone. Hay otra ficha 'Surprise Bloomer Langkawi (Cakes, Balloons, Decoration)': posible negocio hermano, no usado. Fotos de la ficha de Google Maps: pedir permiso antes de la web definitiva."
+}
