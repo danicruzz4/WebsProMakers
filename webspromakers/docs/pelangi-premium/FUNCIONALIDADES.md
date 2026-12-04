@@ -20,6 +20,7 @@ Probado el 04/12/2026 en Chromium, escritorio 1440 px y móvil 390 px: los 4 flu
 | Panel: seguimiento | Marca «Follow-up due» si una solicitud lleva más de 24 h sin revisar (configurable). Responder por email o WhatsApp abre el mensaje redactado y marca la solicitud como contactada |
 | Panel: avisos | Aviso en pantalla al llegar una solicitud nueva y notificación de escritorio opcional (con la pestaña abierta) |
 | Panel: exportar | CSV compatible con Excel y Google Sheets |
+| Fotos interactivas | Galería con filtros (21 fotos), visor a pantalla completa (deslizar, flechas, teclado, miniaturas) y carrusel de 3 fotos en cada habitación. Sin librerías |
 | Diseño | Responsive, menú móvil, barra fija «Request a stay» en móvil, teclado y lector de pantalla, respeta «reducir movimiento» |
 
 ## Demostrativo (funciona, pero no sirve para producción tal cual)

@@ -26,7 +26,31 @@
     grill: "img/grill.webp",
     barNight: "img/bar-night.webp",
     cocktail: "img/cocktail.webp",
-    bar: "img/bar.webp"
+    bar: "img/bar.webp",
+    diving: "img/diving.webp",
+    waterfall: "img/waterfall.webp",
+    restTable: "img/rest-table.webp",
+    foodPlate: "img/food-plate.webp",
+    croissant: "img/croissant.webp",
+    latte: "img/latte.webp",
+    spaDetail: "img/spa-detail.webp",
+    beachWide: "img/beach-wide.webp"
+  };
+
+  // Fotos de cada habitación para el carrusel (la primera es la principal)
+  const ROOM_GALLERY = {
+    "garden-terrace": ["room1", "exterior", "chaletCrop"],
+    "lake-front": ["room2", "lobby", "hero"],
+    "pool-terrace": ["poolCrop", "pool", "room1"],
+    "island-view": ["sunset", "room2", "beachWide"],
+    "seaview": ["beach", "room1", "waves"],
+    "club-seaview": ["waves", "room3", "lobby"],
+    "garden-family": ["exterior", "room1", "cafePool"],
+    "island-view-family": ["chaletCrop", "room2", "beach"],
+    "junior-suite": ["room3", "suiteB", "lobby"],
+    "pelangi-suite": ["lobby", "room3", "pool"],
+    "duplex-suite": ["suiteA", "room2", "exterior"],
+    "two-bedroom-suite": ["suiteB", "room3", "hero"]
   };
 
   const ROOM_AMEN = ["Private verandah", "Rain shower", "Coffee & tea", "Electronic safe", "Wi‑Fi", "24h in-room dining"];
@@ -178,6 +202,30 @@
       ["Family time", "Family chalets, kids' menu and a pond with goats and ducks."]
     ],
 
+    gallery: [
+      { pic: "hero", cat: "Chalets", cap: "Chalets and pool among the palms" },
+      { pic: "chaletCrop", cat: "Chalets", cap: "Timber chalet roofs" },
+      { pic: "exterior", cat: "Chalets", cap: "Garden wing at dusk" },
+      { pic: "room1", cat: "Chalets", cap: "Chalet bedroom" },
+      { pic: "room3", cat: "Chalets", cap: "Suite bedroom" },
+      { pic: "pool", cat: "Pools", cap: "Poolside pavilion" },
+      { pic: "poolCrop", cat: "Pools", cap: "Main pool" },
+      { pic: "lobby", cat: "Pools", cap: "Pool at night" },
+      { pic: "beach", cat: "Beach", cap: "Cenang Beach" },
+      { pic: "sunset", cat: "Beach", cap: "Sunset over the islands" },
+      { pic: "waves", cat: "Beach", cap: "Andaman Sea" },
+      { pic: "curry", cat: "Dining", cap: "Malaysian dishes at Spice Market" },
+      { pic: "grill", cat: "Dining", cap: "From the grill at Pelangi Grill" },
+      { pic: "restTable", cat: "Dining", cap: "Dinner service" },
+      { pic: "cocktail", cat: "Dining", cap: "Sunset drinks at Kelapa Bar" },
+      { pic: "latte", cat: "Dining", cap: "Barista counter at Pelangi Lounge" },
+      { pic: "croissant", cat: "Dining", cap: "Pastries at Horizon Café" },
+      { pic: "spa", cat: "Spa", cap: "Pelangi Spa" },
+      { pic: "spaDetail", cat: "Spa", cap: "Treatment room details" },
+      { pic: "diving", cat: "Island", cap: "Diving around Langkawi" },
+      { pic: "waterfall", cat: "Island", cap: "Waterfalls inland" }
+    ],
+
     nearby: [
       ["Laman Padi rice garden", "about 200 m"],
       ["Underwater World Langkawi", "about 1 km"],
@@ -185,4 +233,5 @@
       ["Langkawi International Airport", "about 7.7 km"]
     ]
   };
+  window.PBR_DATA.rooms.forEach((r) => { r.gallery = ROOM_GALLERY[r.id] || [r.pic]; });
 })();

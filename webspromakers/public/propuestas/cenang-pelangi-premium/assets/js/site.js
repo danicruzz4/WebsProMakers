@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const flows = window.PBR.flows;
 
   requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
+  $$("[data-zoom]").forEach((b) => b.addEventListener("click", () => window.PBR.photos.open([{ pic: b.dataset.zoom, cap: b.dataset.cap }], 0)));
 
   /* cabecera y menú móvil */
   const hd = $("[data-hd]"); const burger = $(".burger"); const nav = $("#nav");
@@ -70,11 +71,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const tabs = $("[data-room-tabs]"); const roomsEl = $("[data-rooms]");
   const groups = [{ id: "all", label: "All" }, ...DATA.roomGroups];
   tabs.innerHTML = groups.map((g, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-group="${g.id}" tabindex="${i === 0 ? 0 : -1}">${esc(g.label)} <span>${g.id === "all" ? DATA.rooms.length : DATA.rooms.filter((r) => r.group === g.id).length}</span></button>`).join("");
+  const roomSets = {};
+  DATA.rooms.forEach((r) => { roomSets[r.id] = r.gallery.map((pic, i) => ({ pic, cap: `${r.name}, photo ${i + 1} of ${r.gallery.length}` })); });
   function paintRooms(group) {
     const list = DATA.rooms.filter((r) => group === "all" || r.group === group);
     roomsEl.innerHTML = list.map((r) => `
       <article class="room">
-        <div class="room-media">${img(r.pic, "", 900)}${r.club ? '<span class="badge">The Club</span>' : ""}</div>
+        <div class="room-media">${window.PBR.photos.carousel(r.id, roomSets[r.id], r.name)}${r.club ? '<span class="badge">The Club</span>' : ""}</div>
         <div class="room-body">
           <h3>${esc(r.name)}</h3>
           <p class="room-meta"><span>${r.size} m²</span>${r.view ? `<span>${esc(r.view)}</span>` : ""}<span>${esc(r.beds.join(" or "))}</span></p>
@@ -87,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <button type="button" class="btn btn-line btn-sm" data-open="stay" data-preset='${JSON.stringify({ room: r.id })}'>Request this room</button>
         </div>
       </article>`).join("");
+    window.PBR.photos.bindCarousels(roomsEl, roomSets);
   }
   tabs.addEventListener("click", (e) => {
     const b = e.target.closest("[data-group]"); if (!b) return;
@@ -99,6 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const n = all[(i + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length]; n.focus(); n.click();
   });
   paintRooms("all");
+
+  /* galería */
+  window.PBR.photos.gallery($("[data-gallery]"), DATA.gallery);
 
   /* instalaciones */
   $("[data-facilities]").innerHTML = DATA.facilities.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("");

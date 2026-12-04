@@ -23,6 +23,7 @@
   <script defer src="assets/js/core.js"></script>
   <script defer src="assets/js/calendar.js"></script>
   <script defer src="assets/js/flows.js"></script>
+  <script defer src="assets/js/gallery.js"></script>
   <script defer src="assets/js/site.js"></script>
 </head>
 <body>
@@ -42,6 +43,7 @@
     <nav class="nav" aria-label="Main" id="nav">
       <ul>
         <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#dining">Dining</a></li>
         <li><a href="#spa">Spa</a></li>
         <li><a href="#meetings">Meetings</a></li>
@@ -111,12 +113,23 @@
 
   <section class="sec sec-paddy" id="resort" aria-labelledby="resort-h">
     <div class="wrap split-lg">
-      <figure class="tall-photo"><img src="img/pool.webp" width="1100" height="733" alt="Timber building with a steep pitched roof beside a pool" loading="lazy"></figure>
+      <figure class="tall-photo"><button type="button" class="zoom" data-zoom="pool" data-cap="Poolside pavilion" aria-label="Open photo full screen"><img src="img/pool.webp" width="1100" height="733" alt="Timber building with a steep pitched roof beside a pool" loading="lazy"></button></figure>
       <div>
         <h2 id="resort-h">A village of chalets around a lake</h2>
         <p class="lead">The lobby roof follows the <em>bumbung panjang</em>, the long gabled roof of traditional Kedah houses. Around it, timber chalets, pools, gardens and the beach.</p>
         <dl class="facts" data-facilities></dl>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery" aria-labelledby="gal-h" data-gallery>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gal-h">Gallery</h2>
+        <p>Tap any photo to open it full screen, then swipe or use the arrows. Stock photos for this concept: the final site uses the resort's own photography.</p>
+      </div>
+      <div class="tabs gal-tabs" role="group" aria-label="Filter photos" data-gal-tabs></div>
+      <div class="gal-grid" data-gal-grid></div>
     </div>
   </section>
 
