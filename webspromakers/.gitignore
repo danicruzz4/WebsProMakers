@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+# Claves (MESHY_API_KEY…): nunca al repo
+.env
+.env.*

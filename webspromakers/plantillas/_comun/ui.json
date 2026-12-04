@@ -27,6 +27,7 @@
   "modelos.sub": { "en": "Tap to open the 3D view, then drag to turn it.", "ms": "Ketik untuk membuka paparan 3D, kemudian seret untuk memusingkannya.", "zh": "点按打开 3D 视图，然后拖动即可旋转。", "es": "Pulsa para abrir la vista 3D y arrastra para girarla." },
   "modelos.ver": { "en": "View in 3D", "ms": "Lihat dalam 3D", "zh": "3D 查看", "es": "Ver en 3D" },
   "modelos.ar": { "en": "View in your space", "ms": "Lihat di ruang anda", "zh": "在您的空间中查看", "es": "Verlo en tu espacio" },
+  "modelos.credito": { "en": "3D model generated with Meshy AI (CC BY 4.0)", "ms": "Model 3D dijana dengan Meshy AI (CC BY 4.0)", "zh": "3D 模型由 Meshy AI 生成（CC BY 4.0）", "es": "Modelo 3D generado con Meshy AI (CC BY 4.0)" },
   "modelos.error": { "en": "The 3D view could not open on this device.", "ms": "Paparan 3D tidak dapat dibuka pada peranti ini.", "zh": "此设备无法打开 3D 视图。", "es": "La vista 3D no se ha podido abrir en este dispositivo." },
   "nav.escena": { "en": "3D scene", "ms": "Pemandangan 3D", "zh": "3D 场景", "es": "Escena 3D" },
   "escena.titulo": { "en": "Explore it in 3D", "ms": "Terokai dalam 3D", "zh": "3D 探索", "es": "Explóralo en 3D" },

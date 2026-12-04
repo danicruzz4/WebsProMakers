@@ -152,13 +152,14 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
 
   const modelos = listaModelos.length ? {
     uno: listaModelos.length === 1,
-    items: listaModelos.map((mo) => ({ nombre: mo.nombre, descripcion: mo.descripcion || null, posterHtml: img(mo.poster, mo.nombre) }))
+    items: listaModelos.map((mo) => ({ nombre: mo.nombre, descripcion: mo.descripcion || null, posterHtml: img(mo.poster, mo.nombre), credito: mo.origen.licencia === "cc-by-4.0" }))
   } : null;
   const escena = datosEscena ? {
     titulo: datosEscena.titulo || null,
     sub: datosEscena.subtitulo || null,
     posterHtml: img(datosEscena.poster, datosEscena.titulo || d.nombre),
-    vistas: (datosEscena.vistas || []).length ? datosEscena.vistas.map((v) => ({ nombre: v.nombre })) : null
+    vistas: (datosEscena.vistas || []).length ? datosEscena.vistas.map((v) => ({ nombre: v.nombre })) : null,
+    credito: datosEscena.origen.licencia === "cc-by-4.0"
   } : null;
   const spline = datosSpline ? {
     titulo: datosSpline.titulo || null,

@@ -111,13 +111,15 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
 | `spline.archivo` | En lugar de `url`: el `.splinecode` descargado (Export → Code → icono de descarga; el plan gratuito puede no dejarlo) en `media/`. Se copia tal cual, ≤ 3 MB |
 | `spline.poster` | Obligatorio: captura real de la escena en `fotos/`. Se ve hasta que se pulsa y si Spline no carga |
 | `spline.titulo`, `subtitulo` | Opcionales, por idioma. Por defecto "Explóralo en 3D" y "Arrastra para explorarla. Se abre al pulsar, así la página sigue siendo rápida." |
-| `origen` | Obligatorio en vídeo, panorámicas, modelos, escena y Spline: `herramienta` (cliente, insta360, hailuo, spline…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` (en Spline puede ser `true`: ver abajo) |
+| `origen` | Obligatorio en vídeo, panorámicas, modelos, escena y Spline: `herramienta` (cliente, insta360, hailuo, spline, meshy…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` (en Spline puede ser `true`: ver abajo) |
+| `origen.licencia` | Solo en modelos y escena, opcional: `"propia"` o `"cc-by-4.0"`. `cc-by-4.0` es para modelos del plan gratuito de Meshy: la página pone sola "Modelo 3D generado con Meshy AI (CC BY 4.0)" junto al modelo |
 
 Reglas que el generador comprueba:
 - Nada con marca de agua. Excepción: Spline con el logo "Built with Spline" del plan gratuito (`marca_agua: true`), que se acepta con aviso para las demos. Para la web definitiva hace falta el plan Hobby de Spline (lo quita) o quitar la escena.
 - El recorrido 360° no puede ser generado con IA (`ia: true` da error): tiene que enseñar el local de verdad.
 - Un modelo 3D o una escena con `ia: true` (p. ej. hecho con Meshy desde fotos del producto) se acepta con aviso: el dueño tiene que aprobarlo antes de enseñarlo.
 - Un modelo no puede tener `id: "escena"` (es el nombre del archivo de la escena).
+- Un modelo de Meshy (`herramienta: "meshy"`) tiene que llevar `ia: true`.
 - Las coordenadas de vistas y puntos se sacan del programa 3D (Blender: posición del objeto, con Y arriba al exportar a glTF) o probando en el navegador.
 - Para el vídeo hace falta ffmpeg, que se instala con `npm install` (paquete `ffmpeg-static`). Si falta, el generador lo dice.
 
@@ -129,3 +131,47 @@ Cómo se comporta en la web:
 - La escena de Spline (visor oficial 2.0.229, solo WebGL, ~720 KB comprimido, desde `cdn.spline.design`; no se autoaloja porque no tiene licencia que lo permita) y la escena solo se descargan al pulsar "Explorar en 3D". Al acercar el dedo o el ratón se abre ya la conexión con Spline. Antes de montar el visor se comprueba que la escena existe (si no, aviso en menos de 1 s). Fuera de pantalla se para (el visor de Spline pinta siempre mientras se ve). En el móvil, arrastrar en vertical sigue bajando por la página; la rueda del ratón no la mueve. Sin WebGL, con menos de 1 GB de memoria, si el visor no baja o si no termina en 45 s, vuelve la foto con un aviso y se puede reintentar. Lo que haga la escena (animaciones, zoom, eventos) se decide en Spline, no aquí: con "reducir movimiento" la escena sigue animándose si así se hizo en Spline (mejor escenas sin animación automática). Un `.splinecode` dañado no se detecta hasta abrirlo (aviso a los 45 s): abre siempre la demo y prueba la escena antes de enseñarla.
 - Para actualizar el visor de Spline: cambia la versión en `SPLINE_VIEWER` (`scripts/demo.mjs`), regenera la demo y prueba abrirla, la pausa fuera de pantalla y los fallos (usa `stop()`/`play()` internos del visor; si dejan de existir, la escena sigue funcionando pero sin pausa).
 - Para actualizar Three.js: `npm i -D --save-exact three@<versión>`, `npm run vendor:three` (crea `public/vendor/three-<versión>/`), cambia `THREE_ESCENA` en `scripts/demo.mjs` y mide de nuevo. Una versión ya publicada no se sobrescribe.
+
+## Modelos 3D con Meshy (IA)
+
+Meshy genera un modelo 3D a partir de fotos de un producto o de un texto. El GLB que sale se usa como cualquier otro: en `multimedia.modelos[]` (visor con AR) o en `multimedia.escena` (Three.js). El generador lo optimiza (≤ 100.000 triángulos, texturas WebP, ≤ 2 MB).
+
+Cuándo sí y cuándo no:
+- **Desde fotos** del producto real del negocio (1 de frente, mejor 2-4 desde varios lados, fondo limpio): sí, si el dueño aprueba el resultado.
+- **Desde texto**: solo objetos decorativos o genéricos. Nunca para enseñar "el producto del negocio": sería inventarlo.
+- Para un modelo que ya existe (del cliente o comprado), no hace falta Meshy: el GLB va directo a `media/`.
+
+Órdenes (`scripts/meshy.mjs`). **Por defecto solo simulan**: enseñan la petición y los créditos, sin llamar a Meshy.
+
+```bash
+npm run meshy -- imagen <slug> <id> --fotos bolso.jpg,bolso-lado.jpg   # 1 foto: image-to-3d; 2-4: multi-image-to-3d
+npm run meshy -- texto <slug> <id> --prompt "woven rattan lamp"         # mejor en inglés, máx. 800 caracteres
+npm run meshy -- imagen <slug> <id> --fotos bolso.jpg --ejecutar --max-creditos 15   # genera de verdad
+npm run meshy -- estado <slug> <id>                                    # retoma una tarea que se cortó
+npm run meshy -- saldo                                                 # créditos que quedan (gratis)
+```
+
+- `--calidad rapida` (por defecto): `meshy-6-lite`, ~30.000 caras, 15 créditos con textura. `--calidad alta`: el modelo más nuevo (`latest`), cientos de miles de caras, 30 créditos. `--sin-textura`: 5 o 20.
+- Con `--ejecutar` no se envía nada si falta la clave, si falta `--max-creditos` o si la estimación lo supera. Si ya hay una tarea para ese id, no crea otra (para repetir y pagar de nuevo: `--nuevo`).
+- Lo que deja: `media/<id>.glb` (el original de Meshy), `fotos/<id>-meshy.png` (miniatura) y `media/<id>.meshy.json` (tarea, petición sin las fotos, créditos cobrados). Dice cómo quedará para web y enseña el trozo de `datos.json`. La ficha no se publica.
+- Las fotos se envían a Meshy, que puede usarlas para entrenar su IA (salvo plan Enterprise). Nada de fotos con personas.
+- Meshy borra las tareas y los enlaces de descarga **3 días** después de terminar: descarga en ese plazo (`estado`).
+- Revisa siempre el modelo (forma, colores, partes inventadas) y que el dueño lo apruebe antes de enseñarlo. El generador lo recuerda con un aviso.
+
+Qué hace falta (comprobado en docs.meshy.ai y meshy.ai/pricing, 4-12-2026):
+- La **API solo funciona con un plan de pago** (Pro o superior; Pro ~RM 80/mes con 1.000 créditos). El plan gratuito no deja crear claves y la API responde `plan_upgrade_required`. No hay modo de prueba gratuito.
+- Créditos por modelo: 15 (rápida, con textura) a 30 (alta). Si la tarea falla, Meshy los devuelve.
+- Con plan de pago, el modelo es de quien lo genera (uso comercial). Con el gratuito es CC BY 4.0: hay que citar a Meshy.
+- **Sin API (gratis)**: generar a mano en meshy.ai con el plan gratuito (100 créditos/mes), descargar el GLB, ponerlo en `media/` con `"origen": { "herramienta": "meshy", "ia": true, "marca_agua": false, "licencia": "cc-by-4.0" }`. Sin comprobar todavía si el plan gratuito deja descargar con los modelos nuevos.
+
+Cómo configurar la clave de forma segura (solo cuando haya plan de pago):
+1. En meshy.ai → API → crear una clave (empieza por `msy_`). Si lo permite, ponle un límite de créditos.
+2. Guárdala en el Llavero del Mac (no queda en el historial):
+   `security add-generic-password -a "$USER" -s meshy-api -w` (pide la clave).
+   En cada terminal donde se use: `export MESHY_API_KEY="$(security find-generic-password -s meshy-api -w)"`.
+   Otra opción: un archivo `webspromakers/.env.local` con `MESHY_API_KEY=msy_…` y `chmod 600 .env.local` (git lo ignora; el script lo lee solo).
+3. Comprueba que funciona sin gastar: `npm run meshy -- saldo`.
+- Nunca en el código, en `datos.json`, en un commit ni pegada en el chat. `npm run check` da error si ve una clave `msy_…` en una página. Si se filtra: revocarla en meshy.ai y crear otra.
+
+Otros formatos: Meshy puede dar GLB directamente (es lo que pide el script). Un modelo en OBJ, FBX o USDZ (de Meshy o de otro sitio) se pasa a GLB con Blender (gratis: File → Export → glTF Binary) o con la API de Meshy (Remesh, de pago).
+

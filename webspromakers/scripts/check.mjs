@@ -164,6 +164,8 @@ for (const page of pages) {
   const cfgLangs = (sandbox.WPM_CONFIG && Array.isArray(sandbox.WPM_CONFIG.languages) && sandbox.WPM_CONFIG.languages.map((l) => l.code)) || null;
   const langs = (declared ? declared.split(",").map((s) => s.trim()) : cfgLangs || LANGS_WEB).filter((l) => l !== "en");
   const markup = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  // Una clave de API nunca va en la web (las de Meshy empiezan por msy_). Se mira el HTML entero, scripts incluidos.
+  if (/\bmsy_[A-Za-z0-9_-]{16,}/.test(html)) warn("posible clave de Meshy (msy_…) en la página: quítala y revócala en meshy.ai");
   const keys = new Set([...markup.matchAll(/data-i18n(?:-html|-ph|-aria|-alt|-title|-content)?="([^"]+)"/g)].map((m) => m[1]));
   if (process.env.DEBUG) console.log("   idiomas:", langs.join(","), "claves:", keys.size);
   for (const k of keys) for (const l of langs) if (!(dict[l] && k in dict[l])) warn(`sin traducción [${l}] ${k}`);

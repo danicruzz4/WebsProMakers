@@ -1,6 +1,6 @@
 # Recursos visuales avanzados: análisis y plan
 
-Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha en local, sin publicar** (4-12-2026): escenas de Spline (ver 2A, 2B y 2C abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (Meshy, selección automática) y fases 3-4 sin empezar.
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha** (4-12-2026, commit 307b810): escenas de Spline. **Fase 2D preparada en local, sin publicar** (4-12-2026): Meshy, sin probar contra la API real (ver 2A-2D abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (selección automática) y fases 3-4 sin empezar.
 Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
 
 ---
@@ -206,7 +206,7 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - Funciona: abrir, vistas (también antes de cargar: abre en esa vista), arrastrar con ratón, rueda que baja la página, etiquetas traducidas y escondidas tras las paredes, flechas del teclado, encuadre en móvil vertical (se abre el ángulo), 0 fotogramas cuando está quieta o fuera de pantalla, "reducir movimiento" (sin giro y vistas sin animación), sin WebGL (no baja nada), GLB o Three.js que fallan (aviso y reintento; Three.js no se baja dos veces), pérdida del contexto WebGL (vuelve la foto). Consola sin errores.
   - **Sin probar**: arrastre con el dedo en un móvil real y rendimiento con una escena real grande (cerca de 100.000 triángulos con texturas).
 
-### Fase 2C: escenas de Spline (4-12-2026, en local)
+### Fase 2C: escenas de Spline (4-12-2026)
 
 - Para qué: una escena ya diseñada en Spline (decorativa o interactiva). Herramienta opcional: no sustituye a `escena` (Three.js), que es autoalojada, más ligera y con vistas y etiquetas.
 - Sin instalar nada. El visor oficial (`@splinetool/viewer` 2.0.229, versión fija, compilación solo WebGL) se pide a `cdn.spline.design` al pulsar: 720 KB con brotli (la compilación con WebGPU, 1,1 MB). No se autoaloja: ni el paquete npm ni su README traen licencia, solo "© Spline, Inc.".
@@ -222,12 +222,30 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - **Sin probar**: el arrastre con el dedo en un móvil real, una escena de Spline real y pesada, y el tiempo en producción.
 - Limitaciones de Spline: el visor pesa ~4 veces lo de Three.js; depende de servidores de Spline (si cambian o cierran una URL, sale la foto con aviso); en el plan gratuito lleva su logo; resolución a la densidad completa de la pantalla (×3 en muchos móviles), sin forma de limitarla desde fuera; con iframe no se puede parar fuera de pantalla, ni evitar que atrape el scroll, ni saber si falla; animaciones y zoom de la escena se deciden en Spline (en Export: Play Settings y Performance). No respeta "reducir movimiento" (las animaciones son de la escena). El iframe va sin `sandbox` (sin probar si la escena funciona con él). Un `.splinecode` dañado da el aviso a los 45 s, no al momento.
 
+### Fase 2D: modelos 3D con Meshy (4-12-2026, en local)
+
+- Para qué: un modelo 3D de un producto real cuando el cliente no lo tiene, desde sus fotos (o desde texto, solo para objetos decorativos). El resultado va a los visores de 2A (model-viewer) y 2B (Three.js) por el mismo optimizador.
+- Sin instalar nada. `scripts/meshy.mjs` (`npm run meshy`) usa la API v2 (`api.meshy.ai/openapi/v2`): `image-to-3d`, `multi-image-to-3d`, `text-to-3d`, `tasks/{id}` y `balance`. Por defecto simula; para gastar hace falta `--ejecutar`, `MESHY_API_KEY` y `--max-creditos`. Guarda la tarea antes de esperar (se puede retomar sin pagar otra), descarga GLB y miniatura, y comprueba cómo queda para web.
+- Generador y check: `origen.herramienta "meshy"` exige `ia: true` (aviso de aprobar con el dueño); `origen.licencia "cc-by-4.0"` saca el crédito de Meshy junto al modelo o la escena; el check da error si ve una clave `msy_…` en una página. `.env` y `.env.*` en `.gitignore`.
+- API y condiciones (docs.meshy.ai y meshy.ai/pricing, leídos el 4-12-2026):
+  - La API solo en planes de pago: Pro (RM 80/mes, 1.000 créditos/mes, 10 tareas a la vez), Premium (RM 160, 3.000), Studio (RM 280, 5.500). El gratuito (100 créditos/mes) no deja crear claves (`402 plan_upgrade_required`). **No hay modo de prueba ni clave de prueba.**
+  - Créditos: malla sola 5 (meshy-6-lite) o 20 (meshy-7.1); con textura 2K, 15 o 30. Si la tarea falla, se devuelven. Consultar el saldo es gratis.
+  - Formatos: GLB, OBJ (+MTL), FBX, STL, USDZ, 3MF. Texturas PNG; sin Draco ni KTX2 (el optimizador las pasa a WebP y comprime con meshopt). meshy-7.1 saca ~900.000 caras; meshy-6-lite, ~30.000 ya remalladas.
+  - Fotos: JPG, PNG o WebP, ≤ 20 MB, como data URI (no hace falta publicarlas). Meshy puede usar entradas y resultados para entrenar salvo en Enterprise.
+  - Las tareas y los enlaces se borran a los 3 días (Studio 14 según la tabla de precios; Enterprise, nunca).
+  - Propiedad: con plan de pago, del cliente que lo genera; con el gratuito, CC BY 4.0 con cita a Meshy.
+- Probado (sin la API real, que exige pagar):
+  - 7 tests contra un Meshy de mentira en local: simulación sin red, frenos (sin clave, sin límite, límite bajo, tarea ya hecha), flujo completo (petición, espera, descarga, ficha sin fotos ni clave), errores (tarea fallida, sin créditos, clave mala, descarga que no es GLB), orden real por terminal y crédito CC BY en la página.
+  - Optimizador con un GLB tipo "calidad alta" (relieve irregular, 900.000 triángulos, textura PNG 2048 rotulada TEST): 24,2 MB → 583 KB y 95.000 triángulos en 1 s. Se ve en el visor de la demo del restaurante ficticio, con el crédito traducido, sin errores en consola.
+  - **Sin probar**: una llamada real a Meshy, un modelo real de Meshy (forma, texturas, tiempo de generación) y si el plan gratuito deja descargar GLB a mano.
+
 ## 8. Cosas sin confirmar
 
 - Precios exactos y créditos de Hailuo, Spline, Meshy y Skybox: las fuentes no coinciden. Revisar la web oficial el día que se vaya a pagar.
 - Si el plan gratis de Spline permite usar su MCP y cuánto.
 - Si Skybox deja descargar en el plan gratis.
-- Si el plan gratis de Meshy deja descargar los modelos de las versiones nuevas.
+- Si el plan gratis de Meshy deja descargar los modelos de las versiones nuevas (en la web; la API no está en el plan gratis).
+- Los créditos exactos de Meshy cuando el modelo de textura no es el "por defecto" (la tabla y la referencia de la API no coinciden): el script usa la estimación y apunta lo que Meshy cobra de verdad (`consumed_credits`).
 - Licencia de uso del Spline viewer: comprobado que no figura en npm ni en su README (solo "© Spline, Inc."). Por eso se carga desde su CDN y no se copia al repo.
 - Si el plan gratuito de Spline deja descargar el `.splinecode` (la tabla de precios pone "Download Code Export" en Pro).
 
@@ -242,5 +260,6 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
 - MCP de Spline de terceros (archivado, no usar): https://github.com/aydinfer/spline-mcp-server
 - Skybox AI planes: https://skybox.blockadelabs.com/plans · https://skybox.blockadelabs.com/membership
 - Meshy precios y API: https://docs.meshy.ai/api/pricing · https://help.meshy.ai/en/articles/12062933-meshy-pricing-plans-free-pro-studio-enterprise
+- Meshy API v2: https://docs.meshy.ai/api/v2/quick-start.md · https://docs.meshy.ai/api/v2/image-to-3d.md · https://docs.meshy.ai/api/v2/multi-image-to-3d.md · https://docs.meshy.ai/api/v2/text-to-3d.md · https://docs.meshy.ai/api/v2/tasks.md · https://docs.meshy.ai/api/v2/balance.md · https://docs.meshy.ai/api/v2/errors.md · https://docs.meshy.ai/api/v2/asset-retention.md · https://docs.meshy.ai/api/developer-platform · términos: https://www.meshy.ai/terms-of-use
 - Pannellum: https://npmjs.com/package/pannellum
 - model-viewer y rendimiento: https://modelviewer.dev/examples/lighthouse2.html

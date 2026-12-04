@@ -166,7 +166,7 @@ function validarModelos(lista, e, fotoMal) {
     if (!mo.nombre) e(`${ru}.nombre`, "obligatorio (nombre de la pieza, por idioma)");
     if (!mo.poster || fotoMal(mo.poster)) e(`${ru}.poster`, "obligatorio: foto real de la pieza en fotos/ (se ve hasta que se pulsa y si el 3D no carga)");
     if (mo.ar != null && typeof mo.ar !== "boolean") e(`${ru}.ar`, "true o false (botón para verlo en tu espacio con el móvil)");
-    origen(mo.origen, `${ru}.origen`, e);
+    origen(mo.origen, `${ru}.origen`, e, { licencia: true });
   });
 }
 
@@ -178,7 +178,7 @@ function validarEscena(s, e, fotoMal) {
   archivoMedia(s.archivo, `${r}.archivo`, MODELO_EXT, e);
   if (!s.poster || fotoMal(s.poster)) e(`${r}.poster`, "obligatorio: foto o captura real de la escena en fotos/ (se ve hasta que se pulsa y si el 3D no carga)");
   for (const k of ["titulo", "subtitulo"]) if (s[k] != null && !texto(s[k]) && (typeof s[k] !== "object" || Array.isArray(s[k]))) e(`${r}.${k}`, "si se pone, texto por idioma (o un texto) que no esté vacío");
-  origen(s.origen, `${r}.origen`, e);
+  origen(s.origen, `${r}.origen`, e, { licencia: true });
   const lista = (k, max) => {
     if (s[k] == null) return [];
     if (!Array.isArray(s[k])) { e(`${r}.${k}`, "debe ser una lista"); return []; }
@@ -226,15 +226,23 @@ function archivoMedia(a, ruta, ext, e) {
   if (!ext.includes(a.slice(a.lastIndexOf(".")).toLowerCase())) e(ruta, `formato no admitido (${ext.join(", ")})`);
 }
 
-function origen(o, ruta, e, { marcaAguaPermitida = false } = {}) {
+function origen(o, ruta, e, { marcaAguaPermitida = false, licencia = false } = {}) {
   if (!o || typeof o !== "object") return e(ruta, 'obligatorio: { "herramienta": "cliente" | "hailuo" | …, "ia": true/false, "marca_agua": false }');
   if (!texto(o.herramienta)) e(`${ruta}.herramienta`, "obligatoria (con qué se hizo: cliente, insta360, hailuo…)");
   if (typeof o.ia !== "boolean") e(`${ruta}.ia`, "obligatorio: true si está generado o retocado con IA");
   if (marcaAguaPermitida) { if (typeof o.marca_agua !== "boolean") e(`${ruta}.marca_agua`, "obligatorio: true si la escena lleva el logo de Spline (plan gratuito)"); }
   else if (o.marca_agua !== false) e(`${ruta}.marca_agua`, "tiene que ser false: no se publica nada con marca de agua (se descarga con un plan sin marca)");
+  // Meshy es IA siempre. Lo generado con su plan gratuito es CC BY 4.0: hay que citar a Meshy (la página lo hace sola).
+  if (o.herramienta === "meshy" && o.ia !== true) e(`${ruta}.ia`, "un modelo de Meshy está generado con IA: tiene que ser true");
+  if (o.licencia != null) {
+    if (!licencia) e(`${ruta}.licencia`, "solo se usa en modelos 3D y en la escena 3D");
+    else if (!LICENCIAS.includes(o.licencia)) e(`${ruta}.licencia`, `${LICENCIAS.join(" o ")} (cc-by-4.0: modelo del plan gratuito de Meshy, la página cita a Meshy)`);
+    else if (o.licencia === "cc-by-4.0" && o.herramienta !== "meshy") e(`${ruta}.licencia`, 'cc-by-4.0 solo para modelos del plan gratuito de Meshy (herramienta "meshy"): el crédito que sale en la página es de Meshy');
+  }
 }
 
 const texto = (s) => typeof s === "string" && s.trim().length > 0;
+const LICENCIAS = ["propia", "cc-by-4.0"];
 
 // Un objeto de idiomas es el que tiene la clave "en". Cada uno debe tener todos los idiomas declarados.
 function recorrerTextos(v, ruta, idiomas, e) {

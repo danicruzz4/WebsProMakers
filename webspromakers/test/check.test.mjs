@@ -219,3 +219,7 @@ test("Spline: pasa con la escena del generador; falla con el visor en el HTML, o
     fs.rmSync(path.join(pub, "propuestas", slug), { recursive: true, force: true });
   }
 });
+
+test("check: una clave de Meshy en la página es un error (también dentro de un script)", () => {
+  conCambio((h) => h.replace("</body>", '<script>var k = "msy_AbCdEf0123456789xyzQ";</script></body>'), /posible clave de Meshy \(msy_…\) en la página/);
+});
