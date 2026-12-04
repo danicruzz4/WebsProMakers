@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pelangi Beach Resort & Spa, Langkawi · Premium website concept by WebsProMakers</title>
+  <meta name="description" content="Independent concept demo by WebsProMakers: a premium website for Pelangi Beach Resort & Spa, Langkawi, with stay, table, spa and event requests. Not the official website.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebsProMakers">
+  <meta property="og:title" content="Pelangi Beach Resort &amp; Spa · Premium website concept">
+  <meta property="og:description" content="Concept by WebsProMakers: online requests for stays, tables, spa and events, plus a team panel. Not the official website.">
+  <meta property="og:image" content="https://webspromakers-site.pages.dev/propuestas/cenang-pelangi-premium/og.jpg">
+  <meta property="og:image:alt" content="Wooden chalets and pool among palm trees">
+  <meta property="og:url" content="https://webspromakers-site.pages.dev/propuestas/cenang-pelangi-premium/">
+  <meta name="theme-color" content="#0E4744">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/calendar.js"></script>
+  <script defer src="assets/js/flows.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="demo-banner" role="note">
+  <p><strong>Concept demo by WebsProMakers.</strong> Not the official Pelangi Beach Resort &amp; Spa website. Requests stay in your browser and are not sent to the resort.</p>
+  <p class="demo-links"><a href="https://www.pelangiresort.com/" target="_blank" rel="noopener">Official website</a><a href="admin.html" target="_blank" rel="noopener">Team panel (demo)</a></p>
+</div>
+
+<header class="hd" data-hd>
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Pelangi Beach Resort and Spa, home">
+      <svg class="logo-mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 20 L24 3 L46 20"/><path d="M9 15 V26 M39 15 V26 M7 26 H41"/></svg>
+      <span class="logo-txt"><span class="logo-name">Pelangi</span><span class="logo-sub">Beach Resort &amp; Spa, Langkawi</span></span>
+    </a>
+    <nav class="nav" aria-label="Main" id="nav">
+      <ul>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#dining">Dining</a></li>
+        <li><a href="#spa">Spa</a></li>
+        <li><a href="#meetings">Meetings</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+      <div class="nav-m-actions">
+        <button type="button" class="btn btn-solid" data-open="stay">Request a stay</button>
+        <a class="nav-m-link" href="tel:+6049528888">Call +60 4-952 8888</a>
+      </div>
+    </nav>
+    <button type="button" class="btn btn-solid hd-cta" data-open="stay">Request a stay</button>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero-stage">
+    <div class="hero-media" aria-hidden="true"><img src="img/hero.webp" width="1440" height="960" alt="" fetchpriority="high"></div>
+    <div class="wrap hero-copy">
+      <p class="hero-place">Pantai Cenang, Langkawi</p>
+      <h1 id="hero-h">355 wooden chalets on Cenang Beach</h1>
+      <p class="hero-sub">Private verandahs over gardens, lake, pool or sea. Seven places to eat and drink, a garden spa and five event venues, on the sunset side of the island.</p>
+    </div>
+    </div>
+
+    <form class="bookbar wrap" data-bookbar novalidate aria-label="Request a stay">
+      <div class="bb-field">
+        <span class="bb-lbl" id="bb-dates-l">Dates</span>
+        <button type="button" class="bb-btn" data-pop="dates" aria-expanded="false" aria-labelledby="bb-dates-l bb-dates-v"><span id="bb-dates-v" data-bb-dates>Add dates</span></button>
+        <div class="pop pop-cal" data-popbox="dates" hidden><div data-bb-cal></div><div class="pop-foot"><button type="button" class="link" data-bb-clear>Clear</button><button type="button" class="btn btn-solid btn-sm" data-pop-done>Done</button></div></div>
+      </div>
+      <div class="bb-field">
+        <span class="bb-lbl" id="bb-guests-l">Guests</span>
+        <button type="button" class="bb-btn" data-pop="guests" aria-expanded="false" aria-labelledby="bb-guests-l bb-guests-v"><span id="bb-guests-v" data-bb-guests>2 adults</span></button>
+        <div class="pop pop-guests" data-popbox="guests" hidden>
+          <div class="pop-row"><span>Adults</span><div class="stepper"><button type="button" data-bb-step="adults" data-d="-1" aria-label="Fewer adults">−</button><output data-bb-out="adults">2</output><button type="button" data-bb-step="adults" data-d="1" aria-label="More adults">+</button></div></div>
+          <div class="pop-row"><span>Children <small>under 12</small></span><div class="stepper"><button type="button" data-bb-step="children" data-d="-1" aria-label="Fewer children">−</button><output data-bb-out="children">0</output><button type="button" data-bb-step="children" data-d="1" aria-label="More children">+</button></div></div>
+          <div class="pop-row"><span>Rooms</span><div class="stepper"><button type="button" data-bb-step="rooms" data-d="-1" aria-label="Fewer rooms">−</button><output data-bb-out="rooms">1</output><button type="button" data-bb-step="rooms" data-d="1" aria-label="More rooms">+</button></div></div>
+          <div class="pop-foot"><span></span><button type="button" class="btn btn-solid btn-sm" data-pop-done>Done</button></div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-solid bb-go">Choose a room</button>
+      <p class="bb-note">No payment. The reservations team confirms rates and availability.</p>
+    </form>
+  </section>
+
+  <section class="hub wrap" aria-labelledby="hub-h">
+    <h2 id="hub-h" class="sr-only">Arrange your stay online</h2>
+    <button type="button" class="hub-item" data-open="stay"><span class="hub-t">Stay</span><span class="hub-d">Dates, guests and room category in one request.</span><span class="hub-a">Request a stay</span></button>
+    <button type="button" class="hub-item" data-open="dining"><span class="hub-t">Table</span><span class="hub-d">Four restaurants and bars, real opening hours.</span><span class="hub-a">Book a table</span></button>
+    <button type="button" class="hub-item" data-open="spa"><span class="hub-t">Spa</span><span class="hub-d">Choose a treatment and a time that suits you.</span><span class="hub-a">Request a treatment</span></button>
+    <button type="button" class="hub-item" data-open="event"><span class="hub-t">Event</span><span class="hub-d">Meetings for 10 or galas for 450, with a quote.</span><span class="hub-a">Plan an event</span></button>
+  </section>
+
+  <section class="sec" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="rooms-h">Rooms and suites</h2>
+        <p>Twelve categories, from 46.5 m² chalets to a 204 m² two-bedroom suite. Club rooms and suites include The Club lounge.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter rooms" data-room-tabs></div>
+      <div class="rooms" data-rooms></div>
+    </div>
+  </section>
+
+  <section class="sec sec-paddy" id="resort" aria-labelledby="resort-h">
+    <div class="wrap split-lg">
+      <figure class="tall-photo"><img src="img/pool.webp" width="1100" height="733" alt="Timber building with a steep pitched roof beside a pool" loading="lazy"></figure>
+      <div>
+        <h2 id="resort-h">A village of chalets around a lake</h2>
+        <p class="lead">The lobby roof follows the <em>bumbung panjang</em>, the long gabled roof of traditional Kedah houses. Around it, timber chalets, pools, gardens and the beach.</p>
+        <dl class="facts" data-facilities></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dining" aria-labelledby="dining-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="dining-h">Where to eat, hour by hour</h2>
+        <p>Seven restaurants, bars and lounges. The bars show when each one is open.</p>
+      </div>
+      <div class="timeline" data-timeline aria-hidden="true"></div>
+      <p class="tl-legend"><span><i class="tl-dot"></i>Open now</span><span><i class="tl-key"></i>Club guests only</span></p>
+      <div class="outlets" data-outlets></div>
+    </div>
+  </section>
+
+  <section class="sec sec-lagoon" id="spa" aria-labelledby="spa-h">
+    <div class="wrap split-lg spa-split">
+      <div class="spa-intro">
+        <h2 id="spa-h">Pelangi Spa</h2>
+        <p class="lead" data-spa-intro></p>
+        <p class="spa-hours" data-spa-hours></p>
+        <figure class="spa-photo"><img src="img/spa.webp" width="1100" height="733" alt="Rolled towel, bottle of oil and pink tulips" loading="lazy"></figure>
+      </div>
+      <div class="spa-menu" data-spa-menu></div>
+    </div>
+  </section>
+
+  <section class="sec" id="meetings" aria-labelledby="meet-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="meet-h">Meetings and events</h2>
+        <p>Five venues for conferences, retreats, incentive trips, dinners and beachfront gatherings. Send your brief and get a tailored quote.</p>
+      </div>
+      <div class="venues-wrap">
+        <table class="venues">
+          <caption class="sr-only">Venues, size and capacity</caption>
+          <thead><tr><th scope="col">Venue</th><th scope="col">Size</th><th scope="col">Capacity</th><th scope="col">Notes</th></tr></thead>
+          <tbody data-venues></tbody>
+        </table>
+      </div>
+      <div class="pkgs" data-pkgs></div>
+      <div class="cta-row"><button type="button" class="btn btn-solid" data-open="event">Plan an event</button><p>Capacities not listed are confirmed by the events team.</p></div>
+    </div>
+  </section>
+
+  <section class="sec sec-paddy" id="offers" aria-labelledby="offers-h">
+    <div class="wrap split-lg">
+      <div>
+        <h2 id="offers-h">Stay perks</h2>
+        <p class="lead">Benefits currently listed by the resort. Ask for them in your stay request and the team confirms which apply to your dates.</p>
+        <button type="button" class="btn btn-solid" data-open="stay" data-preset='{"interests":["offers"]}'>Ask about offers</button>
+      </div>
+      <ul class="perks" data-perks></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="location" aria-labelledby="loc-h">
+    <div class="wrap split-lg">
+      <div>
+        <h2 id="loc-h">Getting here</h2>
+        <address class="addr" data-address></address>
+        <dl class="facts facts-tight" data-contact></dl>
+        <h3 class="h-sm">Nearby</h3>
+        <dl class="facts facts-tight" data-nearby></dl>
+      </div>
+      <div class="map" data-map><button type="button" class="map-load" data-map-load>Show map</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <p class="ft-name">Pelangi Beach Resort &amp; Spa, Langkawi</p>
+      <p>Pantai Cenang, 07000 Langkawi, Kedah, Malaysia</p>
+    </div>
+    <div class="ft-disc">
+      <p>Independent concept by <a href="https://webspromakers-site.pages.dev" target="_blank" rel="noopener">WebsProMakers</a> to show a premium website with online requests. It is not affiliated with or authorised by Pelangi Beach Resort &amp; Spa. Photos are stock images. Resort information comes from public sources (December 2026).</p>
+      <p class="ft-links"><a href="admin.html">Team panel (demo)</a> <a href="https://www.pelangiresort.com/" target="_blank" rel="noopener">Official website</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="m-bar"><button type="button" class="btn btn-solid" data-open="stay">Request a stay</button></div>
+
+<!-- Asistente de solicitudes -->
+<div class="flow" id="flow" hidden>
+  <div class="flow-panel" role="dialog" aria-modal="true" aria-labelledby="flow-title">
+    <header class="flow-head">
+      <div>
+        <p class="flow-kind"></p>
+        <h2 class="flow-title" id="flow-title"></h2>
+      </div>
+      <button type="button" class="flow-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <ol class="flow-steps"></ol>
+    <div class="flow-scroll">
+      <form class="flow-body" novalidate></form>
+    </div>
+    <footer class="flow-foot">
+      <button type="button" class="btn btn-line flow-back">Back</button>
+      <span class="flow-count" aria-live="polite"></span>
+      <button type="button" class="btn btn-solid flow-next">Continue</button>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

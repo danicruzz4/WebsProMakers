@@ -1,0 +1,9 @@
+# Copiar como "_headers" en la RAÍZ de la carpeta publicada (Cloudflare Pages / Netlify).
+# Si la demo vive en /propuestas/pelangi-premium/, añadir estas reglas con esa ruta en el _headers de la raíz.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://www.google.com; connect-src 'self' https://api.emailjs.com https://script.google.com https://script.googleusercontent.com https://hook.eu1.make.com https://hooks.zapier.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Requests · Team panel (demo) · Pelangi concept</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebsProMakers">
+  <meta property="og:title" content="Team panel (demo) · Pelangi premium concept">
+  <meta property="og:description" content="Concept by WebsProMakers: online requests for stays, tables, spa and events, plus a team panel. Not the official website.">
+  <meta property="og:image" content="https://webspromakers-site.pages.dev/propuestas/cenang-pelangi-premium/og.jpg">
+  <meta property="og:image:alt" content="Wooden chalets and pool among palm trees">
+  <meta property="og:url" content="https://webspromakers-site.pages.dev/propuestas/cenang-pelangi-premium/">
+  <meta name="theme-color" content="#0A3331">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/admin.js"></script>
+</head>
+<body class="adm">
+<div class="demo-banner" role="note">
+  <p><strong>Demo panel.</strong> Requests are stored only in this browser, are not shared between devices and have no login. Do not enter real guest data.</p>
+  <p class="demo-links"><a href="index.html">Open the website</a></p>
+</div>
+
+<header class="adm-hd">
+  <div class="adm-wrap adm-hd-in">
+    <a class="logo" href="index.html" aria-label="Back to the website">
+      <svg class="logo-mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 20 L24 3 L46 20"/><path d="M9 15 V26 M39 15 V26 M7 26 H41"/></svg>
+      <span class="logo-txt"><span class="logo-name">Requests</span><span class="logo-sub">Pelangi team panel</span></span>
+    </a>
+    <div class="adm-tools">
+      <button type="button" class="btn btn-line btn-sm" data-alerts>Turn on alerts</button>
+      <button type="button" class="btn btn-line btn-sm" data-export>Export CSV</button>
+      <details class="adm-more">
+        <summary class="btn btn-line btn-sm">Demo data</summary>
+        <div class="adm-menu">
+          <button type="button" data-seed>Add sample requests</button>
+          <button type="button" data-clear>Delete all requests</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main class="adm-wrap adm-main">
+  <section class="kpis" aria-label="Summary" data-kpis></section>
+
+  <section class="adm-integr" aria-labelledby="int-h">
+    <h2 id="int-h">Automations</h2>
+    <ul data-integr></ul>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h" class="sr-only">Request list</h2>
+    <div class="filters">
+      <div class="tabs" role="tablist" aria-label="Request type" data-types></div>
+      <div class="filters-r">
+        <label class="sr-only" for="f-status">Status</label>
+        <select id="f-status" data-status>
+          <option value="all">All statuses</option>
+          <option value="new">New</option>
+          <option value="reviewed">Reviewed</option>
+          <option value="contacted">Contacted</option>
+          <option value="closed">Closed</option>
+          <option value="due">Follow-up due</option>
+        </select>
+        <label class="sr-only" for="f-q">Search</label>
+        <input id="f-q" type="search" placeholder="Search name, email or reference" data-q>
+      </div>
+    </div>
+    <div data-list aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="drawer" data-drawer hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+    <header class="drawer-hd">
+      <div><p class="flow-kind" data-dr-kind></p><h2 id="dr-title" tabindex="-1" data-dr-title></h2></div>
+      <button type="button" class="flow-x" data-dr-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="drawer-body" data-dr-body></div>
+  </div>
+</div>
+</body>
+</html>
