@@ -3,7 +3,7 @@
 //   recorta al formato que tiene la portada en el móvil (vertical si ocupa toda la pantalla): un vídeo
 //   horizontal en una pantalla vertical se amplía unas 5 veces y se ve borroso.
 // - Panorámicas 360° → JPEG equirectangular de 4096 px como máximo + vista previa WebP.
-// - Modelos 3D → GLB optimizado (modelos.mjs; se carga solo si hay modelos).
+// - Modelos 3D y escena 3D → GLB optimizado (modelos.mjs; se carga solo si hay alguno).
 // La carpeta media/ de la propuesta es solo del generador: se vacía y se vuelve a llenar.
 import fs from "node:fs";
 import path from "node:path";
@@ -94,14 +94,15 @@ async function panorama(s, dirMedia, dirOut) {
   return { src: `media/${s.id}.jpg`, kb: Math.ceil(data.length / 1024), vista: { src: `media/${s.id}-vista.webp`, w: prev.w, h: prev.h } };
 }
 
-// Procesa todo el bloque multimedia. Devuelve { video, panoramas: Map(id -> …), modelos: Map(id -> …), errores, avisos }.
+// Procesa todo el bloque multimedia. Devuelve { video, panoramas: Map(id -> …), modelos: Map(id -> …), escena, errores, avisos }.
 // opciones.proporcionMovil: ancho/alto de la portada en el móvil (para recortar el vídeo de móvil).
 export async function procesarMedia(m, dirMedia, dirOut, { proporcionMovil = null } = {}) {
   const errores = [], avisos = [], panoramas = new Map(), modelos = new Map();
-  let vid = null;
+  let vid = null, escena = null;
   const hayModelos = !!(m && Array.isArray(m.modelos) && m.modelos.length);
-  const hayAlgo = m && ((m.portada && m.portada.tipo === "video") || (m.recorrido && m.recorrido.escenas) || hayModelos);
-  if (!hayAlgo) { fs.rmSync(dirOut, { recursive: true, force: true }); return { video: null, panoramas, modelos, errores, avisos }; }
+  const hayEscena = !!(m && m.escena);
+  const hayAlgo = m && ((m.portada && m.portada.tipo === "video") || (m.recorrido && m.recorrido.escenas) || hayModelos || hayEscena);
+  if (!hayAlgo) { fs.rmSync(dirOut, { recursive: true, force: true }); return { video: null, panoramas, modelos, escena, errores, avisos }; }
   // Se genera en una carpeta aparte: si algo falla, la media/ anterior (la que usa el index.html publicado) no se toca.
   const tmp = dirOut + ".nuevo";
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -121,7 +122,16 @@ export async function procesarMedia(m, dirMedia, dirOut, { proporcionMovil = nul
       catch (e) { errores.push(`media/${mo.archivo}: ${e.message}`); }
     }
   }
+  if (hayEscena) {
+    const { optimizarModelo } = await import("./modelos.mjs");
+    const entrada = path.join(dirMedia, m.escena.archivo);
+    if (!fs.existsSync(entrada)) errores.push(`falta la escena 3D media/${m.escena.archivo}`);
+    else {
+      try { escena = { src: "media/escena.glb", ...(await optimizarModelo(entrada, path.join(tmp, "escena.glb"))) }; }
+      catch (e) { errores.push(`media/${m.escena.archivo}: ${e.message}`); }
+    }
+  }
   if (errores.length) fs.rmSync(tmp, { recursive: true, force: true });
   else { fs.rmSync(dirOut, { recursive: true, force: true }); fs.renameSync(tmp, dirOut); }
-  return { video: vid, panoramas, modelos, errores, avisos };
+  return { video: vid, panoramas, modelos, escena, errores, avisos };
 }

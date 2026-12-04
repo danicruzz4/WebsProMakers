@@ -82,20 +82,28 @@ function problemasMultimedia(markup, cfg, resolve) {
     for (const f of ["pannellum.js", "pannellum.css"]) if (!fs.existsSync(resolve(r.vendor + f))) out.push(`falta ${r.vendor}${f} (visor 360°): tiene que estar en public/vendor/`);
     for (const e of r.escenas || []) archivo(e.src, "jpe?g", PANO.maxBytes, `panorámica 360° (${e.id})`);
   }
+  if (/<script[^>]+three|<canvas\b/.test(markup)) out.push("escena 3D en el HTML: Three.js y el lienzo los pone el JavaScript al pulsar (vuelve a generarla)");
+  const es = cfg && cfg.escena;
+  if (es) {
+    if (!fs.existsSync(resolve(es.vendor))) out.push(`falta ${es.vendor} (escena 3D): npm run vendor:three`);
+    glb(es.src, "escena 3D");
+  }
   if (/<model-viewer\b|model-viewer[\w.-]*\.js"/.test(markup)) out.push("visor 3D en el HTML: model-viewer lo carga el JavaScript al pulsar (vuelve a generarla)");
   const mo = cfg && cfg.modelos;
   if (mo) {
     for (const f of [mo.vendor + "model-viewer.min.js", mo.meshopt]) if (!fs.existsSync(resolve(f))) out.push(`falta ${f} (visor 3D): tiene que estar en public/vendor/`);
-    for (const it of mo.items || []) {
-      archivo(it.src, "glb", MODELO.maxBytes, "modelo 3D");
-      const f = resolve(it.src);
-      if (!/\.glb$/i.test(it.src) || !fs.existsSync(f)) continue;
-      const ext = extensionesGlb(f);
-      if (!ext) out.push(`modelo 3D que no es un GLB válido: ${it.src}`);
-      else for (const x of ["KHR_draco_mesh_compression", "KHR_texture_basisu"]) if (ext.includes(x)) out.push(`modelo 3D con ${x}: el visor tendría que bajar su decodificador de fuera (vuelve a generarla)`);
-    }
+    for (const it of mo.items || []) glb(it.src, "modelo 3D");
   }
   return out;
+  // GLB: peso, que sea un GLB y que no exija decodificadores que el visor tendría que bajar de fuera.
+  function glb(src, que) {
+    archivo(src, "glb", MODELO.maxBytes, que);
+    const f = resolve(src);
+    if (!/\.glb$/i.test(src) || !fs.existsSync(f)) return;
+    const ext = extensionesGlb(f);
+    if (!ext) out.push(`${que} que no es un GLB válido: ${src}`);
+    else for (const x of ["KHR_draco_mesh_compression", "KHR_texture_basisu"]) if (ext.includes(x)) out.push(`${que} con ${x}: el visor tendría que bajar su decodificador de fuera (vuelve a generarla)`);
+  }
 }
 
 // Extensiones que exige un GLB (cabecera JSON). null si no es un GLB.

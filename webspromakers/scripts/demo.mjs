@@ -22,6 +22,7 @@ const IDIOMAS_INFO = {
 export const PANNELLUM = "/vendor/pannellum-2.5.7/"; // alojado en public/vendor/: no se borra nunca una versión usada
 export const MODEL_VIEWER = "/vendor/model-viewer-4.4.0/";
 export const MESHOPT = "/vendor/meshopt-1.3.0/meshopt_decoder.js";
+export const THREE_ESCENA = "/vendor/three-0.187.0/escena.min.js"; // npm run vendor:three
 const OG_LOCALE = { en: "en_US", ms: "ms_MY", zh: "zh_CN", es: "es_ES" };
 const UNA_SOLA_VARIANTE = ["Archivo Black", "DM Serif Display"];
 const leer = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
@@ -80,6 +81,8 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   for (const c of d.oferta.categorias) for (const it of c.items) pedir(ref(it.foto), nicho.oferta === "lista" ? 240 : 700);
   const listaModelos = (d.multimedia && d.multimedia.modelos) || [];
   for (const mo of listaModelos) pedir(ref(mo.poster), 900);
+  const datosEscena = (d.multimedia && d.multimedia.escena) || null;
+  if (datosEscena) pedir(ref(datosEscena.poster), 1200);
 
   const dirOut = path.join(dirSalida, slug);
   const { fotos, errores: errFotos } = await procesar(pedidas, path.join(dirNegocio, "fotos"), path.join(dirOut, "img"));
@@ -145,13 +148,20 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     uno: listaModelos.length === 1,
     items: listaModelos.map((mo) => ({ nombre: mo.nombre, descripcion: mo.descripcion || null, posterHtml: img(mo.poster, mo.nombre) }))
   } : null;
+  const escena = datosEscena ? {
+    titulo: datosEscena.titulo || null,
+    sub: datosEscena.subtitulo || null,
+    posterHtml: img(datosEscena.poster, datosEscena.titulo || d.nombre),
+    vistas: (datosEscena.vistas || []).length ? datosEscena.vistas.map((v) => ({ nombre: v.nombre })) : null
+  } : null;
+  if (datosEscena && datosEscena.origen.ia) avisos.push("escena 3D hecha con IA: que el dueño la apruebe antes de enseñarla");
   for (const mo of listaModelos) if (mo.origen.ia) avisos.push(`modelo 3D "${mo.id}" hecho con IA: que el dueño lo apruebe antes de enseñarlo`);
 
   const k = d.contacto;
   const wa = !!k.whatsapp;
   const reserva = !!d.reserva && wa;
   const secciones = ordenSecciones(nicho);
-  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, recorrido: escenas.length > 0, modelos: false, reserva, visita: true };
+  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, recorrido: escenas.length > 0, modelos: false, escena: false, reserva, visita: true };
   const nav = secciones.filter((id) => enNav[id]).map((id) => ({ id, clave: motor.uiClave("nav." + id), texto: ui["nav." + id][principal] }));
   const redes = [["instagram", "Instagram", "ig"], ["facebook", "Facebook", "fb"], ["tiktok", "TikTok", "tt"]].filter(([r]) => k[r]).map(([r, nombre, icono]) => ({ url: k[r], nombre, icono }));
 
@@ -165,7 +175,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
 
   const ctx = {
     d, slug, url, titulo, banner, nav, redes, galeria, categorias, opciones, reservaFoto, sobreFotos: sobreFotos.length ? sobreFotos : null,
-    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios, heroVideo, heroMov, heroAnim: !!(heroVideo || heroMov), recorrido, modelos,
+    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios, heroVideo, heroMov, heroAnim: !!(heroVideo || heroMov), recorrido, modelos, escena,
     variasCategorias: categorias.length > 1,
     variosIdiomas: idiomas.length > 1,
     idiomaCorto: IDIOMAS_INFO[principal].short,
@@ -187,14 +197,14 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   // ---------- CSS y JS incrustados (la propuesta no depende de cambios futuros en las plantillas) ----------
   const fuentes = d.fuentes || nicho.fuentes;
   const vars = `:root { --bg: ${d.colores.fondo}; --bg2: ${d.colores.fondo2}; --tx: ${d.colores.texto}; --ac: ${d.colores.acento}; --ac2: ${d.colores.acento2}; --ac-tx: ${lum(d.colores.acento) > 0.4 ? "#111" : "#fff"}; --fh: "${fuentes.titulos}"; --ft: "${fuentes.texto}"; }`;
-  ctx.css = [leer("public", "assets", "css", "demo-base.css"), vars, leer("plantillas", "_comun", "base.css"), leer("plantillas", d.nicho, "style.css"), ...(modelos ? [leer("plantillas", "_comun", "modelos.css")] : [])].join("\n");
+  ctx.css = [leer("public", "assets", "css", "demo-base.css"), vars, leer("plantillas", "_comun", "base.css"), leer("plantillas", d.nicho, "style.css"), ...(modelos ? [leer("plantillas", "_comun", "modelos.css")] : []), ...(escena ? [leer("plantillas", "_comun", "escena.css")] : [])].join("\n");
 
   // Secciones reutilizables: cada nicho elige cuáles y en qué orden (nicho.json → "secciones").
   const parciales = {
     "oferta-items": leer("plantillas", "_comun", `oferta-${nicho.oferta}.html`),
     formulario: leer("plantillas", "_comun", `form-${nicho.formulario}.html`),
-    // "modelos" solo entra si hay modelos: así las propuestas sin 3D salen idénticas a antes.
-    cuerpo: ["portada", ...secciones.filter((n) => n !== "modelos" || modelos)].map((n) => `{{> ${n}}}`).join("\n\n")
+    // "modelos" y "escena" solo entran si hay 3D: así las propuestas sin 3D salen idénticas a antes.
+    cuerpo: ["portada", ...secciones.filter((n) => (n !== "modelos" || modelos) && (n !== "escena" || escena))].map((n) => `{{> ${n}}}`).join("\n\n")
   };
   for (const n of [...SECCIONES, "portada", "anim-btn", "cabecera", "pie", "barra"]) parciales[n] = leer("plantillas", "_comun", "secciones", `${n}.html`);
   const motorPagina = crearMotorConParciales(motor, parciales);
@@ -208,8 +218,9 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   motor.uiClave("form.intro");
   motor.uiClave("mapa");
   for (const key of Object.keys(ui).filter((x) => x.startsWith("val."))) for (const l of idiomas) motor.dict[l][key] = ui[key][l];
-  if (recorrido || modelos) motor.uiClave("recorrido.cargando");
+  if (recorrido || modelos || escena) motor.uiClave("recorrido.cargando");
   if (modelos) for (const c of ["modelos.ver", "modelos.ar", "modelos.error"]) motor.uiClave(c);
+  if (escena) for (const c of ["escena.ver", "escena.ayuda", "modelos.error"]) motor.uiClave(c);
 
   const config = {
     contact: { whatsapp: k.whatsapp || "", phone: k.telefono || "", email: k.email || "" },
@@ -228,6 +239,11 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     vendor: MODEL_VIEWER, meshopt: MESHOPT,
     items: listaModelos.map((mo) => ({ src: media.modelos.get(mo.id).src, ar: !!mo.ar, alt: esIdiomas(mo.nombre) ? motor.registrar(mo.nombre) : null, altPlano: esIdiomas(mo.nombre) ? null : String(mo.nombre) }))
   };
+  if (escena) config.escena = {
+    vendor: THREE_ESCENA, src: media.escena.src,
+    vistas: (datosEscena.vistas || []).map((v) => ({ camara: v.camara, objetivo: v.objetivo })),
+    puntos: (datosEscena.puntos || []).map((p) => ({ posicion: p.posicion, texto: esIdiomas(p.texto) ? motor.registrar(p.texto) : null, textoPlano: esIdiomas(p.texto) ? null : String(p.texto) }))
+  };
   const sprite = leer("public", "assets", "js", "demo.js").match(/var SPRITE = ('[\s\S]*?');\n/);
   if (!sprite) throw new Error("no encuentro los iconos (SPRITE) en public/assets/js/demo.js");
   const textos = idiomas.map((l) => `WPM.addStrings(${JSON.stringify(l)}, ${JSON.stringify(motor.dict[l])});`).join("\n");
@@ -237,7 +253,8 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     textos,
     `window.PP_SPRITE = ${sprite[1]};`,
     leer("plantillas", "_comun", "motor.js"),
-    ...(modelos ? [leer("plantillas", "_comun", "motor-3d.js")] : [])
+    ...(modelos ? [leer("plantillas", "_comun", "motor-3d.js")] : []),
+    ...(escena ? [leer("plantillas", "_comun", "motor-escena.js")] : [])
   ].join("\n");
   html = html.replace("/*__SCRIPTS__*/", () => js.replace(/<\/script/gi, "<\\/script"));
 
@@ -261,7 +278,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     url, dir: dirOut, avisos,
     placeholders: placeholders(d),
     fotos: [...fotos.values()].map((x) => ({ src: x.src, kb: Math.ceil(x.bytes / 1024) })),
-    media: [...(media.video ? [media.video.movil, media.video.grande] : []), ...[...media.panoramas.values()].map((x) => ({ src: x.src, kb: x.kb })), ...[...media.modelos.values()].map((x) => ({ src: x.src, kb: x.kb, triangulos: x.triangulos }))],
+    media: [...(media.video ? [media.video.movil, media.video.grande] : []), ...[...media.panoramas.values()].map((x) => ({ src: x.src, kb: x.kb })), ...[...media.modelos.values()].map((x) => ({ src: x.src, kb: x.kb, triangulos: x.triangulos })), ...(media.escena ? [{ src: media.escena.src, kb: media.escena.kb, triangulos: media.escena.triangulos }] : [])],
     bytesHtml: Buffer.byteLength(html)
   };
 }
@@ -276,13 +293,15 @@ function crearMotorConParciales(motor, parciales) {
 }
 
 // Secciones que puede ordenar cada nicho. La portada va siempre primero; la cabecera, el pie y la barra de acciones, siempre.
-export const SECCIONES = ["destacados", "sobre", "oferta", "modelos", "galeria", "recorrido", "reserva", "visita"];
+export const SECCIONES = ["destacados", "sobre", "oferta", "modelos", "galeria", "recorrido", "escena", "reserva", "visita"];
 export function ordenSecciones(nicho) {
   let lista = nicho.secciones || SECCIONES;
   // El recorrido 360° solo sale si el negocio tiene panorámicas. Si el nicho no dice dónde va: después de la galería (o de la oferta).
   if (!lista.includes("recorrido")) { lista = [...lista]; lista.splice(lista.indexOf(lista.includes("galeria") ? "galeria" : "oferta") + 1, 0, "recorrido"); }
   // Los modelos 3D (solo si hay): justo después de la oferta, porque enseñan una pieza de ella.
   if (!lista.includes("modelos")) { lista = [...lista]; lista.splice(lista.indexOf("oferta") + 1, 0, "modelos"); }
+  // La escena 3D (solo si hay): después del recorrido 360°, que a su vez va tras la galería o la oferta.
+  if (!lista.includes("escena")) { lista = [...lista]; lista.splice(lista.indexOf("recorrido") + 1, 0, "escena"); }
   const malas = lista.filter((n) => !SECCIONES.includes(n));
   if (malas.length) throw new Error(`nicho.json: secciones desconocidas: ${malas.join(", ")} (valen: ${SECCIONES.join(", ")})`);
   for (const n of ["oferta", "visita"]) if (!lista.includes(n)) throw new Error(`nicho.json: falta la sección obligatoria "${n}"`);

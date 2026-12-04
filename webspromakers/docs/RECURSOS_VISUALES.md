@@ -1,6 +1,6 @@
 # Recursos visuales avanzados: análisis y plan
 
-Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador (ver 2A abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (Three.js, Spline, Meshy, selección automática) y fases 3-4 sin empezar.
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha en local, sin publicar** (4-12-2026): escena 3D con Three.js (ver 2A y 2B abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (Spline, Meshy, selección automática) y fases 3-4 sin empezar.
 Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
 
 ---
@@ -193,6 +193,18 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - Al pulsar, en local sin compresión: model-viewer 1.045 KB, decodificador 29 KB y GLB 635 KB; ~12 s hasta verlo con 4G lenta. Cloudflare sirve el JS comprimido (~290 KB gzip), así que en producción será bastante menos: **sin medir todavía**.
   - Funciona: abrir, girar solo, foco con teclado, textos al cambiar de idioma, sin WebGL (se queda la foto con aviso, no baja nada), GLB que falla (aviso y se puede reintentar), "reducir movimiento" (no gira solo), la rueda del ratón no atrapa el scroll.
   - **Sin probar**: realidad aumentada en un Android o iPhone reales (en el emulador el botón no sale, como debe), y el arrastre táctil real.
+
+### Fase 2B: escena 3D con Three.js (4-12-2026, en local)
+
+- Para qué: espacios y conjuntos que se recorren girando la cámara, con vistas guardadas y etiquetas (villa, habitación, local, barco, maqueta de inmobiliaria). Para un objeto suelto sigue siendo mejor model-viewer (2A), que trae AR.
+- devDependencies nuevas (gratis, MIT): `three` 0.187.0 y `esbuild` 0.28.2. Three.js 0.187 ya no publica versión minificada (núcleo + módulo = 2,1 MB): `npm run vendor:three` (`scripts/vendor-three.mjs`) empaqueta solo lo que se usa (núcleo, GLTFLoader, OrbitControls, MeshoptDecoder, Raycaster) en `public/vendor/three-0.187.0/escena.min.js`: 655 KB, **164 KB con gzip** (model-viewer: 290 KB).
+- Código: `plantillas/_comun/secciones/escena.html`, `escena.css` y `motor-escena.js` (solo si hay escena); `multimedia.escena` en el generador, el validador y el check. El GLB usa el optimizador de 2A.
+- Optimización en el navegador: sin bucle continuo (pinta solo si algo cambia), para fuera de pantalla, resolución máxima ×2, antialias solo en pantallas de densidad 1, sin sombras en tiempo real (dos luces baratas), giro automático 15 s, etiquetas tapadas calculadas al pararse la cámara o cada 0,5 s.
+- Medido en la demo local del restaurante ficticio con una escena de prueba rotulada (comedor esquemático: 212 KB → 35 KB):
+  - Móvil, 4G lenta y CPU ×4: LCP 5,09 s con la escena frente a 5,13 s sin ella (y 5,27 / 4,68 s en una primera pareja de medidas en la que el elemento LCP cambió de imagen a vídeo: ruido). La foto de portada llega a la vez (5,06 / 5,08 s). 0 KB de Three.js y de GLB antes de pulsar. El HTML crece ~15 KB sin comprimir.
+  - Al pulsar, en local sin compresión (655 KB de JS + 35 KB de GLB): 5,6 s hasta verla con 4G lenta. En producción va comprimido (~165 KB): será bastante menos, **sin medir todavía**.
+  - Funciona: abrir, vistas (también antes de cargar: abre en esa vista), arrastrar con ratón, rueda que baja la página, etiquetas traducidas y escondidas tras las paredes, flechas del teclado, encuadre en móvil vertical (se abre el ángulo), 0 fotogramas cuando está quieta o fuera de pantalla, "reducir movimiento" (sin giro y vistas sin animación), sin WebGL (no baja nada), GLB o Three.js que fallan (aviso y reintento; Three.js no se baja dos veces), pérdida del contexto WebGL (vuelve la foto). Consola sin errores.
+  - **Sin probar**: arrastre con el dedo en un móvil real y rendimiento con una escena real grande (cerca de 100.000 triángulos con texturas).
 
 ## 8. Cosas sin confirmar
 

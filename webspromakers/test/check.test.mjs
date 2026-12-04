@@ -149,3 +149,41 @@ test("modelos 3D: pasa con el GLB del generador; falla sin visor, con GLB pesado
     fs.rmSync(vendor, { recursive: true, force: true });
   }
 });
+
+test("escena 3D: pasa con la escena del generador; falla sin Three.js o con el lienzo en el HTML", async () => {
+  const { crearGlb } = await import("./fixtures/glb.mjs");
+  const neg = path.join(path.dirname(pub), "negocios"), slug = "prueba-escena";
+  fs.cpSync(path.join(neg, SLUG), path.join(neg, slug), { recursive: true });
+  const d = JSON.parse(fs.readFileSync(path.join(neg, slug, "datos.json"), "utf8"));
+  d.multimedia = { escena: { archivo: "local.glb", poster: "portada.jpg", origen: { herramienta: "cliente", ia: false, marca_agua: false } } };
+  fs.writeFileSync(path.join(neg, slug, "datos.json"), JSON.stringify(d));
+  fs.mkdirSync(path.join(neg, slug, "media"), { recursive: true });
+  await crearGlb(path.join(neg, slug, "media", "local.glb"), { anillos: 30, gajos: 60, lado: 256 });
+  await generar(slug, { dirNegocios: neg, dirSalida: path.join(pub, "propuestas") });
+  const vendor = path.join(pub, "vendor"), html = path.join(pub, "propuestas", slug, "index.html"), html1 = fs.readFileSync(html, "utf8");
+  const glb = path.join(pub, "propuestas", slug, "media", "escena.glb");
+  fs.cpSync(path.join(RAIZ, "public", "vendor"), vendor, { recursive: true });
+  try {
+    let r = check();
+    assert.equal(r.code, 0, r.out);
+    fs.rmSync(path.join(vendor, "three-0.187.0"), { recursive: true });
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /falta \/vendor\/three-0\.187\.0\/escena\.min\.js/);
+    fs.cpSync(path.join(RAIZ, "public", "vendor"), vendor, { recursive: true });
+    fs.writeFileSync(glb, Buffer.alloc(2.1 * 1024 * 1024));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /escena 3D de más de 2048 KB/);
+    fs.rmSync(glb);
+    r = check();
+    assert.match(r.out, /falta escena 3D: media\/escena\.glb/);
+    fs.writeFileSync(html, html1.replace("</main>", "<canvas></canvas></main>"));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /escena 3D en el HTML/);
+  } finally {
+    fs.rmSync(path.join(pub, "propuestas", slug), { recursive: true, force: true });
+    fs.rmSync(vendor, { recursive: true, force: true });
+  }
+});

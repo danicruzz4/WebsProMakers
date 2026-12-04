@@ -435,3 +435,64 @@ test("modelos 3D: el validador pide GLB, póster, nombre y origen, y como mucho 
   d.multimedia = { modelos: [] };
   assert.match(validar(d, SLUG).join("\n"), /multimedia\.modelos: si se pone, lista con al menos un modelo/);
 });
+
+// ---------- escena 3D (Three.js) ----------
+const ESCENA_OK = () => ({
+  archivo: "local.glb", poster: "portada.jpg", origen: { herramienta: "cliente", ia: false, marca_agua: false },
+  vistas: [{ nombre: { en: "Overview", ms: "Gambaran", zh: "全景" }, camara: [6, 4, 6], objetivo: [0, 0, 0] }, { nombre: { en: "Bar", ms: "Bar", zh: "吧台" }, camara: [1, 2, 1], objetivo: [-2, 1, -2] }],
+  puntos: [{ posicion: [-2, 1.5, -2], texto: { en: "Bar", ms: "Bar", zh: "吧台" } }]
+});
+
+test("escena 3D: GLB optimizado, sección tras el recorrido y Three.js solo al pulsar", async () => {
+  const d = base();
+  d.multimedia = { escena: ESCENA_OK() };
+  const opts = conMedia("prueba-escena", d);
+  await crearGlb(path.join(opts.dirNegocios, "prueba-escena", "media", "local.glb"), { anillos: 60, gajos: 120, lado: 512 });
+  const r = await generar("prueba-escena", opts);
+  const g = leerGlb(path.join(r.dir, "media", "escena.glb"));
+  assert.ok(g.requeridas.includes("EXT_meshopt_compression"));
+  assert.ok(fs.statSync(path.join(r.dir, "media", "escena.glb")).size <= MODELO.maxBytes);
+  assert.equal(r.media.find((x) => x.src === "media/escena.glb").triangulos, g.triangulos);
+  const full = leerHtml(r), html = marcado(full);
+  const ids = [...html.matchAll(/<section class="section[^"]*" id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.equal(ids[ids.indexOf("galeria") + 1], "escena", "sin recorrido, va tras la galería");
+  assert.doesNotMatch(html, /href="#escena"/, "no ocupa sitio en el menú");
+  assert.match(html, /data-escena[\s\S]*?<img src="img\/[^"]+\.webp"[^>]*loading="lazy"/, "foto de la escena, diferida");
+  assert.match(html, /data-escena-vista="0" aria-pressed="false">[^]*?Overview/);
+  assert.match(html, /data-escena-vista="1"/);
+  assert.doesNotMatch(full, /<canvas|<script[^>]+three/, "Three.js no se carga de entrada");
+  const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
+  assert.equal(cfg.escena.vendor, "/vendor/three-0.187.0/escena.min.js");
+  assert.equal(cfg.escena.src, "media/escena.glb");
+  assert.deepEqual(cfg.escena.vistas[1], { camara: [1, 2, 1], objetivo: [-2, 1, -2] });
+  assert.match(cfg.escena.puntos[0].texto, /^p\.\d+$/, "el texto del punto se traduce");
+  assert.match(full, /import\(C\.vendor \+/, "Three.js se importa al pulsar");
+  assert.match(full, /\.esc-box/);
+  assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "public", "vendor", "three-0.187.0", "escena.min.js")), "falta el paquete de Three.js (npm run vendor:three)");
+  // Con recorrido 360°, la escena va justo después.
+  assert.deepEqual(ordenSecciones({}).slice(-4), ["recorrido", "escena", "reserva", "visita"]);
+  // Sin escena, no se añade ni el CSS ni el JS.
+  delete d.multimedia;
+  const sin = leerHtml(await generar("prueba-escena", negocio("prueba-escena", d)));
+  assert.doesNotMatch(sin, /esc-box|import\(C\.vendor|id="escena"/);
+});
+
+test("escena 3D: el validador pide GLB, póster, vistas y puntos con coordenadas", () => {
+  const d = base();
+  const s = ESCENA_OK();
+  s.archivo = "local.fbx"; delete s.poster; s.luz = true;
+  s.vistas.push({ nombre: { en: "X", ms: "X", zh: "X" }, camara: [1, 2], objetivo: [0, "a", 0] });
+  s.puntos = Array.from({ length: 9 }, () => ({ posicion: [0, 0, 0], texto: { en: "P", ms: "P", zh: "P" } }));
+  s.puntos[0] = { posicion: [0, 0, Infinity] };
+  d.multimedia = { escena: s, modelos: [PIEZA({ id: "escena" })] };
+  const err = validar(d, SLUG).join("\n");
+  assert.match(err, /multimedia\.escena\.archivo: formato no admitido \(\.glb\)/);
+  assert.match(err, /multimedia\.escena\.poster: obligatorio/);
+  assert.match(err, /multimedia\.escena\.luz: no existe/);
+  assert.match(err, /escena\.vistas\[2\]\.camara: obligatoria: \[x, y, z\]/);
+  assert.match(err, /escena\.vistas\[2\]\.objetivo: obligatorio/);
+  assert.match(err, /multimedia\.escena\.puntos: como mucho 8/);
+  assert.match(err, /escena\.puntos\[0\]\.posicion: obligatoria/);
+  assert.match(err, /escena\.puntos\[0\]\.texto: obligatorio/);
+  assert.match(err, /modelos\[0\]\.id: "escena" está reservado/);
+});

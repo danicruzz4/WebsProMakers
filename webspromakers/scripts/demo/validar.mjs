@@ -2,7 +2,7 @@
 // Devuelve la lista de errores (vacía = correcto). No inventa nada: si falta un
 // texto o un idioma, es un error, no un relleno silencioso.
 
-import { MODELO } from "./limites.mjs";
+import { MODELO, ESCENA } from "./limites.mjs";
 
 export const NICHOS = ["cafe", "restaurant", "hotel", "shop", "tours"];
 export const IDIOMAS = ["en", "ms", "zh", "es"];
@@ -103,8 +103,9 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function validarMultimedia(m, e, fotoMal) {
   if (typeof m !== "object" || Array.isArray(m)) return e("multimedia", "debe ser un objeto");
-  for (const k of Object.keys(m)) if (!["portada", "recorrido", "modelos"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido, modelos)");
+  for (const k of Object.keys(m)) if (!["portada", "recorrido", "modelos", "escena"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido, modelos, escena)");
   if (m.modelos != null) validarModelos(m.modelos, e, fotoMal);
+  if (m.escena != null) validarEscena(m.escena, e, fotoMal);
 
   const p = m.portada;
   if (p != null) {
@@ -156,6 +157,7 @@ function validarModelos(lista, e, fotoMal) {
     if (!mo || typeof mo !== "object" || Array.isArray(mo)) return e(ru, "debe ser un objeto");
     for (const k of Object.keys(mo)) if (!["id", "archivo", "nombre", "descripcion", "poster", "ar", "origen"].includes(k)) e(`${ru}.${k}`, "no existe (valen: id, archivo, nombre, descripcion, poster, ar, origen)");
     if (!ID.test(mo.id || "")) e(`${ru}.id`, "obligatorio: minúsculas, números y guiones (ej. silla-rattan)");
+    else if (mo.id === "escena") e(`${ru}.id`, '"escena" está reservado (es el archivo de la escena 3D): usa otro');
     else if (vistos.has(mo.id)) e(`${ru}.id`, `"${mo.id}" repetido`);
     vistos.add(mo.id);
     archivoMedia(mo.archivo, `${ru}.archivo`, MODELO_EXT, e);
@@ -165,6 +167,37 @@ function validarModelos(lista, e, fotoMal) {
     origen(mo.origen, `${ru}.origen`, e);
   });
 }
+
+// Escena 3D (Three.js): un GLB del espacio o del conjunto (local, habitación, barco, maqueta), con vistas de cámara y puntos.
+function validarEscena(s, e, fotoMal) {
+  const r = "multimedia.escena";
+  if (!s || typeof s !== "object" || Array.isArray(s)) return e(r, "debe ser un objeto");
+  for (const k of Object.keys(s)) if (!["archivo", "poster", "titulo", "subtitulo", "vistas", "puntos", "origen"].includes(k)) e(`${r}.${k}`, "no existe (valen: archivo, poster, titulo, subtitulo, vistas, puntos, origen)");
+  archivoMedia(s.archivo, `${r}.archivo`, MODELO_EXT, e);
+  if (!s.poster || fotoMal(s.poster)) e(`${r}.poster`, "obligatorio: foto o captura real de la escena en fotos/ (se ve hasta que se pulsa y si el 3D no carga)");
+  for (const k of ["titulo", "subtitulo"]) if (s[k] != null && !texto(s[k]) && (typeof s[k] !== "object" || Array.isArray(s[k]))) e(`${r}.${k}`, "si se pone, texto por idioma (o un texto) que no esté vacío");
+  origen(s.origen, `${r}.origen`, e);
+  const lista = (k, max) => {
+    if (s[k] == null) return [];
+    if (!Array.isArray(s[k])) { e(`${r}.${k}`, "debe ser una lista"); return []; }
+    if (s[k].length > max) e(`${r}.${k}`, `como mucho ${max}`);
+    return s[k];
+  };
+  lista("vistas", ESCENA.maxVistas).forEach((v, i) => {
+    const rv = `${r}.vistas[${i}]`;
+    if (!v || typeof v !== "object") return e(rv, "debe ser un objeto");
+    if (!v.nombre) e(`${rv}.nombre`, "obligatorio (nombre de la vista, por idioma)");
+    if (!vector(v.camara)) e(`${rv}.camara`, "obligatoria: [x, y, z], dónde está la cámara (en las unidades del modelo)");
+    if (!vector(v.objetivo)) e(`${rv}.objetivo`, "obligatorio: [x, y, z], hacia dónde mira la cámara");
+  });
+  lista("puntos", ESCENA.maxPuntos).forEach((p, i) => {
+    const rp = `${r}.puntos[${i}]`;
+    if (!p || typeof p !== "object") return e(rp, "debe ser un objeto");
+    if (!vector(p.posicion)) e(`${rp}.posicion`, "obligatoria: [x, y, z] (en las unidades del modelo)");
+    if (!p.texto) e(`${rp}.texto`, "obligatorio (texto del punto, por idioma)");
+  });
+}
+const vector = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === "number" && Number.isFinite(x));
 
 const angulo = (v, max) => typeof v === "number" && v >= -max && v <= max;
 

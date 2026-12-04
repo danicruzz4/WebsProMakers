@@ -52,7 +52,7 @@ Ejemplo completo: `test/fixtures/negocios/prueba-cafe-ejemplo/datos.json` (negoc
 | `contacto.instagram`, `facebook`, `tiktok` | no | URL completa `https://…` |
 | `reserva` | no | `true` añade un formulario que manda la petición por WhatsApp. Necesita WhatsApp |
 | `notas_internas` | no | Fuentes de los datos y observaciones. No se publica |
-| `multimedia` | no | Portada con movimiento o vídeo, recorrido 360° y modelos 3D. Ver abajo |
+| `multimedia` | no | Portada con movimiento o vídeo, recorrido 360°, modelos 3D y escena 3D. Ver abajo |
 
 Una foto puede ser el nombre de un archivo de `fotos/`, una URL `https://` (el generador la descarga) o `{ "archivo": "…", "alt": {…} }` si quieres un texto alternativo propio.
 
@@ -72,7 +72,13 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
     { "id": "bolso-batik", "archivo": "bolso.glb", "poster": "bolso.jpg", "ar": true,
       "nombre": { "en": "Batik bag", "ms": "Beg batik" },
       "origen": { "herramienta": "cliente", "ia": false, "marca_agua": false } }
-  ]
+  ],
+  "escena": {
+    "archivo": "villa.glb", "poster": "villa-3d.jpg",
+    "vistas": [ { "nombre": { "en": "Pool", "ms": "Kolam" }, "camara": [8, 5, 8], "objetivo": [0, 0, 0] } ],
+    "puntos": [ { "posicion": [2, 1.5, -1], "texto": { "en": "Master bedroom", "ms": "Bilik utama" } } ],
+    "origen": { "herramienta": "cliente", "ia": false, "marca_agua": false }
+  }
 }
 ```
 
@@ -90,15 +96,25 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
 | `modelos[].poster` | Obligatorio: foto real de la pieza en `fotos/`. Se ve hasta que se pulsa "Ver en 3D" y si el 3D no puede abrirse |
 | `modelos[].nombre`, `descripcion` | Nombre (obligatorio) y descripción corta (opcional), por idioma. El nombre es también el texto alternativo del visor |
 | `modelos[].ar` | Opcional (`true`/`false`): botón "Verlo en tu espacio" en móviles con realidad aumentada (iPhone con Quick Look y Android con WebXR; donde no hay, el botón no sale). Pruébalo en un móvil real antes de enseñarlo |
-| `origen` | Obligatorio en vídeo, panorámicas y modelos: `herramienta` (cliente, insta360, hailuo…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` |
+| `escena` | Escena 3D con Three.js: un espacio o conjunto que el visitante recorre girando la cámara (villa, local, barco, maqueta de una obra). Una por propuesta. Sale "Explóralo en 3D" después del recorrido 360° (o de la galería), fuera del menú |
+| `escena.archivo` | GLB de `media/`. Pasa por el mismo optimizador que los modelos (≤ 100.000 triángulos, texturas WebP, meshopt, ≤ 2 MB). Unidades del modelo en metros, con el suelo en y = 0 |
+| `escena.poster` | Obligatorio: foto o captura real de la escena en `fotos/`, mejor horizontal. Se ve hasta que se pulsa y si el 3D no puede abrirse |
+| `escena.titulo`, `subtitulo` | Opcionales, por idioma. Por defecto "Explóralo en 3D" y "Arrastra de lado para girarla, pellizca para acercarte o elige una vista." |
+| `escena.vistas[]` | Opcional (máx. 6): botones que llevan la cámara a un sitio. `nombre` por idioma, `camara` [x, y, z] (dónde está) y `objetivo` [x, y, z] (a dónde mira). La primera es la de entrada. Sin vistas, la cámara encuadra la escena entera |
+| `escena.puntos[]` | Opcional (máx. 8): etiquetas sobre la escena. `posicion` [x, y, z] y `texto` por idioma. Se esconden si quedan detrás de una pared |
+| `origen` | Obligatorio en vídeo, panorámicas, modelos y escena: `herramienta` (cliente, insta360, hailuo…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` |
 
 Reglas que el generador comprueba:
 - Nada con marca de agua.
 - El recorrido 360° no puede ser generado con IA (`ia: true` da error): tiene que enseñar el local de verdad.
-- Un modelo 3D con `ia: true` (p. ej. hecho con Meshy desde fotos del producto) se acepta con aviso: el dueño tiene que aprobarlo antes de enseñarlo.
+- Un modelo 3D o una escena con `ia: true` (p. ej. hecho con Meshy desde fotos del producto) se acepta con aviso: el dueño tiene que aprobarlo antes de enseñarlo.
+- Un modelo no puede tener `id: "escena"` (es el nombre del archivo de la escena).
+- Las coordenadas de vistas y puntos se sacan del programa 3D (Blender: posición del objeto, con Y arriba al exportar a glTF) o probando en el navegador.
 - Para el vídeo hace falta ffmpeg, que se instala con `npm install` (paquete `ffmpeg-static`). Si falta, el generador lo dice.
 
 Cómo se comporta en la web:
 - El vídeo se descarga después de cargar la página. Hasta entonces se ve la foto de portada, que es también el póster del vídeo (misma URL, una sola descarga): así Google mide el LCP con la foto y no con el vídeo. No se descarga con "reducir movimiento", ahorro de datos o conexión 2G/3G: se queda la foto. Se para al salir de pantalla y tiene botón de pausa.
 - El visor 360° (Pannellum, en `public/vendor/pannellum-2.5.7/`) y las panorámicas solo se descargan al pulsar "Ver en 360°".
 - El visor 3D (model-viewer 4.4.0 y el decodificador de meshopt, en `public/vendor/`) y el GLB solo se descargan al pulsar "Ver en 3D" (~300 KB comprimido + el modelo). Gira solo, salvo con "reducir movimiento". La rueda del ratón no hace zoom, para no atrapar el scroll. Sin WebGL o si el modelo falla, se queda la foto con un aviso.
+- La escena 3D (Three.js 0.187, empaquetado con lo justo en `public/vendor/three-0.187.0/escena.min.js`, ~165 KB comprimido) y su GLB solo se descargan al pulsar "Explorar en 3D" o una vista. Gira sola 15 s (no con "reducir movimiento") y luego solo se pinta cuando alguien la mueve; fuera de pantalla no pinta. En el móvil, arrastrar en vertical sigue bajando por la página y en horizontal gira; se acerca con dos dedos. La rueda del ratón no hace zoom. Con el teclado: las flechas izquierda y derecha la giran. Sin WebGL, si falla la descarga o si el móvil pierde el contexto gráfico, vuelve la foto con un aviso y se puede reintentar.
+- Para actualizar Three.js: `npm i -D --save-exact three@<versión>`, `npm run vendor:three` (crea `public/vendor/three-<versión>/`), cambia `THREE_ESCENA` en `scripts/demo.mjs` y mide de nuevo. Una versión ya publicada no se sobrescribe.
