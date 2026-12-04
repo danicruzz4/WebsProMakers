@@ -185,6 +185,11 @@ export const GAMA_RM = {
   restaurante: [20, 60], cafe: [12, 30], hotel: [150, 500], tienda: [50, 300], tours: [100, 400], belleza: [80, 250],
   inmobiliaria: [400000, 1500000]
 };
+// Fotos de terceros: de clientes o de fichas ajenas (Google Maps, Tripadvisor…). Valen para enseñar la demo, pero la web
+// definitiva y cualquier vídeo hecho con ellas necesitan permiso del negocio o fotos propias.
+export const TERCEROS_URL = ["googleusercontent.com", "ggpht.com", "wanderlog", "tripadvisor", "bstatic.com", "agoda", "yelp"];
+// "pedir permiso" solo cuenta si la misma frase habla de fotos (no, p. ej., del logo).
+export const TERCEROS_NOTAS = /fotos?[^.]{0,80}(pedir|sin) permiso|(pedir|sin) permiso[^.]{0,40}fotos?|fotos? (de|en) (la ficha de )?(google|tripadvisor|booking|wanderlog|agoda)|fotos? de (clientes|usuarios)/i;
 // Fotos de banco: no son del negocio. Con ellas no se hace un vídeo que parezca el local.
 export const BANCOS = ["unsplash", "pexels", "pixabay", "freepik", "shutterstock", "istock", "adobe stock", "stock"];
 
@@ -198,12 +203,14 @@ export const AJUSTES = [
   [(p) => p.estilo === "elegante", "video", 1, "estilo elegante: el vídeo lento refuerza la sensación de calidad"],
   [(p) => p.estilo === "moderno", "spline", 2, "estilo moderno o creativo: una escena interactiva encaja con la marca"],
   [(p) => p.estilo === "moderno", "escena", 1, "estilo moderno"],
-  [(p) => p.estilo === "sobrio", "video", -1, "estilo sobrio: mejor sin vídeo de fondo"],
+  // En inmobiliarias el vídeo enseña la propiedad (es contenido, no decoración): el estilo sobrio no lo penaliza.
+  [(p) => p.estilo === "sobrio" && ["clinica", "servicios"].includes(p.sector), "video", -1, "estilo sobrio: mejor sin vídeo de fondo"],
   [(p) => p.estilo === "sobrio", "spline", -2, "estilo sobrio: los efectos restan seriedad"],
   [(p) => p.estilo === "casual", "spline", -1, "estilo casual y cercano: la escena 3D no encaja"],
   [(p) => p.gama === "alta", "video", 1, "gama alta: el cliente espera una presentación cuidada"],
   [(p) => p.gama === "alta" && ["hotel", "inmobiliaria"].includes(p.sector), "escena", 1, "gama alta: la maqueta 3D justifica el precio"],
   [(p) => p.gama === "economica", "spline", -1, "gama económica: el efecto no compensa"],
+  [(p) => p.gama === "economica", "recorrido", -1, "gama económica: el cliente decide por precio y cercanía; las fotos 360° no compensan el trabajo"],
   [(p) => p.sector === "tienda" && p.online, "recorrido", -2, "tienda online: no hay local que visitar"],
   [(p) => p.sector === "tienda" && p.online, "video", 1, "tienda online: sin tienda física, el vídeo del producto sustituye a tocarlo"]
 ];

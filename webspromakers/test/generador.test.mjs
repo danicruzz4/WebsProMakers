@@ -310,6 +310,8 @@ test("recorrido 360°: panorámicas comprimidas, vista previa y visor solo al pu
   assert.match(html, /<p class="pano-sub">[^<]*Drag to look around\.[^<]*<\/p>|<p class="pano-sub"><[^>]+>Drag to look around\.</, "subtítulo propio");
   assert.doesNotMatch(html, /Real 360° photos of the place/);
   assert.doesNotMatch(full, /<(?:script|link)[^>]+pannellum/, "Pannellum no se carga de entrada");
+  assert.match(full, /"ui\.recorrido\.error":"The 360° tour could not open on this device\."/, "aviso traducido sin WebGL (H1)");
+  assert.match(full, /"ui\.recorrido\.error":"Lawatan 360° tidak dapat dibuka/);
   const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
   assert.equal(cfg.recorrido.vendor, "/vendor/pannellum-2.5.7/");
   assert.deepEqual(cfg.recorrido.escenas.map((e) => [e.id, e.src, e.yaw]), [["terraza", "media/terraza.jpg", 20], ["sala", "media/sala.jpg", 0]]);

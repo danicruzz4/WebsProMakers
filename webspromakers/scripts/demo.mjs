@@ -238,6 +238,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   motor.uiClave("mapa");
   for (const key of Object.keys(ui).filter((x) => x.startsWith("val."))) for (const l of idiomas) motor.dict[l][key] = ui[key][l];
   if (recorrido || modelos || escena || spline) motor.uiClave("recorrido.cargando");
+  if (recorrido) motor.uiClave("recorrido.error");
   if (modelos) for (const c of ["modelos.ver", "modelos.ar", "modelos.error"]) motor.uiClave(c);
   if (escena) for (const c of ["escena.ver", "escena.ayuda", "modelos.error"]) motor.uiClave(c);
   if (spline) for (const c of ["escena.ver", "spline.ayuda", "modelos.error"]) motor.uiClave(c);

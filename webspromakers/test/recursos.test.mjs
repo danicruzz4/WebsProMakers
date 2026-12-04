@@ -12,7 +12,7 @@ import { ejecutar, analizar, args } from "../scripts/recursos.mjs";
 import { seleccionar, techo } from "../scripts/recursos/selector.mjs";
 import { perfilDe, inventario, medidas } from "../scripts/recursos/analizar.mjs";
 import { bloque } from "../scripts/recursos/informe.mjs";
-import { BANCOS, TOPE_NIVEL } from "../scripts/recursos/reglas.mjs";
+import { BANCOS, TOPE_NIVEL, SECTORES } from "../scripts/recursos/reglas.mjs";
 
 const RAIZ = path.resolve(import.meta.dirname, "..");
 const SIN_CLAVE = { PATH: process.env.PATH };
@@ -160,7 +160,8 @@ test("perfil deducido: sector por palabras enteras, público, gama y estilo", ()
   assert.equal(p({ nombre: "海鲜餐厅" }).perfil.sector, "restaurante", "palabras en chino");
   assert.equal(p({ nombre: "X" }).perfil.sector, "otro");
   assert.equal(p({ nombre: "X", idiomas: ["en", "ms", "zh"] }).perfil.publico.turistas, true, "página en chino: turistas");
-  assert.equal(p({ nombre: "X", zona: "Padang Matsirat" }).perfil.publico.turistas, false);
+  assert.equal(p({ nombre: "X", zona: "Padang Matsirat" }).perfil.publico.turistas, null, "sin pistas: desconocido, no «local» (H6)");
+  assert.equal(p({ nombre: "X", zona: "Padang Matsirat" }, { publico: { turistas: false } }).perfil.publico.turistas, false, "indicado: local");
   const gama = p({ nombre: "Resort", nicho: "hotel", oferta: { categorias: [{ items: [{ precio: "900" }, { precio: "700" }] }] } });
   assert.equal(gama.perfil.gama, "alta");
   assert.equal(gama.perfil.estilo, "elegante", "gama alta: estilo elegante");
@@ -169,6 +170,53 @@ test("perfil deducido: sector por palabras enteras, público, gama y estilo", ()
   assert.equal(p({ nombre: "X" }).perfil.presupuesto, "ninguno", "sin presupuesto: no se gasta");
   assert.equal(p({ nombre: "X" }).perfil.en_frio, true);
   assert.match(p({ nombre: "X" }, { sector: "barco" }).errores[0], /no existe/);
+});
+
+test("auditoría H2-H7: 3D sin Three.js doble, vídeo inmobiliario, estilo, fotos de terceros, público y 360° económico", async () => {
+  const val = (p, id) => p.recursos.find((r) => r.id === id).valor;
+  // H2: visor 3D y escena no se combinan solos (cada uno trae su Three.js); si ya están los dos en datos.json, se respetan con aviso.
+  const glbs = [{ archivo: "bolso.glb", bytes: 5e5, uso: "modelo", origen: { herramienta: "cliente", ia: false } }, { archivo: "tienda.glb", bytes: 5e5, uso: "escena", origen: { herramienta: "cliente", ia: false } }];
+  const previo = SECTORES.tienda.valor.escena;
+  SECTORES.tienda.valor.escena = 5;
+  try {
+    const tienda = PERFIL({ sector: "tienda", presupuesto: "alto", en_frio: false });
+    const solo = seleccionar(tienda, INV({ glb: glbs }), HERR);
+    assert.equal(solo.incluidos.filter((id) => id === "modelos" || id === "escena").length, 1, "solo uno de los dos");
+    assert.match(solo.recursos.find((r) => r.decision === "descartar" && (r.id === "modelos" || r.id === "escena")).porque, /dos veces/);
+    const pedidos = seleccionar(tienda, INV({ glb: glbs, multimedia: { modelos: [{ archivo: "bolso.glb" }], escena: { archivo: "tienda.glb" } } }), HERR);
+    assert.ok(pedidos.incluidos.includes("modelos") && pedidos.incluidos.includes("escena"), "pedidos en datos.json: se dejan los dos");
+    assert.ok(pedidos.avisos.some((a) => /dos veces/.test(a)));
+  } finally { SECTORES.tienda.valor.escena = previo; }
+  // H3: en inmobiliaria el estilo sobrio no resta al vídeo; en clínica sí.
+  const inmo = seleccionar(PERFIL({ sector: "inmobiliaria", estilo: "sobrio", gama: "desconocida" }), INV(), HERR);
+  assert.equal(val(inmo, "video"), 4);
+  assert.equal(decision(inmo, "video"), "incluir", "vídeo desde las fotos de la propiedad");
+  assert.equal(val(seleccionar(PERFIL({ sector: "clinica", estilo: "sobrio" }), INV(), HERR), "video"), 1);
+  // H4: en gama económica, las fuentes con serifa (elegidas por nosotros) no hacen el estilo "elegante".
+  const barato = perfilDe({ nombre: "Warung", nicho: "restaurant", idiomas: ["en", "ms"], fuentes: { titulos: "DM Serif Display" }, oferta: { categorias: [{ items: [{ precio: "5" }, { precio: "6" }] }] } });
+  assert.equal(barato.perfil.gama, "economica");
+  assert.equal(barato.perfil.estilo, "casual");
+  assert.match(barato.de.estilo, /gama económica/);
+  // H5: fotos de Google Maps o notas que piden permiso: valen para la demo, pero el vídeo desde fotos queda pendiente.
+  const d = path.join(tmp, "terceros");
+  fs.mkdirSync(path.join(d, "fotos"), { recursive: true });
+  for (const n of ["a", "b", "c"]) await sharp({ create: { width: 1800, height: 1200, channels: 3, background: "#777" } }).jpeg().toFile(path.join(d, "fotos", `${n}.jpg`));
+  const invG = inventario(d, { fotos: { portada: "https://lh3.googleusercontent.com/gps-cs-s/abc=w1600" } });
+  assert.match(invG.fotos.terceros, /googleusercontent\.com/);
+  assert.match(inventario(d, { notas_internas: "Fotos de la ficha de Google Maps: pedir permiso antes de la web definitiva." }).fotos.terceros, /permiso/);
+  assert.equal(inventario(d, { fotos: { portada: "a.jpg" } }).fotos.terceros, null, "fotos propias");
+  assert.equal(inventario(d, { notas_internas: "Pedir permiso para usar el logo." }).fotos.terceros, null, "permiso que no es de fotos");
+  const conTerceros = seleccionar(PERFIL({ sector: "hotel" }), invG, HERR);
+  assert.equal(decision(conTerceros, "video"), "pendiente");
+  assert.ok(conTerceros.recursos.find((r) => r.id === "video").pendiente.some((f) => /terceros/.test(f.texto)));
+  assert.ok(conTerceros.avisos.some((a) => /Fotos de terceros/.test(a)));
+  // H6: sin pistas, el público es desconocido (con aviso), no "local".
+  const desconocido = seleccionar(PERFIL({ publico: { turistas: null, chino: false, datos_limitados: false } }), INV(), HERR);
+  assert.ok(desconocido.avisos.some((a) => /Público desconocido/.test(a)));
+  assert.ok(!seleccionar(PERFIL({ sector: "clinica", publico: { turistas: null } }), INV(), HERR).avisos.some((a) => /Público desconocido/.test(a)), "en clínicas no cambia nada");
+  // H7: gama económica resta 1 al 360°.
+  assert.equal(val(seleccionar(PERFIL({ publico: { turistas: true }, gama: "economica" }), INV(), HERR), "recorrido"), 3);
+  assert.equal(val(seleccionar(PERFIL({ publico: { turistas: true }, gama: "media" }), INV(), HERR), "recorrido"), 4);
 });
 
 test("inventario: medidas, panorámicas, fotos de banco y lo que ya está en datos.json", async () => {

@@ -1,6 +1,6 @@
 # Recursos visuales avanzados: análisis y plan
 
-Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha** (4-12-2026, commit 307b810): escenas de Spline. **Fase 2D hecha** (4-12-2026, commit ad7b5b2): Meshy, sin probar contra la API real. **Fase 2E en local, sin publicar** (5-12-2026): selección automática de recursos con `npm run recursos` (ver 2A-2E abajo). Campos en `negocios/LEEME.md`. Fases 3-4 sin empezar.
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha** (4-12-2026, commit 307b810): escenas de Spline. **Fase 2D hecha** (4-12-2026, commit ad7b5b2): Meshy, sin probar contra la API real. **Fase 2E hecha** (5-12-2026, commit 0865541): selección automática de recursos con `npm run recursos` (ver 2A-2E abajo); auditoría y correcciones H1-H7 en `docs/AUDITORIA_MULTIMEDIA.md` (5-12-2026, sin commit). Campos en `negocios/LEEME.md`. Fases 3-4 sin empezar.
 Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
 
 ---
@@ -245,7 +245,7 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - Optimizador con un GLB tipo "calidad alta" (relieve irregular, 900.000 triángulos, textura PNG 2048 rotulada TEST): 24,2 MB → 583 KB y 95.000 triángulos en 1 s. Se ve en el visor de la demo del restaurante ficticio, con el crédito traducido, sin errores en consola.
   - **Sin probar**: una llamada real a Meshy, un modelo real de Meshy (forma, texturas, tiempo de generación) y si el plan gratuito deja descargar GLB a mano.
 
-### Fase 2E: selección automática de recursos (5-12-2026, en local)
+### Fase 2E: selección automática de recursos (5-12-2026, commit 0865541)
 
 - Para qué: decidir para cada negocio qué multimedia usar (vídeo, 360°, model-viewer, Three.js, Spline, Meshy o solo movimiento CSS), explicar por qué, decir de dónde sale cada recurso y qué falta. Sin instalar nada.
 - Código: `scripts/recursos.mjs` (`npm run recursos -- <slug>`) y `scripts/recursos/`: `reglas.mjs` (matriz por sector, ajustes, niveles y pesos de las fases 1-2D), `analizar.mjs` (perfil desde `datos.json`, inventario de `fotos/` y `media/`, herramientas), `selector.mjs` (función pura) e `informe.mjs` (informe y bloque para `datos.json`). No toca el generador ni las plantillas. Campo opcional `perfil` en `datos.json`, que solo lee el selector.

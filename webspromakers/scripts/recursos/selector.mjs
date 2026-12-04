@@ -44,6 +44,7 @@ export function fuentes(id, perfil, inv, herr, { bancos = [] } = {}) {
     }
     if (inv.fotos.horizontales >= 3) {
       if (inv.fotos.de_banco) o.push({ tipo: "bloqueado", texto: "vídeo desde fotos: las fotos son de banco, el vídeo parecería el local sin serlo" });
+      else if (inv.fotos.terceros) o.push({ tipo: "intervencion", texto: `vídeo desde fotos: son de terceros (${inv.fotos.terceros}); pedir permiso al negocio o fotos propias antes de hacerlo` });
       else if (herr.ffmpeg) o.push({ tipo: "generable", texto: `vídeo con zoom lento sobre 3-4 fotos reales del negocio (${inv.fotos.horizontales} horizontales ≥ 1600 px), FFmpeg, gratis` });
       else o.push({ tipo: "falta", texto: "vídeo desde fotos: falta FFmpeg (npm install instala ffmpeg-static)" });
     }
@@ -101,7 +102,7 @@ function pesoDiferido(id, inv) {
 
 /**
  * @param {object} perfil   sector, tipo, online, objetivo, publico{turistas,chino,datos_limitados}, estilo, gama, presupuesto, en_frio, autorizado_pago
- * @param {object} inv      fotos{total,horizontales,de_banco}, videos[], panoramas[], glb[], spline, productos, multimedia
+ * @param {object} inv      fotos{total,horizontales,de_banco,terceros}, videos[], panoramas[], glb[], spline, productos, multimedia
  * @param {object} herr     ffmpeg, pannellum, modelViewer, three, meshyClave
  * @param {object} opciones nivel (forzado), bancos (palabras de fotos de banco)
  */
@@ -129,11 +130,17 @@ export function seleccionar(perfil, inv, herr, opciones = {}) {
   const cmp = (a, b) => { const x = prioridad(a), y = prioridad(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
   const pesados = rec.filter((r) => r.pesado).sort(cmp);
   let usados = 0, diferido = 0;
+  // Visor 3D (model-viewer) y escena (Three.js) llevan cada uno su Three.js: juntos se cargaría dos veces. Solo si ya
+  // están los dos en datos.json (los habéis pedido) se dejan juntos.
+  const puestos = puestosEnDatos(inv.multimedia);
+  const ambos3D = puestos.includes("modelos") && puestos.includes("escena");
   for (const r of pesados) {
     if (r.valor < UMBRAL.pesado) { r.decision = "descartar"; r.porque = r.valor <= 1 ? "no aporta en este negocio" : "aporta poco para lo que pesa"; continue; }
     if (idx(r.nivel) > idx(t)) { r.decision = "otro_nivel"; r.porque = `aporta, pero es de nivel ${NOMBRE_NIVEL[r.nivel]} (el techo es ${NOMBRE_NIVEL[t]})`; continue; }
     if (r.id === "spline" && por.escena.decision === "incluir") { r.decision = "descartar"; r.porque = "ya hay escena 3D (Three.js): dos escenas 3D sobran"; continue; }
     if (r.id === "escena" && por.spline.decision === "incluir") { r.decision = "descartar"; r.porque = "ya hay escena de Spline"; continue; }
+    const otro3D = { modelos: "escena", escena: "modelos" }[r.id];
+    if (otro3D && !ambos3D && por[otro3D].decision === "incluir") { r.decision = "descartar"; r.porque = `ya hay ${por[otro3D].nombre}: con los dos, Three.js se cargaría dos veces (~455 KB comprimidos). Si los queréis juntos, ponedlos en datos.json`; continue; }
     if (r.sinLibreria) { r.decision = "pendiente"; r.porque = "falta el visor en public/vendor/ (vuelve a generarlo o instálalo)"; continue; }
     if (!r.fuente) {
       r.decision = "pendiente";
@@ -159,9 +166,11 @@ export function seleccionar(perfil, inv, herr, opciones = {}) {
   // 5. Qué se hace solo, qué necesita a alguien, y avisos de honestidad.
   for (const r of rec) for (const b of r.bloqueado) avisos.push(`${r.nombre}: ${b.texto}.`);
   for (const r of incl) if (r.fuente.aviso) avisos.push(`${r.nombre}: ${r.fuente.texto}.`);
+  if (inv.fotos.terceros && !inv.fotos.de_banco) avisos.push(`Fotos de terceros (${inv.fotos.terceros}): valen para enseñar la demo, pero la web definitiva y cualquier vídeo con ellas necesitan permiso del negocio o fotos propias.`);
+  if (perfil.publico.turistas == null && ["hotel", "inmobiliaria", "restaurante", "cafe", "tours", "eventos"].includes(perfil.sector)) avisos.push("Público desconocido (no hay idioma chino ni zona turística concreta): si vende sobre todo a turistas, indica perfil.publico.turistas: true (sube el 360° y el vídeo).");
   if (inv.fotos.de_banco) avisos.push("Las fotos son de banco (no del negocio): sirven para una demo, pero la web real necesita fotos del negocio. No se presentan como el local.");
+  if (ambos3D) avisos.push("datos.json tiene visor 3D y escena 3D: si el visitante abre los dos, Three.js se carga dos veces (~455 KB comprimidos de más).");
   // Recursos ya puestos en datos.json que no aportan para este negocio.
-  const puestos = puestosEnDatos(inv.multimedia);
   for (const id of puestos) if (por[id].valor < (id === "movimiento" ? UMBRAL.movimiento : UMBRAL.pesado)) avisos.push(`datos.json ya tiene «${por[id].nombre}», que aquí vale ${por[id].valor}/5 (${sector.por[id]}): mejor quitarlo salvo que el dueño lo pida.`);
 
   return {

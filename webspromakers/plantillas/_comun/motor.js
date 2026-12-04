@@ -139,6 +139,17 @@
   function bindPano() {
     var R = CFG.recorrido, box = document.querySelector("[data-pano]");
     if (!R || !box) return;
+    // Sin WebGL, Pannellum no puede pintar: se avisa (traducido) sin descargar el visor ni las panorámicas.
+    function webgl() {
+      try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
+      catch (e) { return false; }
+    }
+    function aviso(on) {
+      var p = box.querySelector(".pano-aviso");
+      if (!on) { if (p) p.remove(); return; }
+      if (!p) { p = document.createElement("p"); p.className = "pano-aviso"; p.setAttribute("role", "status"); p.setAttribute("data-i18n", "ui.recorrido.error"); box.appendChild(p); }
+      p.textContent = t("ui.recorrido.error");
+    }
     var viewer = null, cargando = false, actual = R.escenas[0].id, btns = $all("[data-pano-escena]"), vista = box.innerHTML;
     function marcar(id) {
       actual = id;
@@ -171,7 +182,7 @@
       div.tabIndex = 0; // las flechas del teclado mueven la panorámica
       box.innerHTML = "";
       box.appendChild(div);
-      var base = { firstScene: actual, autoLoad: true, compass: false, mouseZoom: false, hfov: 100, sceneFadeDuration: quieto ? 0 : 700, strings: { loadingLabel: t("ui.recorrido.cargando") } };
+      var base = { firstScene: actual, autoLoad: true, compass: false, mouseZoom: false, hfov: 100, sceneFadeDuration: quieto ? 0 : 700, strings: { loadingLabel: t("ui.recorrido.cargando"), genericWebGLError: t("ui.recorrido.error"), fileAccessError: t("ui.recorrido.error"), unknownError: t("ui.recorrido.error") } };
       if (!quieto) { base.autoRotate = -2; base.autoRotateInactivityDelay = 5000; }
       try {
         viewer = window.pannellum.viewer(div, { "default": base, scenes: escenas });
@@ -186,6 +197,7 @@
       if (id) marcar(id);
       if (viewer) { if (id && viewer.getScene() !== id) viewer.loadScene(id); return; }
       if (cargando) return;
+      if (!webgl()) return aviso(true);
       cargando = true;
       if (window.pannellum) return crear();
       var css = document.createElement("link");

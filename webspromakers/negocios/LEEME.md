@@ -188,8 +188,8 @@ npm run recursos -- <slug> --json             # el plan completo en JSON
 ```
 
 Cómo decide:
-1. **Perfil** del negocio, deducido de `datos.json` y corregible con `perfil`: sector (por el nicho y por palabras del nombre y los textos), si es tienda online, público (turistas si la página va en chino o la zona es turística), gama (precio medio de la oferta), estilo (fuentes con serifa o fondo oscuro → elegante; clínicas, inmobiliarias y servicios → sobrio) y presupuesto.
-2. **Inventario** del material real: fotos horizontales de ≥ 1600 px, fotos 360° (2:1, ≥ 2048 px), vídeos, GLB y escenas de Spline de `fotos/` y `media/`, y lo que ya hay en `multimedia`. Detecta fotos de banco (Unsplash, Pexels… en las URL o en `notas_internas`) y material de prueba.
+1. **Perfil** del negocio, deducido de `datos.json` y corregible con `perfil`: sector (por el nicho y por palabras del nombre y los textos), si es tienda online, público (turistas si la página va en chino o la zona es turística; sin pistas, desconocido), gama (precio medio de la oferta), estilo (fuentes con serifa o fondo oscuro → elegante, salvo en gama económica; clínicas, inmobiliarias y servicios → sobrio) y presupuesto.
+2. **Inventario** del material real: fotos horizontales de ≥ 1600 px, fotos 360° (2:1, ≥ 2048 px), vídeos, GLB y escenas de Spline de `fotos/` y `media/`, y lo que ya hay en `multimedia`. Detecta fotos de banco (Unsplash, Pexels… en las URL o en `notas_internas`), fotos de terceros (Google Maps, Wanderlog, Tripadvisor… en las URL, o "pedir permiso" sobre fotos en `notas_internas`) y material de prueba.
 3. **Herramientas** que hay de verdad: FFmpeg, visores en `public/vendor/` y si hay clave de Meshy (solo si existe, nunca su valor).
 4. **Valor** de cada recurso (0-5) según el sector, con ajustes por público, estilo, gama y venta online. Por debajo de 4 (3 en el movimiento CSS) no aporta y se descarta.
 5. **Nivel**: el techo lo pone el presupuesto y el nivel final es el de lo que de verdad aporta (una clínica con presupuesto se queda en básico si nada más ayuda).
@@ -204,7 +204,8 @@ Cada recurso sale con su decisión: **incluir** (aporta y el material está o se
 
 Reglas que no se saltan:
 - Nunca da por bueno un 360° hecho con IA ni material de prueba como si fuera el local.
-- Con fotos de banco no propone un vídeo desde fotos: parecería el local sin serlo.
+- Con fotos de banco no propone un vídeo desde fotos: parecería el local sin serlo. Con fotos de terceros, el vídeo queda pendiente de permiso del negocio.
+- No combina visor 3D y escena 3D (cada uno carga su Three.js); si los ponéis los dos en `multimedia`, los respeta y avisa.
 - Nada de pago sin `autorizado_pago: true`, presupuesto medio o alto y que no sea una propuesta en frío. Sin presupuesto indicado, se supone ninguno y propuesta en frío.
 - Avisa si `multimedia` ya tiene algo que no aporta a ese negocio (por ejemplo un plato en 3D).
 - El bloque que propone para `datos.json` pone `RELLENAR` en lo que no se puede saber (origen, títulos, póster): el generador no lo acepta hasta completarlo.

@@ -53,7 +53,7 @@ export function texto(slug, plan, { de = {}, inv } = {}) {
   L.push("## Perfil", "", fila(["Dato", "Valor", "De dónde sale"]), fila(["---", "---", "---"]));
   L.push(fila(["Sector", `${p.sector}${p.tipo && p.tipo !== p.sector ? ` (${p.tipo})` : ""}${p.online ? ", online" : ""}`, de.sector || "indicado"]));
   L.push(fila(["Objetivo de la web", p.objetivo, "según el sector"]));
-  L.push(fila(["Público", [p.publico.turistas ? "turistas" : "local", p.publico.chino ? "chino" : null, p.publico.datos_limitados ? "datos limitados" : null].filter(Boolean).join(", "), de.turistas || "indicado"]));
+  L.push(fila(["Público", [p.publico.turistas === true ? "turistas" : p.publico.turistas === false ? "local" : "desconocido", p.publico.chino ? "chino" : null, p.publico.datos_limitados ? "datos limitados" : null].filter(Boolean).join(", "), de.turistas || "indicado"]));
   L.push(fila(["Estilo", p.estilo, de.estilo || "indicado"]));
   L.push(fila(["Gama", p.gama, de.gama || "indicada"]));
   L.push(fila(["Presupuesto", `${p.presupuesto}${p.en_frio ? " · propuesta en frío" : ""}${plan.pago ? " · pago autorizado" : " · sin pagos"}`, de.presupuesto || "indicado"]));

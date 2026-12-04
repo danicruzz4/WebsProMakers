@@ -22,6 +22,7 @@
   "recorrido.ver": { "en": "View in 360°", "ms": "Lihat dalam 360°", "zh": "360° 查看", "es": "Ver en 360°" },
   "recorrido.espacios": { "en": "Spaces", "ms": "Ruang", "zh": "空间", "es": "Espacios" },
   "recorrido.cargando": { "en": "Loading…", "ms": "Memuatkan…", "zh": "加载中…", "es": "Cargando…" },
+  "recorrido.error": { "en": "The 360° tour could not open on this device.", "ms": "Lawatan 360° tidak dapat dibuka pada peranti ini.", "zh": "此设备无法打开 360° 全景。", "es": "La visita 360° no se ha podido abrir en este dispositivo." },
   "nav.modelos": { "en": "In 3D", "ms": "Dalam 3D", "zh": "3D 展示", "es": "En 3D" },
   "modelos.titulo": { "en": "Take a closer look", "ms": "Lihat dengan lebih dekat", "zh": "近距离细看", "es": "Míralo de cerca" },
   "modelos.sub": { "en": "Tap to open the 3D view, then drag to turn it.", "ms": "Ketik untuk membuka paparan 3D, kemudian seret untuk memusingkannya.", "zh": "点按打开 3D 视图，然后拖动即可旋转。", "es": "Pulsa para abrir la vista 3D y arrastra para girarla." },

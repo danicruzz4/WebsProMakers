@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { PALABRAS, NICHO_SECTOR, ONLINE, ZONAS_TURISTICAS, OBJETIVO, ESTILO_SECTOR, ESTILOS, PRESUPUESTOS, GAMA_RM, BANCOS, SECTORES } from "./reglas.mjs";
+import { PALABRAS, NICHO_SECTOR, ONLINE, ZONAS_TURISTICAS, OBJETIVO, ESTILO_SECTOR, ESTILOS, PRESUPUESTOS, GAMA_RM, BANCOS, TERCEROS_URL, TERCEROS_NOTAS, SECTORES } from "./reglas.mjs";
 import { VIDEO_EXT, PANO_EXT, MODELO_EXT, SPLINE_EXT } from "../demo/validar.mjs";
 
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
@@ -58,12 +58,13 @@ export function perfilDe(d, extra = {}) {
   const zona = String(d.zona || "").toLowerCase();
   const pub = extra.publico || {};
   const turistaZona = ZONAS_TURISTICAS.some((z) => zona.includes(z));
+  // Sin pistas de turismo, el público es desconocido (null), no "local": no hay nada que diga que es local.
   const publico = {
-    turistas: pub.turistas ?? (idiomas.includes("zh") || turistaZona),
+    turistas: pub.turistas ?? (idiomas.includes("zh") || turistaZona ? true : null),
     chino: pub.chino ?? idiomas.includes("zh"),
     datos_limitados: pub.datos_limitados ?? false
   };
-  if (pub.turistas == null) de.turistas = publico.turistas ? (idiomas.includes("zh") ? "página en chino" : `zona turística (${d.zona})`) : "sin pistas de turismo";
+  if (pub.turistas == null) de.turistas = publico.turistas ? (idiomas.includes("zh") ? "página en chino" : `zona turística (${d.zona})`) : "sin pistas: indícalo en perfil.publico.turistas";
 
   // Gama: precio medio de la oferta en RM. Sin precios, desconocida (no se inventa).
   let gama = extra.gama;
@@ -83,7 +84,10 @@ export function perfilDe(d, extra = {}) {
   else {
     const f = d.fuentes?.titulos || "";
     const lum = luminancia(d.colores?.fondo);
+    // Las fuentes y los colores de datos.json los elegimos nosotros: en gama económica no bastan para decir "elegante".
+    const pistaElegante = SERIF.test(f) ? `títulos con serifa (${f})` : lum != null && lum < 0.05 ? "fondo oscuro" : null;
     if (ESTILO_SECTOR[sector]) { estilo = ESTILO_SECTOR[sector]; de.estilo = `por defecto en ${sector}`; }
+    else if (pistaElegante && gama === "economica") { estilo = "casual"; de.estilo = `gama económica (${pistaElegante} no cuenta: es diseño nuestro)`; }
     else if (SERIF.test(f)) { estilo = "elegante"; de.estilo = `títulos con serifa (${f})`; }
     else if (lum != null && lum < 0.05) { estilo = "elegante"; de.estilo = "fondo oscuro"; }
     else if (gama === "alta") { estilo = "elegante"; de.estilo = "gama alta"; }
@@ -148,6 +152,8 @@ export function inventario(dirNegocio, d) {
   const notas = textos(d.notas_internas).join(" ");
   const bancoUrl = refFotos.some((r) => /^https?:/.test(r) && BANCOS.some((b) => r.toLowerCase().includes(b)));
   const de_banco = bancoUrl || BANCOS.some((b) => notas.includes(b));
+  const terceroUrl = refFotos.find((r) => /^https?:/.test(r) && TERCEROS_URL.some((t) => r.toLowerCase().includes(t)));
+  const terceros = terceroUrl ? `fotos enlazadas de ${terceroUrl.replace(/^https?:\/\/([^/?#]+).*$/i, "$1")}` : TERCEROS_NOTAS.test(notas) ? "las notas internas piden permiso o citan fotos ajenas" : null;
 
   // Panorámicas: las del recorrido de datos.json (con su origen) y las equirectangulares sueltas de media/ o fotos/.
   const enRecorrido = new Map((m.recorrido?.escenas || []).map((e) => [e.archivo, e.origen]));
@@ -168,7 +174,7 @@ export function inventario(dirNegocio, d) {
 
   const items = (d.oferta?.categorias || []).flatMap((c) => c.items || []);
   return {
-    fotos: { total: normales.length, horizontales: normales.filter((f) => f.ancho >= 1600 && f.ancho > f.alto).length, de_banco },
+    fotos: { total: normales.length, horizontales: normales.filter((f) => f.ancho >= 1600 && f.ancho > f.alto).length, de_banco, terceros },
     videos, panoramas: panos, glb, spline,
     productos: items.filter((it) => it.foto).length,
     multimedia: m
