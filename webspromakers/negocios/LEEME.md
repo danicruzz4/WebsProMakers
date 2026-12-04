@@ -87,5 +87,5 @@ Reglas que el generador comprueba:
 - Para el vídeo hace falta ffmpeg, que se instala con `npm install` (paquete `ffmpeg-static`). Si falta, el generador lo dice.
 
 Cómo se comporta en la web:
-- El vídeo se descarga después de cargar la página. No se descarga con "reducir movimiento", ahorro de datos o conexión 2G/3G: se queda la foto. Se para al salir de pantalla y tiene botón de pausa.
+- El vídeo se descarga después de cargar la página. Hasta entonces se ve la foto de portada, que es también el póster del vídeo (misma URL, una sola descarga): así Google mide el LCP con la foto y no con el vídeo. No se descarga con "reducir movimiento", ahorro de datos o conexión 2G/3G: se queda la foto. Se para al salir de pantalla y tiene botón de pausa.
 - El visor 360° (Pannellum, en `public/vendor/pannellum-2.5.7/`) y las panorámicas solo se descargan al pulsar "Ver en 360°".

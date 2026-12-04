@@ -109,16 +109,23 @@
     var src = pic.getAttribute("data-video-movil");
     if (!src) return;
     if (quieto || lenta) { if (btn) btn.hidden = true; return; }
+    // El <video> se pone ya, con la foto de portada como póster (la misma URL que eligió el <img>: no se
+    // descarga dos veces), y el vídeo se pide después de cargar la página. Así Chrome mide el LCP con el
+    // póster y no con el primer fotograma del vídeo, que llega segundos más tarde.
+    var img = pic.querySelector("img");
+    video = document.createElement("video");
+    video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
+    video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("aria-hidden", "true");
+    // currentSrc solo es fiable cuando la foto ha cargado; antes puede dar la del src y no la del srcset.
+    function poster() { if (video && img.currentSrc) video.poster = img.currentSrc; }
+    if (img) { if (img.complete) poster(); else img.addEventListener("load", poster); }
+    video.addEventListener("error", function () { if (video) video.remove(); video = null; if (btn) btn.hidden = true; });
+    pic.insertBefore(video, img ? img.nextSibling : pic.firstChild);
     function cargar() {
+      if (!video) return;
       var grande = window.matchMedia("(min-width: 761px)").matches;
-      video = document.createElement("video");
-      video.muted = true; video.loop = true; video.playsInline = true; video.autoplay = !pausado;
-      video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("aria-hidden", "true");
-      video.addEventListener("playing", function () { video.classList.add("is-on"); });
-      video.addEventListener("error", function () { if (video) video.remove(); video = null; if (btn) btn.hidden = true; });
+      video.autoplay = !pausado;
       video.src = pic.getAttribute(grande ? "data-video-grande" : "data-video-movil");
-      var img = pic.querySelector("img");
-      pic.insertBefore(video, img ? img.nextSibling : pic.firstChild);
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
         if (!video) return;
         if (es[0].isIntersecting) { if (!pausado) video.play().catch(function () {}); } else video.pause();
