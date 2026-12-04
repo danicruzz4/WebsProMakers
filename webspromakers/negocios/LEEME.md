@@ -78,6 +78,10 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
     "vistas": [ { "nombre": { "en": "Pool", "ms": "Kolam" }, "camara": [8, 5, 8], "objetivo": [0, 0, 0] } ],
     "puntos": [ { "posicion": [2, 1.5, -1], "texto": { "en": "Master bedroom", "ms": "Bilik utama" } } ],
     "origen": { "herramienta": "cliente", "ia": false, "marca_agua": false }
+  },
+  "spline": {
+    "url": "https://prod.spline.design/<id>/scene.splinecode", "poster": "terraza-spline.jpg",
+    "origen": { "herramienta": "spline", "ia": false, "marca_agua": true }
   }
 }
 ```
@@ -102,10 +106,15 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
 | `escena.titulo`, `subtitulo` | Opcionales, por idioma. Por defecto "Explóralo en 3D" y "Arrastra de lado para girarla, pellizca para acercarte o elige una vista." |
 | `escena.vistas[]` | Opcional (máx. 6): botones que llevan la cámara a un sitio. `nombre` por idioma, `camara` [x, y, z] (dónde está) y `objetivo` [x, y, z] (a dónde mira). La primera es la de entrada. Sin vistas, la cámara encuadra la escena entera |
 | `escena.puntos[]` | Opcional (máx. 8): etiquetas sobre la escena. `posicion` [x, y, z] y `texto` por idioma. Se esconden si quedan detrás de una pared |
-| `origen` | Obligatorio en vídeo, panorámicas, modelos y escena: `herramienta` (cliente, insta360, hailuo…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` |
+| `spline` | Escena hecha en Spline (opcional; una por propuesta). Para una escena decorativa o interactiva ya diseñada en Spline. Sale después de la escena 3D (o de la galería), fuera del menú, con "Explorar en 3D". Para un espacio propio con vistas y etiquetas es mejor `escena` (Three.js, autoalojado y más ligero) |
+| `spline.url` | La URL que da Spline al exportar. **Recomendada**: Export → Viewer o Code → `https://prod.spline.design/<id>/scene.splinecode` (visor oficial). También vale la Public URL `https://my.spline.design/<nombre>/` (iframe), pero controla menos: en el móvil puede atrapar el scroll y no se sabe si la escena falla |
+| `spline.archivo` | En lugar de `url`: el `.splinecode` descargado (Export → Code → icono de descarga; el plan gratuito puede no dejarlo) en `media/`. Se copia tal cual, ≤ 3 MB |
+| `spline.poster` | Obligatorio: captura real de la escena en `fotos/`. Se ve hasta que se pulsa y si Spline no carga |
+| `spline.titulo`, `subtitulo` | Opcionales, por idioma. Por defecto "Explóralo en 3D" y "Arrastra para explorarla. Se abre al pulsar, así la página sigue siendo rápida." |
+| `origen` | Obligatorio en vídeo, panorámicas, modelos, escena y Spline: `herramienta` (cliente, insta360, hailuo, spline…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` (en Spline puede ser `true`: ver abajo) |
 
 Reglas que el generador comprueba:
-- Nada con marca de agua.
+- Nada con marca de agua. Excepción: Spline con el logo "Built with Spline" del plan gratuito (`marca_agua: true`), que se acepta con aviso para las demos. Para la web definitiva hace falta el plan Hobby de Spline (lo quita) o quitar la escena.
 - El recorrido 360° no puede ser generado con IA (`ia: true` da error): tiene que enseñar el local de verdad.
 - Un modelo 3D o una escena con `ia: true` (p. ej. hecho con Meshy desde fotos del producto) se acepta con aviso: el dueño tiene que aprobarlo antes de enseñarlo.
 - Un modelo no puede tener `id: "escena"` (es el nombre del archivo de la escena).
@@ -117,4 +126,6 @@ Cómo se comporta en la web:
 - El visor 360° (Pannellum, en `public/vendor/pannellum-2.5.7/`) y las panorámicas solo se descargan al pulsar "Ver en 360°".
 - El visor 3D (model-viewer 4.4.0 y el decodificador de meshopt, en `public/vendor/`) y el GLB solo se descargan al pulsar "Ver en 3D" (~300 KB comprimido + el modelo). Gira solo, salvo con "reducir movimiento". La rueda del ratón no hace zoom, para no atrapar el scroll. Sin WebGL o si el modelo falla, se queda la foto con un aviso.
 - La escena 3D (Three.js 0.187, empaquetado con lo justo en `public/vendor/three-0.187.0/escena.min.js`, ~165 KB comprimido) y su GLB solo se descargan al pulsar "Explorar en 3D" o una vista. Gira sola 15 s (no con "reducir movimiento") y luego solo se pinta cuando alguien la mueve; fuera de pantalla no pinta. En el móvil, arrastrar en vertical sigue bajando por la página y en horizontal gira; se acerca con dos dedos. La rueda del ratón no hace zoom. Con el teclado: las flechas izquierda y derecha la giran. Sin WebGL, si falla la descarga o si el móvil pierde el contexto gráfico, vuelve la foto con un aviso y se puede reintentar.
+- La escena de Spline (visor oficial 2.0.229, solo WebGL, ~720 KB comprimido, desde `cdn.spline.design`; no se autoaloja porque no tiene licencia que lo permita) y la escena solo se descargan al pulsar "Explorar en 3D". Al acercar el dedo o el ratón se abre ya la conexión con Spline. Antes de montar el visor se comprueba que la escena existe (si no, aviso en menos de 1 s). Fuera de pantalla se para (el visor de Spline pinta siempre mientras se ve). En el móvil, arrastrar en vertical sigue bajando por la página; la rueda del ratón no la mueve. Sin WebGL, con menos de 1 GB de memoria, si el visor no baja o si no termina en 45 s, vuelve la foto con un aviso y se puede reintentar. Lo que haga la escena (animaciones, zoom, eventos) se decide en Spline, no aquí: con "reducir movimiento" la escena sigue animándose si así se hizo en Spline (mejor escenas sin animación automática). Un `.splinecode` dañado no se detecta hasta abrirlo (aviso a los 45 s): abre siempre la demo y prueba la escena antes de enseñarla.
+- Para actualizar el visor de Spline: cambia la versión en `SPLINE_VIEWER` (`scripts/demo.mjs`), regenera la demo y prueba abrirla, la pausa fuera de pantalla y los fallos (usa `stop()`/`play()` internos del visor; si dejan de existir, la escena sigue funcionando pero sin pausa).
 - Para actualizar Three.js: `npm i -D --save-exact three@<versión>`, `npm run vendor:three` (crea `public/vendor/three-<versión>/`), cambia `THREE_ESCENA` en `scripts/demo.mjs` y mide de nuevo. Una versión ya publicada no se sobrescribe.

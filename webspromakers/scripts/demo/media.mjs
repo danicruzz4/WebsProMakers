@@ -4,6 +4,7 @@
 //   horizontal en una pantalla vertical se amplía unas 5 veces y se ve borroso.
 // - Panorámicas 360° → JPEG equirectangular de 4096 px como máximo + vista previa WebP.
 // - Modelos 3D y escena 3D → GLB optimizado (modelos.mjs; se carga solo si hay alguno).
+// - Escena de Spline autoalojada (.splinecode) → se copia tal cual, con límite de peso.
 // La carpeta media/ de la propuesta es solo del generador: se vacía y se vuelve a llenar.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,7 +12,7 @@ import { spawnSync } from "node:child_process";
 import sharp from "sharp";
 import { aWebp } from "./fotos.mjs";
 
-import { VIDEO, PANO } from "./limites.mjs";
+import { VIDEO, PANO, SPLINE } from "./limites.mjs";
 export { VIDEO, PANO };
 
 let rutaFfmpeg;
@@ -94,15 +95,16 @@ async function panorama(s, dirMedia, dirOut) {
   return { src: `media/${s.id}.jpg`, kb: Math.ceil(data.length / 1024), vista: { src: `media/${s.id}-vista.webp`, w: prev.w, h: prev.h } };
 }
 
-// Procesa todo el bloque multimedia. Devuelve { video, panoramas: Map(id -> …), modelos: Map(id -> …), escena, errores, avisos }.
+// Procesa todo el bloque multimedia. Devuelve { video, panoramas: Map(id -> …), modelos: Map(id -> …), escena, spline, errores, avisos }.
 // opciones.proporcionMovil: ancho/alto de la portada en el móvil (para recortar el vídeo de móvil).
 export async function procesarMedia(m, dirMedia, dirOut, { proporcionMovil = null } = {}) {
   const errores = [], avisos = [], panoramas = new Map(), modelos = new Map();
-  let vid = null, escena = null;
+  let vid = null, escena = null, spline = null;
   const hayModelos = !!(m && Array.isArray(m.modelos) && m.modelos.length);
   const hayEscena = !!(m && m.escena);
-  const hayAlgo = m && ((m.portada && m.portada.tipo === "video") || (m.recorrido && m.recorrido.escenas) || hayModelos || hayEscena);
-  if (!hayAlgo) { fs.rmSync(dirOut, { recursive: true, force: true }); return { video: null, panoramas, modelos, escena, errores, avisos }; }
+  const haySplineLocal = !!(m && m.spline && m.spline.archivo);
+  const hayAlgo = m && ((m.portada && m.portada.tipo === "video") || (m.recorrido && m.recorrido.escenas) || hayModelos || hayEscena || haySplineLocal);
+  if (!hayAlgo) { fs.rmSync(dirOut, { recursive: true, force: true }); return { video: null, panoramas, modelos, escena, spline, errores, avisos }; }
   // Se genera en una carpeta aparte: si algo falla, la media/ anterior (la que usa el index.html publicado) no se toca.
   const tmp = dirOut + ".nuevo";
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -131,7 +133,19 @@ export async function procesarMedia(m, dirMedia, dirOut, { proporcionMovil = nul
       catch (e) { errores.push(`media/${m.escena.archivo}: ${e.message}`); }
     }
   }
+  if (haySplineLocal) {
+    // El .splinecode no se puede optimizar desde aquí (formato de Spline): se copia tal cual y se mira el peso.
+    // Para que pese menos: en Spline, Export → Performance → Geometry Quality "Performance" y compresión de imágenes.
+    const entrada = path.join(dirMedia, m.spline.archivo);
+    if (!fs.existsSync(entrada)) errores.push(`falta la escena de Spline media/${m.spline.archivo}`);
+    else {
+      const bytes = fs.statSync(entrada).size;
+      if (!bytes) errores.push(`media/${m.spline.archivo}: está vacío`);
+      else if (bytes > SPLINE.maxBytes) errores.push(`media/${m.spline.archivo}: pesa ${Math.round(bytes / 1024)} KB (máximo ${SPLINE.maxBytes / 1024} KB; en Spline baja la calidad de geometría e imágenes al exportar)`);
+      else { fs.copyFileSync(entrada, path.join(tmp, "escena.splinecode")); spline = { src: "media/escena.splinecode", kb: Math.ceil(bytes / 1024) }; }
+    }
+  }
   if (errores.length) fs.rmSync(tmp, { recursive: true, force: true });
   else { fs.rmSync(dirOut, { recursive: true, force: true }); fs.renameSync(tmp, dirOut); }
-  return { video: vid, panoramas, modelos, escena, errores, avisos };
+  return { video: vid, panoramas, modelos, escena, spline, errores, avisos };
 }

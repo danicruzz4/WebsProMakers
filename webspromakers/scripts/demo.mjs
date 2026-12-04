@@ -10,6 +10,7 @@ import { validar, placeholders } from "./demo/validar.mjs";
 import { crearMotor, esc, esIdiomas } from "./demo/plantilla.mjs";
 import { procesar, og } from "./demo/fotos.mjs";
 import { procesarMedia } from "./demo/media.mjs";
+import { SPLINE } from "./demo/limites.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://webspromakers-site.pages.dev";
@@ -23,6 +24,9 @@ export const PANNELLUM = "/vendor/pannellum-2.5.7/"; // alojado en public/vendor
 export const MODEL_VIEWER = "/vendor/model-viewer-4.4.0/";
 export const MESHOPT = "/vendor/meshopt-1.3.0/meshopt_decoder.js";
 export const THREE_ESCENA = "/vendor/three-0.187.0/escena.min.js"; // npm run vendor:three
+// Visor oficial de Spline, versión fija y solo WebGL (~720 KB con brotli; la de WebGPU+WebGL pesa ~1,1 MB).
+// No se autoaloja: el paquete npm no trae licencia que permita redistribuirlo. Se pide a su CDN al pulsar.
+export const SPLINE_VIEWER = "https://cdn.spline.design/@splinetool/viewer@2.0.229/build/spline-viewer.webgl.js";
 const OG_LOCALE = { en: "en_US", ms: "ms_MY", zh: "zh_CN", es: "es_ES" };
 const UNA_SOLA_VARIANTE = ["Archivo Black", "DM Serif Display"];
 const leer = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
@@ -83,6 +87,8 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   for (const mo of listaModelos) pedir(ref(mo.poster), 900);
   const datosEscena = (d.multimedia && d.multimedia.escena) || null;
   if (datosEscena) pedir(ref(datosEscena.poster), 1200);
+  const datosSpline = (d.multimedia && d.multimedia.spline) || null;
+  if (datosSpline) pedir(ref(datosSpline.poster), 1200);
 
   const dirOut = path.join(dirSalida, slug);
   const { fotos, errores: errFotos } = await procesar(pedidas, path.join(dirNegocio, "fotos"), path.join(dirOut, "img"));
@@ -154,6 +160,18 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     posterHtml: img(datosEscena.poster, datosEscena.titulo || d.nombre),
     vistas: (datosEscena.vistas || []).length ? datosEscena.vistas.map((v) => ({ nombre: v.nombre })) : null
   } : null;
+  const spline = datosSpline ? {
+    titulo: datosSpline.titulo || null,
+    sub: datosSpline.subtitulo || null,
+    posterHtml: img(datosSpline.poster, datosSpline.titulo || d.nombre)
+  } : null;
+  const splineModo = datosSpline ? (datosSpline.url && SPLINE.iframe.test(datosSpline.url) ? "iframe" : "visor") : null;
+  if (datosSpline) {
+    if (datosSpline.origen.ia) avisos.push("escena de Spline hecha con IA: que el dueño la apruebe antes de enseñarla");
+    if (datosSpline.origen.marca_agua) avisos.push("escena de Spline con el logo de Spline (plan gratuito): vale para la demo; para la web definitiva, plan Hobby o quitarla");
+    if (splineModo === "iframe") avisos.push("escena de Spline por iframe (Public URL): en el móvil puede atrapar el scroll; mejor la URL de Export → Viewer (prod.spline.design/…/scene.splinecode)");
+    if (datosEscena) avisos.push("escena 3D y escena de Spline en la misma página: pesa mucho; deja solo una si no hacen falta las dos");
+  }
   if (datosEscena && datosEscena.origen.ia) avisos.push("escena 3D hecha con IA: que el dueño la apruebe antes de enseñarla");
   for (const mo of listaModelos) if (mo.origen.ia) avisos.push(`modelo 3D "${mo.id}" hecho con IA: que el dueño lo apruebe antes de enseñarlo`);
 
@@ -161,7 +179,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const wa = !!k.whatsapp;
   const reserva = !!d.reserva && wa;
   const secciones = ordenSecciones(nicho);
-  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, recorrido: escenas.length > 0, modelos: false, escena: false, reserva, visita: true };
+  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, recorrido: escenas.length > 0, modelos: false, escena: false, spline: false, reserva, visita: true };
   const nav = secciones.filter((id) => enNav[id]).map((id) => ({ id, clave: motor.uiClave("nav." + id), texto: ui["nav." + id][principal] }));
   const redes = [["instagram", "Instagram", "ig"], ["facebook", "Facebook", "fb"], ["tiktok", "TikTok", "tt"]].filter(([r]) => k[r]).map(([r, nombre, icono]) => ({ url: k[r], nombre, icono }));
 
@@ -175,7 +193,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
 
   const ctx = {
     d, slug, url, titulo, banner, nav, redes, galeria, categorias, opciones, reservaFoto, sobreFotos: sobreFotos.length ? sobreFotos : null,
-    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios, heroVideo, heroMov, heroAnim: !!(heroVideo || heroMov), recorrido, modelos, escena,
+    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios, heroVideo, heroMov, heroAnim: !!(heroVideo || heroMov), recorrido, modelos, escena, spline,
     variasCategorias: categorias.length > 1,
     variosIdiomas: idiomas.length > 1,
     idiomaCorto: IDIOMAS_INFO[principal].short,
@@ -197,14 +215,14 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   // ---------- CSS y JS incrustados (la propuesta no depende de cambios futuros en las plantillas) ----------
   const fuentes = d.fuentes || nicho.fuentes;
   const vars = `:root { --bg: ${d.colores.fondo}; --bg2: ${d.colores.fondo2}; --tx: ${d.colores.texto}; --ac: ${d.colores.acento}; --ac2: ${d.colores.acento2}; --ac-tx: ${lum(d.colores.acento) > 0.4 ? "#111" : "#fff"}; --fh: "${fuentes.titulos}"; --ft: "${fuentes.texto}"; }`;
-  ctx.css = [leer("public", "assets", "css", "demo-base.css"), vars, leer("plantillas", "_comun", "base.css"), leer("plantillas", d.nicho, "style.css"), ...(modelos ? [leer("plantillas", "_comun", "modelos.css")] : []), ...(escena ? [leer("plantillas", "_comun", "escena.css")] : [])].join("\n");
+  ctx.css = [leer("public", "assets", "css", "demo-base.css"), vars, leer("plantillas", "_comun", "base.css"), leer("plantillas", d.nicho, "style.css"), ...(modelos ? [leer("plantillas", "_comun", "modelos.css")] : []), ...(escena ? [leer("plantillas", "_comun", "escena.css")] : []), ...(spline ? [leer("plantillas", "_comun", "spline.css")] : [])].join("\n");
 
   // Secciones reutilizables: cada nicho elige cuáles y en qué orden (nicho.json → "secciones").
   const parciales = {
     "oferta-items": leer("plantillas", "_comun", `oferta-${nicho.oferta}.html`),
     formulario: leer("plantillas", "_comun", `form-${nicho.formulario}.html`),
-    // "modelos" y "escena" solo entran si hay 3D: así las propuestas sin 3D salen idénticas a antes.
-    cuerpo: ["portada", ...secciones.filter((n) => (n !== "modelos" || modelos) && (n !== "escena" || escena))].map((n) => `{{> ${n}}}`).join("\n\n")
+    // "modelos", "escena" y "spline" solo entran si hay 3D: así las propuestas sin 3D salen idénticas a antes.
+    cuerpo: ["portada", ...secciones.filter((n) => (n !== "modelos" || modelos) && (n !== "escena" || escena) && (n !== "spline" || spline))].map((n) => `{{> ${n}}}`).join("\n\n")
   };
   for (const n of [...SECCIONES, "portada", "anim-btn", "cabecera", "pie", "barra"]) parciales[n] = leer("plantillas", "_comun", "secciones", `${n}.html`);
   const motorPagina = crearMotorConParciales(motor, parciales);
@@ -218,9 +236,10 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   motor.uiClave("form.intro");
   motor.uiClave("mapa");
   for (const key of Object.keys(ui).filter((x) => x.startsWith("val."))) for (const l of idiomas) motor.dict[l][key] = ui[key][l];
-  if (recorrido || modelos || escena) motor.uiClave("recorrido.cargando");
+  if (recorrido || modelos || escena || spline) motor.uiClave("recorrido.cargando");
   if (modelos) for (const c of ["modelos.ver", "modelos.ar", "modelos.error"]) motor.uiClave(c);
   if (escena) for (const c of ["escena.ver", "escena.ayuda", "modelos.error"]) motor.uiClave(c);
+  if (spline) for (const c of ["escena.ver", "spline.ayuda", "modelos.error"]) motor.uiClave(c);
 
   const config = {
     contact: { whatsapp: k.whatsapp || "", phone: k.telefono || "", email: k.email || "" },
@@ -244,6 +263,9 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     vistas: (datosEscena.vistas || []).map((v) => ({ camara: v.camara, objetivo: v.objetivo })),
     puntos: (datosEscena.puntos || []).map((p) => ({ posicion: p.posicion, texto: esIdiomas(p.texto) ? motor.registrar(p.texto) : null, textoPlano: esIdiomas(p.texto) ? null : String(p.texto) }))
   };
+  if (spline) config.spline = splineModo === "iframe"
+    ? { modo: "iframe", src: datosSpline.url }
+    : { modo: "visor", vendor: SPLINE_VIEWER, src: datosSpline.url || media.spline.src };
   const sprite = leer("public", "assets", "js", "demo.js").match(/var SPRITE = ('[\s\S]*?');\n/);
   if (!sprite) throw new Error("no encuentro los iconos (SPRITE) en public/assets/js/demo.js");
   const textos = idiomas.map((l) => `WPM.addStrings(${JSON.stringify(l)}, ${JSON.stringify(motor.dict[l])});`).join("\n");
@@ -254,7 +276,8 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     `window.PP_SPRITE = ${sprite[1]};`,
     leer("plantillas", "_comun", "motor.js"),
     ...(modelos ? [leer("plantillas", "_comun", "motor-3d.js")] : []),
-    ...(escena ? [leer("plantillas", "_comun", "motor-escena.js")] : [])
+    ...(escena ? [leer("plantillas", "_comun", "motor-escena.js")] : []),
+    ...(spline ? [leer("plantillas", "_comun", "motor-spline.js")] : [])
   ].join("\n");
   html = html.replace("/*__SCRIPTS__*/", () => js.replace(/<\/script/gi, "<\\/script"));
 
@@ -278,7 +301,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     url, dir: dirOut, avisos,
     placeholders: placeholders(d),
     fotos: [...fotos.values()].map((x) => ({ src: x.src, kb: Math.ceil(x.bytes / 1024) })),
-    media: [...(media.video ? [media.video.movil, media.video.grande] : []), ...[...media.panoramas.values()].map((x) => ({ src: x.src, kb: x.kb })), ...[...media.modelos.values()].map((x) => ({ src: x.src, kb: x.kb, triangulos: x.triangulos })), ...(media.escena ? [{ src: media.escena.src, kb: media.escena.kb, triangulos: media.escena.triangulos }] : [])],
+    media: [...(media.video ? [media.video.movil, media.video.grande] : []), ...[...media.panoramas.values()].map((x) => ({ src: x.src, kb: x.kb })), ...[...media.modelos.values()].map((x) => ({ src: x.src, kb: x.kb, triangulos: x.triangulos })), ...(media.escena ? [{ src: media.escena.src, kb: media.escena.kb, triangulos: media.escena.triangulos }] : []), ...(media.spline ? [media.spline] : [])],
     bytesHtml: Buffer.byteLength(html)
   };
 }
@@ -293,7 +316,7 @@ function crearMotorConParciales(motor, parciales) {
 }
 
 // Secciones que puede ordenar cada nicho. La portada va siempre primero; la cabecera, el pie y la barra de acciones, siempre.
-export const SECCIONES = ["destacados", "sobre", "oferta", "modelos", "galeria", "recorrido", "escena", "reserva", "visita"];
+export const SECCIONES = ["destacados", "sobre", "oferta", "modelos", "galeria", "recorrido", "escena", "spline", "reserva", "visita"];
 export function ordenSecciones(nicho) {
   let lista = nicho.secciones || SECCIONES;
   // El recorrido 360° solo sale si el negocio tiene panorámicas. Si el nicho no dice dónde va: después de la galería (o de la oferta).
@@ -302,6 +325,8 @@ export function ordenSecciones(nicho) {
   if (!lista.includes("modelos")) { lista = [...lista]; lista.splice(lista.indexOf("oferta") + 1, 0, "modelos"); }
   // La escena 3D (solo si hay): después del recorrido 360°, que a su vez va tras la galería o la oferta.
   if (!lista.includes("escena")) { lista = [...lista]; lista.splice(lista.indexOf("recorrido") + 1, 0, "escena"); }
+  // La escena de Spline (solo si hay): justo después de la escena 3D.
+  if (!lista.includes("spline")) { lista = [...lista]; lista.splice(lista.indexOf("escena") + 1, 0, "spline"); }
   const malas = lista.filter((n) => !SECCIONES.includes(n));
   if (malas.length) throw new Error(`nicho.json: secciones desconocidas: ${malas.join(", ")} (valen: ${SECCIONES.join(", ")})`);
   for (const n of ["oferta", "visita"]) if (!lista.includes(n)) throw new Error(`nicho.json: falta la sección obligatoria "${n}"`);

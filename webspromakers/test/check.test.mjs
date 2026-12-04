@@ -187,3 +187,35 @@ test("escena 3D: pasa con la escena del generador; falla sin Three.js o con el l
     fs.rmSync(vendor, { recursive: true, force: true });
   }
 });
+
+test("Spline: pasa con la escena del generador; falla con el visor en el HTML, otra URL o sin versión fija", async () => {
+  const neg = path.join(path.dirname(pub), "negocios"), slug = "prueba-spline";
+  fs.cpSync(path.join(neg, SLUG), path.join(neg, slug), { recursive: true });
+  const d = JSON.parse(fs.readFileSync(path.join(neg, slug, "datos.json"), "utf8"));
+  d.multimedia = { spline: { archivo: "terraza.splinecode", poster: "portada.jpg", origen: { herramienta: "spline", ia: false, marca_agua: true } } };
+  fs.writeFileSync(path.join(neg, slug, "datos.json"), JSON.stringify(d));
+  fs.mkdirSync(path.join(neg, slug, "media"), { recursive: true });
+  fs.writeFileSync(path.join(neg, slug, "media", "terraza.splinecode"), Buffer.alloc(2048, 1));
+  await generar(slug, { dirNegocios: neg, dirSalida: path.join(pub, "propuestas") });
+  const html = path.join(pub, "propuestas", slug, "index.html"), html1 = fs.readFileSync(html, "utf8");
+  const escena = path.join(pub, "propuestas", slug, "media", "escena.splinecode");
+  const conHtml = (fn, esperado) => { fs.writeFileSync(html, fn(html1)); const r = check(); fs.writeFileSync(html, html1); assert.equal(r.code, 1, r.out); assert.match(r.out, esperado); };
+  try {
+    let r = check();
+    assert.equal(r.code, 0, r.out);
+    conHtml((h) => h.replace("</main>", '<spline-viewer url="https://prod.spline.design/a/scene.splinecode"></spline-viewer></main>'), /escena de Spline en el HTML/);
+    conHtml((h) => h.replace("</main>", '<iframe src="https://my.spline.design/a/"></iframe></main>'), /escena de Spline en el HTML/);
+    conHtml((h) => h.replace('"src":"media/escena.splinecode"', '"src":"https://evil.example/scene.splinecode"'), /escena de Spline con una URL que no es de Spline/);
+    conHtml((h) => h.replace(/viewer@\d+\.\d+\.\d+/, "viewer"), /visor de Spline sin versión fija/);
+    conHtml((h) => h.replace('"modo":"visor"', '"modo":"otro"'), /escena de Spline con un modo desconocido/);
+    fs.writeFileSync(escena, Buffer.alloc(3.1 * 1024 * 1024));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /escena de Spline de más de 3072 KB/);
+    fs.rmSync(escena);
+    r = check();
+    assert.match(r.out, /falta escena de Spline: media\/escena\.splinecode/);
+  } finally {
+    fs.rmSync(path.join(pub, "propuestas", slug), { recursive: true, force: true });
+  }
+});

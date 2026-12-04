@@ -2,7 +2,7 @@
 // Devuelve la lista de errores (vacía = correcto). No inventa nada: si falta un
 // texto o un idioma, es un error, no un relleno silencioso.
 
-import { MODELO, ESCENA } from "./limites.mjs";
+import { MODELO, ESCENA, SPLINE } from "./limites.mjs";
 
 export const NICHOS = ["cafe", "restaurant", "hotel", "shop", "tours"];
 export const IDIOMAS = ["en", "ms", "zh", "es"];
@@ -99,13 +99,15 @@ export function validar(d, slug) {
 export const VIDEO_EXT = [".mp4", ".mov", ".m4v", ".webm"];
 export const PANO_EXT = [".jpg", ".jpeg", ".png", ".webp"];
 export const MODELO_EXT = [".glb"];
+export const SPLINE_EXT = [".splinecode"];
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function validarMultimedia(m, e, fotoMal) {
   if (typeof m !== "object" || Array.isArray(m)) return e("multimedia", "debe ser un objeto");
-  for (const k of Object.keys(m)) if (!["portada", "recorrido", "modelos", "escena"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido, modelos, escena)");
+  for (const k of Object.keys(m)) if (!["portada", "recorrido", "modelos", "escena", "spline"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido, modelos, escena, spline)");
   if (m.modelos != null) validarModelos(m.modelos, e, fotoMal);
   if (m.escena != null) validarEscena(m.escena, e, fotoMal);
+  if (m.spline != null) validarSpline(m.spline, e, fotoMal);
 
   const p = m.portada;
   if (p != null) {
@@ -197,6 +199,23 @@ function validarEscena(s, e, fotoMal) {
     if (!p.texto) e(`${rp}.texto`, "obligatorio (texto del punto, por idioma)");
   });
 }
+// Escena hecha en Spline (opcional): la URL que da Spline al exportar o el .splinecode descargado en media/.
+// - url "https://prod.spline.design/<id>/scene.splinecode" (Export → Web → Viewer o Code): visor oficial de Spline.
+// - url "https://my.spline.design/<nombre>/" (Export → Public URL): iframe. Funciona, pero controla menos (scroll, errores).
+// - archivo "<nombre>.splinecode" en media/: el mismo visor con la escena servida desde la propuesta.
+function validarSpline(s, e, fotoMal) {
+  const r = "multimedia.spline";
+  if (!s || typeof s !== "object" || Array.isArray(s)) return e(r, "debe ser un objeto");
+  for (const k of Object.keys(s)) if (!["url", "archivo", "poster", "titulo", "subtitulo", "origen"].includes(k)) e(`${r}.${k}`, "no existe (valen: url, archivo, poster, titulo, subtitulo, origen)");
+  if ((s.url == null) === (s.archivo == null)) e(r, 'hace falta "url" (la que da Spline al exportar) o "archivo" (.splinecode en media/), uno de los dos');
+  else if (s.url != null && !(typeof s.url === "string" && (SPLINE.visor.test(s.url) || SPLINE.iframe.test(s.url))))
+    e(`${r}.url`, "tiene que ser https://prod.spline.design/<id>/scene.splinecode (Export → Viewer o Code) o https://my.spline.design/<nombre>/ (Export → Public URL)");
+  else if (s.archivo != null) archivoMedia(s.archivo, `${r}.archivo`, SPLINE_EXT, e);
+  if (!s.poster || fotoMal(s.poster)) e(`${r}.poster`, "obligatorio: captura real de la escena en fotos/ (se ve hasta que se pulsa y si Spline no carga)");
+  for (const k of ["titulo", "subtitulo"]) if (s[k] != null && !texto(s[k]) && (typeof s[k] !== "object" || Array.isArray(s[k]))) e(`${r}.${k}`, "si se pone, texto por idioma (o un texto) que no esté vacío");
+  // El plan gratuito de Spline pone su logo: se admite (marca_agua: true) y el generador lo avisa.
+  origen(s.origen, `${r}.origen`, e, { marcaAguaPermitida: true });
+}
 const vector = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === "number" && Number.isFinite(x));
 
 const angulo = (v, max) => typeof v === "number" && v >= -max && v <= max;
@@ -207,11 +226,12 @@ function archivoMedia(a, ruta, ext, e) {
   if (!ext.includes(a.slice(a.lastIndexOf(".")).toLowerCase())) e(ruta, `formato no admitido (${ext.join(", ")})`);
 }
 
-function origen(o, ruta, e) {
+function origen(o, ruta, e, { marcaAguaPermitida = false } = {}) {
   if (!o || typeof o !== "object") return e(ruta, 'obligatorio: { "herramienta": "cliente" | "hailuo" | …, "ia": true/false, "marca_agua": false }');
   if (!texto(o.herramienta)) e(`${ruta}.herramienta`, "obligatoria (con qué se hizo: cliente, insta360, hailuo…)");
   if (typeof o.ia !== "boolean") e(`${ruta}.ia`, "obligatorio: true si está generado o retocado con IA");
-  if (o.marca_agua !== false) e(`${ruta}.marca_agua`, "tiene que ser false: no se publica nada con marca de agua (se descarga con un plan sin marca)");
+  if (marcaAguaPermitida) { if (typeof o.marca_agua !== "boolean") e(`${ruta}.marca_agua`, "obligatorio: true si la escena lleva el logo de Spline (plan gratuito)"); }
+  else if (o.marca_agua !== false) e(`${ruta}.marca_agua`, "tiene que ser false: no se publica nada con marca de agua (se descarga con un plan sin marca)");
 }
 
 const texto = (s) => typeof s === "string" && s.trim().length > 0;

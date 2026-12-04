@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { VIDEO, PANO, MODELO } from "./demo/limites.mjs";
+import { VIDEO, PANO, MODELO, SPLINE } from "./demo/limites.mjs";
 
 const ROOT = process.env.CHECK_ROOT ? path.resolve(process.env.CHECK_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 const SITE = "https://webspromakers-site.pages.dev/";
@@ -87,6 +87,14 @@ function problemasMultimedia(markup, cfg, resolve) {
   if (es) {
     if (!fs.existsSync(resolve(es.vendor))) out.push(`falta ${es.vendor} (escena 3D): npm run vendor:three`);
     glb(es.src, "escena 3D");
+  }
+  if (/<spline-viewer\b|spline-viewer[\w.-]*\.js"|<iframe[^>]+spline\.design/.test(markup)) out.push("escena de Spline en el HTML: el visor o el iframe los pone el JavaScript al pulsar (vuelve a generarla)");
+  const sp = cfg && cfg.spline;
+  if (sp) {
+    if (!["iframe", "visor"].includes(sp.modo)) out.push(`escena de Spline con un modo desconocido: ${String(sp.modo).slice(0, 20)} (vuelve a generarla)`);
+    else if (sp.modo === "iframe" ? !SPLINE.iframe.test(sp.src) : !(SPLINE.visor.test(sp.src) || /^media\/[\w-]+\.splinecode$/.test(sp.src))) out.push(`escena de Spline con una URL que no es de Spline: ${String(sp.src).slice(0, 80)}`);
+    if (sp.modo === "visor" && !/^https:\/\/cdn\.spline\.design\/@splinetool\/viewer@\d+\.\d+\.\d+\//.test(sp.vendor || "")) out.push("visor de Spline sin versión fija (una versión nueva podría romper la propuesta): vuelve a generarla");
+    if (/^media\//.test(sp.src)) archivo(sp.src, "splinecode", SPLINE.maxBytes, "escena de Spline");
   }
   if (/<model-viewer\b|model-viewer[\w.-]*\.js"/.test(markup)) out.push("visor 3D en el HTML: model-viewer lo carga el JavaScript al pulsar (vuelve a generarla)");
   const mo = cfg && cfg.modelos;

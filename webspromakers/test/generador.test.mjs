@@ -470,7 +470,7 @@ test("escena 3D: GLB optimizado, sección tras el recorrido y Three.js solo al p
   assert.match(full, /\.esc-box/);
   assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "public", "vendor", "three-0.187.0", "escena.min.js")), "falta el paquete de Three.js (npm run vendor:three)");
   // Con recorrido 360°, la escena va justo después.
-  assert.deepEqual(ordenSecciones({}).slice(-4), ["recorrido", "escena", "reserva", "visita"]);
+  assert.deepEqual(ordenSecciones({}).slice(-5), ["recorrido", "escena", "spline", "reserva", "visita"]);
   // Sin escena, no se añade ni el CSS ni el JS.
   delete d.multimedia;
   const sin = leerHtml(await generar("prueba-escena", negocio("prueba-escena", d)));
@@ -495,4 +495,80 @@ test("escena 3D: el validador pide GLB, póster, vistas y puntos con coordenadas
   assert.match(err, /escena\.puntos\[0\]\.posicion: obligatoria/);
   assert.match(err, /escena\.puntos\[0\]\.texto: obligatorio/);
   assert.match(err, /modelos\[0\]\.id: "escena" está reservado/);
+});
+
+// ---------- escena de Spline ----------
+const { SPLINE_VIEWER } = await import("../scripts/demo.mjs");
+const SPL_URL = "https://prod.spline.design/AbC123-xyz/scene.splinecode";
+const SPLINE_OK = (extra = {}) => ({ url: SPL_URL, poster: "portada.jpg", origen: { herramienta: "spline", ia: false, marca_agua: true }, ...extra });
+
+test("Spline (visor): sección tras la escena, nada de Spline en el HTML y el visor fijado a una versión", async () => {
+  const d = base();
+  d.multimedia = { spline: SPLINE_OK({ titulo: { en: "Our terrace", ms: "Teres kami", zh: "露台" } }) };
+  const r = await generar("prueba-spline", negocio("prueba-spline", d));
+  const full = leerHtml(r), html = marcado(full);
+  const ids = [...html.matchAll(/<section class="section[^"]*" id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.equal(ids[ids.indexOf("galeria") + 1], "spline", "sin recorrido ni escena, va tras la galería");
+  assert.doesNotMatch(html, /href="#spline"/, "no ocupa sitio en el menú");
+  assert.match(html, /data-spline[\s\S]*?<img src="img\/[^"]+\.webp"[^>]*loading="lazy"/, "foto de la escena, diferida");
+  assert.match(html, /Our terrace/);
+  assert.doesNotMatch(html, /<spline-viewer|<iframe[^>]+spline|<script[^>]+spline/, "Spline no se carga de entrada");
+  const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
+  assert.deepEqual(cfg.spline, { modo: "visor", vendor: SPLINE_VIEWER, src: SPL_URL });
+  assert.match(SPLINE_VIEWER, /^https:\/\/cdn\.spline\.design\/@splinetool\/viewer@\d+\.\d+\.\d+\/build\/spline-viewer\.webgl\.js$/);
+  assert.match(full, /import\(C\.vendor \+/, "el visor se importa al pulsar");
+  assert.match(full, /method: "HEAD"/, "se comprueba que la escena existe");
+  assert.match(full, /\.spl-box/);
+  assert.ok(r.avisos.some((a) => /logo de Spline/.test(a)), "avisa del logo del plan gratuito");
+  assert.ok(!fs.existsSync(path.join(r.dir, "media")), "con URL no se copia nada a media/");
+  // Sin Spline, ni el CSS ni el JS.
+  delete d.multimedia;
+  const sin = leerHtml(await generar("prueba-spline", negocio("prueba-spline", d)));
+  assert.doesNotMatch(sin, /spl-box|data-spline|id="spline"/);
+});
+
+test("Spline (Public URL): iframe al pulsar, con aviso", async () => {
+  const d = base();
+  d.multimedia = { spline: SPLINE_OK({ url: "https://my.spline.design/terraza-0123abc/", origen: { herramienta: "spline", ia: false, marca_agua: false } }) };
+  const r = await generar("prueba-spline-iframe", negocio("prueba-spline-iframe", d));
+  const full = leerHtml(r);
+  const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
+  assert.deepEqual(cfg.spline, { modo: "iframe", src: "https://my.spline.design/terraza-0123abc/" });
+  assert.doesNotMatch(marcado(full), /<iframe[^>]+spline/);
+  assert.ok(r.avisos.some((a) => /iframe/.test(a)));
+  assert.ok(!r.avisos.some((a) => /logo de Spline/.test(a)), "sin logo, sin aviso de logo");
+});
+
+test("Spline (.splinecode en media/): se copia y se mira el peso", async () => {
+  const d = base();
+  d.multimedia = { spline: SPLINE_OK({ url: undefined, archivo: "terraza.splinecode" }) };
+  delete d.multimedia.spline.url;
+  const opts = conMedia("prueba-spline-local", d);
+  const f = path.join(opts.dirNegocios, "prueba-spline-local", "media", "terraza.splinecode");
+  fs.writeFileSync(f, Buffer.alloc(4096, 7));
+  const r = await generar("prueba-spline-local", opts);
+  assert.equal(fs.statSync(path.join(r.dir, "media", "escena.splinecode")).size, 4096);
+  const cfg = JSON.parse(leerHtml(r).match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
+  assert.equal(cfg.spline.src, "media/escena.splinecode");
+  assert.ok(r.media.some((x) => x.src === "media/escena.splinecode" && x.kb === 4));
+  fs.writeFileSync(f, Buffer.alloc(3.1 * 1024 * 1024, 7));
+  await assert.rejects(generar("prueba-spline-local", opts), /terraza\.splinecode: pesa \d+ KB \(máximo 3072 KB/);
+  assert.equal(fs.statSync(path.join(r.dir, "media", "escena.splinecode")).size, 4096, "si falla, la media/ publicada no se toca");
+});
+
+test("Spline: el validador pide una URL de Spline o un .splinecode, póster y origen", () => {
+  const d = base();
+  const mal = (spline) => { d.multimedia = { spline }; return validar(d, SLUG).join("\n"); };
+  assert.match(mal(SPLINE_OK({ archivo: "x.splinecode" })), /multimedia\.spline: hace falta "url" .* o "archivo"/);
+  assert.match(mal({ poster: "portada.jpg", origen: SPLINE_OK().origen }), /multimedia\.spline: hace falta "url"/);
+  for (const url of ["http://prod.spline.design/AbC/scene.splinecode", "https://evil.example/scene.splinecode", "https://prod.spline.design/AbC/scene.splinecode?x=1", "https://my.spline.design/a/b/"])
+    assert.match(mal(SPLINE_OK({ url })), /multimedia\.spline\.url: tiene que ser https:\/\/prod\.spline\.design/, url);
+  assert.match(mal(SPLINE_OK({ url: undefined, archivo: "../x.splinecode" })), /multimedia\.spline\.archivo: solo el nombre/);
+  assert.match(mal(SPLINE_OK({ url: undefined, archivo: "x.glb" })), /multimedia\.spline\.archivo: formato no admitido \(\.splinecode\)/);
+  let err = mal(SPLINE_OK({ poster: undefined, color: 1, origen: { herramienta: "spline", ia: false } }));
+  assert.match(err, /multimedia\.spline\.poster: obligatorio/);
+  assert.match(err, /multimedia\.spline\.color: no existe/);
+  assert.match(err, /multimedia\.spline\.origen\.marca_agua: obligatorio: true si la escena lleva el logo/);
+  assert.equal(mal(SPLINE_OK()), "", "el logo del plan gratuito se admite");
+  assert.equal(mal(SPLINE_OK({ url: "https://my.spline.design/terraza-0123abc" })), "");
 });

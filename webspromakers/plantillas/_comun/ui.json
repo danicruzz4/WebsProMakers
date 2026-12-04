@@ -34,6 +34,8 @@
   "escena.ver": { "en": "Explore in 3D", "ms": "Terokai dalam 3D", "zh": "3D 浏览", "es": "Explorar en 3D" },
   "escena.vistas": { "en": "Views", "ms": "Paparan", "zh": "视角", "es": "Vistas" },
   "escena.ayuda": { "en": "3D scene. The left and right arrow keys turn it.", "ms": "Pemandangan 3D. Kekunci anak panah kiri dan kanan memusingkannya.", "zh": "3D 场景。按左右方向键可旋转。", "es": "Escena 3D. Las flechas izquierda y derecha del teclado la giran." },
+  "spline.sub": { "en": "Drag to explore it. It opens when you tap, so the page stays fast.", "ms": "Seret untuk menerokainya. Ia dibuka apabila anda tekan, jadi halaman kekal pantas.", "zh": "拖动即可浏览。点按后才会打开，页面依然快速。", "es": "Arrastra para explorarla. Se abre al pulsar, así la página sigue siendo rápida." },
+  "spline.ayuda": { "en": "Interactive 3D scene made with Spline", "ms": "Pemandangan 3D interaktif yang dibuat dengan Spline", "zh": "用 Spline 制作的交互式 3D 场景", "es": "Escena 3D interactiva hecha con Spline" },
   "animacion.pausar": { "en": "Pause animation", "ms": "Jeda animasi", "zh": "暂停动画", "es": "Pausar animación" },
   "galeria.titulo": { "en": "Photos", "ms": "Foto", "zh": "图片", "es": "Fotos" },
   "precios": { "en": "Prices in Malaysian ringgit (RM).", "ms": "Harga dalam ringgit Malaysia (RM).", "zh": "价格以马来西亚令吉（RM）计。", "es": "Precios en ringgit malasios (RM)." },

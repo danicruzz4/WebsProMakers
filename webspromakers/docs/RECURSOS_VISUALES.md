@@ -1,6 +1,6 @@
 # Recursos visuales avanzados: análisis y plan
 
-Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha en local, sin publicar** (4-12-2026): escena 3D con Three.js (ver 2A y 2B abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (Spline, Meshy, selección automática) y fases 3-4 sin empezar.
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha en local, sin publicar** (4-12-2026): escenas de Spline (ver 2A, 2B y 2C abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (Meshy, selección automática) y fases 3-4 sin empezar.
 Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
 
 ---
@@ -194,7 +194,7 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - Funciona: abrir, girar solo, foco con teclado, textos al cambiar de idioma, sin WebGL (se queda la foto con aviso, no baja nada), GLB que falla (aviso y se puede reintentar), "reducir movimiento" (no gira solo), la rueda del ratón no atrapa el scroll.
   - **Sin probar**: realidad aumentada en un Android o iPhone reales (en el emulador el botón no sale, como debe), y el arrastre táctil real.
 
-### Fase 2B: escena 3D con Three.js (4-12-2026, en local)
+### Fase 2B: escena 3D con Three.js (4-12-2026)
 
 - Para qué: espacios y conjuntos que se recorren girando la cámara, con vistas guardadas y etiquetas (villa, habitación, local, barco, maqueta de inmobiliaria). Para un objeto suelto sigue siendo mejor model-viewer (2A), que trae AR.
 - devDependencies nuevas (gratis, MIT): `three` 0.187.0 y `esbuild` 0.28.2. Three.js 0.187 ya no publica versión minificada (núcleo + módulo = 2,1 MB): `npm run vendor:three` (`scripts/vendor-three.mjs`) empaqueta solo lo que se usa (núcleo, GLTFLoader, OrbitControls, MeshoptDecoder, Raycaster) en `public/vendor/three-0.187.0/escena.min.js`: 655 KB, **164 KB con gzip** (model-viewer: 290 KB).
@@ -206,13 +206,30 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - Funciona: abrir, vistas (también antes de cargar: abre en esa vista), arrastrar con ratón, rueda que baja la página, etiquetas traducidas y escondidas tras las paredes, flechas del teclado, encuadre en móvil vertical (se abre el ángulo), 0 fotogramas cuando está quieta o fuera de pantalla, "reducir movimiento" (sin giro y vistas sin animación), sin WebGL (no baja nada), GLB o Three.js que fallan (aviso y reintento; Three.js no se baja dos veces), pérdida del contexto WebGL (vuelve la foto). Consola sin errores.
   - **Sin probar**: arrastre con el dedo en un móvil real y rendimiento con una escena real grande (cerca de 100.000 triángulos con texturas).
 
+### Fase 2C: escenas de Spline (4-12-2026, en local)
+
+- Para qué: una escena ya diseñada en Spline (decorativa o interactiva). Herramienta opcional: no sustituye a `escena` (Three.js), que es autoalojada, más ligera y con vistas y etiquetas.
+- Sin instalar nada. El visor oficial (`@splinetool/viewer` 2.0.229, versión fija, compilación solo WebGL) se pide a `cdn.spline.design` al pulsar: 720 KB con brotli (la compilación con WebGPU, 1,1 MB). No se autoaloja: ni el paquete npm ni su README traen licencia, solo "© Spline, Inc.".
+- Tres formas de poner la escena (`multimedia.spline`): URL del visor (`prod.spline.design/…/scene.splinecode`, recomendada), Public URL (`my.spline.design/…`, iframe) o el `.splinecode` descargado en `media/` (≤ 3 MB).
+- Código: `plantillas/_comun/secciones/spline.html`, `spline.css` y `motor-spline.js` (solo si hay Spline); `multimedia.spline` en el generador, el validador y el check (que no haya visor ni iframe en el HTML, URL solo de Spline, visor con versión fija, peso del `.splinecode`). Límites en `limites.mjs` (`SPLINE`).
+- Plan gratuito de Spline (spline.design/pricing, leído el 4-12-2026): 0 $, "Limited Personal Files", exportación web (Public URL, Viewer, Code) **con marca de agua**, sin créditos de IA. Hobby (12 $/mes anual, 15 $ mensual) quita el logo en las escenas 3D; Pro (25/30 $) añade descargar el Code Export, GLTF con texturas, USDZ y vídeo; el ZIP autoalojado es solo Enterprise. Para crear y exportar escenas hace falta una cuenta de Spline (es un editor con registro; las páginas leídas no lo dicen expresamente). Para usar una escena ya exportada no hace falta cuenta. No se ha creado ninguna cuenta ni contratado nada.
+- Medido en la demo local del restaurante ficticio con la escena de ejemplo pública de Spline (la de su documentación, 6 KB):
+  - Móvil, 4G lenta y CPU ×4: LCP 5,40 y 5,47 s con Spline frente a 5,44 s sin la sección (ruido). 681 KB antes de `load` en los dos casos. 0 peticiones a Spline antes de pulsar.
+  - Al pulsar (móvil, 4G lenta): 5,9 s hasta verla. Peticiones a Spline: visor, escena y el icono del logo (`app.spline.design`).
+  - El visor de Spline pinta siempre (120 fps en una pantalla de 120 Hz), aunque la escena esté quieta. Con la pausa fuera de pantalla: 0 fotogramas al salir y vuelve al entrar.
+  - Funciona: abrir, ordenador y móvil vertical (sin desbordar), logo visible, textos al cambiar de idioma, rueda que no llega a la escena, `touch-action: pan-y`, preconexión al acercar el dedo o el ratón, sin WebGL (aviso, nada descargado), visor que no baja (aviso y reintento con otra URL), escena que no existe (aviso en 0,7 s en vez de quedarse cargando: el visor no da error), iframe con la Public URL de un ejemplo de la documentación de Spline (2,6 s).
+  - Consola: un aviso del propio visor al abrir la escena de ejemplo ("updating from 12 to 136"), que convierte un archivo antiguo. Sin errores.
+  - **Sin probar**: el arrastre con el dedo en un móvil real, una escena de Spline real y pesada, y el tiempo en producción.
+- Limitaciones de Spline: el visor pesa ~4 veces lo de Three.js; depende de servidores de Spline (si cambian o cierran una URL, sale la foto con aviso); en el plan gratuito lleva su logo; resolución a la densidad completa de la pantalla (×3 en muchos móviles), sin forma de limitarla desde fuera; con iframe no se puede parar fuera de pantalla, ni evitar que atrape el scroll, ni saber si falla; animaciones y zoom de la escena se deciden en Spline (en Export: Play Settings y Performance). No respeta "reducir movimiento" (las animaciones son de la escena). El iframe va sin `sandbox` (sin probar si la escena funciona con él). Un `.splinecode` dañado da el aviso a los 45 s, no al momento.
+
 ## 8. Cosas sin confirmar
 
 - Precios exactos y créditos de Hailuo, Spline, Meshy y Skybox: las fuentes no coinciden. Revisar la web oficial el día que se vaya a pagar.
 - Si el plan gratis de Spline permite usar su MCP y cuánto.
 - Si Skybox deja descargar en el plan gratis.
 - Si el plan gratis de Meshy deja descargar los modelos de las versiones nuevas.
-- Licencia de uso del Spline viewer (no figura en npm).
+- Licencia de uso del Spline viewer: comprobado que no figura en npm ni en su README (solo "© Spline, Inc."). Por eso se carga desde su CDN y no se copia al repo.
+- Si el plan gratuito de Spline deja descargar el `.splinecode` (la tabla de precios pone "Download Code Export" en Pro).
 
 ## Fuentes
 
@@ -220,6 +237,8 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
 - Términos de pago de Hailuo: https://hailuoai.video/doc/payment-policy.html
 - Precios Hailuo (terceros): https://magichour.ai/blog/hailuo-23-pricing · https://wavespeed.ai/blog/cost-and-billing/hailuo-ai-pricing-2026/
 - Spline MCP oficial: https://docs.spline.design/generate/spline-mcp-server · precios: https://www.spline.design/pricing
+- Spline, exportar: https://docs.spline.design/exporting-your-scene/web/exporting-as-spline-viewer.md · https://docs.spline.design/exporting-your-scene/web/exporting-as-public-ur-ls.md · https://docs.spline.design/exporting-your-scene/web/exporting-as-code.md · https://docs.spline.design/exporting-your-scene/web/exporting-as-self-hosted-project.md · https://docs.spline.design/exporting-your-scene/how-to-optimize-your-scene.md
+- Visor y runtime de Spline: https://unpkg.com/@splinetool/viewer/README.md · https://unpkg.com/@splinetool/runtime/README.md
 - MCP de Spline de terceros (archivado, no usar): https://github.com/aydinfer/spline-mcp-server
 - Skybox AI planes: https://skybox.blockadelabs.com/plans · https://skybox.blockadelabs.com/membership
 - Meshy precios y API: https://docs.meshy.ai/api/pricing · https://help.meshy.ai/en/articles/12062933-meshy-pricing-plans-free-pro-studio-enterprise
