@@ -6,3 +6,5 @@ export const VIDEO = {
   grande: { ancho: 1280, maxBytes: 2.5 * 1024 * 1024 }
 };
 export const PANO = { maxAncho: 4096, maxBytes: 1.5 * 1024 * 1024 };
+// Modelos 3D (GLB) para el visor: peso tras comprimir, triángulos y lado máximo de las texturas.
+export const MODELO = { maxBytes: 2 * 1024 * 1024, maxTriangulos: 100000, texturas: [2048, 1024, 512], maxModelos: 3 };

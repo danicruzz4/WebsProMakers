@@ -1,0 +1,15 @@
+/* Visor 3D (model-viewer): solo se añade si la propuesta tiene modelos. Reutiliza .pano-btn, .pano-cta y .pano-sub. */
+.m3d-grid { display: grid; gap: 22px; margin-top: 26px; }
+@media (min-width: 720px) { .m3d-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+/* Un solo modelo en ordenador: el visor a la izquierda y el nombre al lado, para no dejar media pantalla vacía. */
+@media (min-width: 900px) { .m3d-grid--uno .m3d { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 40px; align-items: center; } .m3d-grid--uno figcaption { margin: 0; font-size: 1.1rem; } .m3d-grid--uno figcaption strong { font-size: 1.5rem; margin-bottom: 6px; } }
+.m3d { margin: 0; }
+.m3d-box { position: relative; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--bg2); }
+.m3d-box > .pano-btn { position: absolute; inset: 0; z-index: 1; }
+.m3d-box.is-cargando .pano-cta { opacity: .85; cursor: progress; }
+.m3d-box model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--bg2); --poster-color: transparent; }
+.m3d-ar { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--ac); color: var(--ac-tx); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); }
+.m3d-aviso { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; margin: 0; padding: 10px 14px; border-radius: 10px; background: rgba(0, 0, 0, .78); color: #fff; font-size: .9rem; pointer-events: none; }
+.m3d figcaption { margin-top: 12px; }
+.m3d figcaption strong { display: block; font-size: 1.1rem; }
+.m3d figcaption span { color: var(--muted); }

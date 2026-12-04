@@ -361,3 +361,77 @@ test("multimedia: si una regeneración falla, la media/ publicada no se toca", a
   assert.ok(fs.existsSync(path.join(r.dir, "media", "sala.jpg")));
   assert.ok(!fs.existsSync(path.join(r.dir, "media.nuevo")));
 });
+
+// ---------- modelos 3D ----------
+const { crearGlb, leerGlb } = await import("./fixtures/glb.mjs");
+const { MODELO } = await import("../scripts/demo/limites.mjs");
+const PIEZA = (extra = {}) => ({ id: "jarron", archivo: "jarron.glb", poster: "taza.jpg", ar: true, nombre: { en: "Vase", ms: "Pasu", zh: "花瓶" }, origen: { herramienta: "cliente", ia: false, marca_agua: false }, ...extra });
+
+test("modelos 3D: GLB simplificado y comprimido, sección tras la oferta y visor solo al pulsar", async () => {
+  const d = base();
+  d.multimedia = { modelos: [PIEZA({ descripcion: { en: "Hand made", ms: "Buatan tangan", zh: "手工制作" } })] };
+  const opts = conMedia("prueba-3d", d);
+  const entrada = path.join(opts.dirNegocios, "prueba-3d", "media", "jarron.glb");
+  await crearGlb(entrada); // 160.000 triángulos y textura PNG de 2048 px con ruido
+  const r = await generar("prueba-3d", opts);
+  const salida = path.join(r.dir, "media", "jarron.glb"), g = leerGlb(salida);
+  assert.ok(fs.statSync(salida).size <= MODELO.maxBytes, "dentro del límite");
+  assert.ok(fs.statSync(salida).size < fs.statSync(entrada).size / 4, "mucho más ligero que el original");
+  assert.ok(g.triangulos <= MODELO.maxTriangulos && g.triangulos > MODELO.maxTriangulos * 0.5, `simplificado sin destrozarlo (${g.triangulos})`);
+  assert.ok(g.requeridas.includes("EXT_meshopt_compression"));
+  assert.deepEqual(g.imagenes, ["image/webp"]);
+  assert.deepEqual(r.media.find((x) => x.src === "media/jarron.glb").triangulos, g.triangulos);
+  const full = leerHtml(r), html = marcado(full);
+  const ids = [...html.matchAll(/<section class="section[^"]*" id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.equal(ids[ids.indexOf("oferta") + 1], "modelos", "va justo después de la oferta");
+  assert.doesNotMatch(html, /href="#modelos"/, "no ocupa sitio en el menú");
+  assert.match(html, /data-modelo="0"[\s\S]*?<img src="img\/[^"]+\.webp"[^>]*alt="Vase"[^>]*loading="lazy"/, "póster con alt, diferido");
+  assert.match(html, /Hand made/);
+  assert.doesNotMatch(full, /<model-viewer|<script[^>]+model-viewer/, "model-viewer no se carga de entrada");
+  const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
+  assert.equal(cfg.modelos.vendor, "/vendor/model-viewer-4.4.0/");
+  assert.equal(cfg.modelos.meshopt, "/vendor/meshopt-1.3.0/meshopt_decoder.js");
+  assert.deepEqual(cfg.modelos.items.map((x) => [x.src, x.ar]), [["media/jarron.glb", true]]);
+  assert.match(cfg.modelos.items[0].alt, /^p\.\d+$/, "el alt del visor se traduce");
+  assert.match(full, /meshoptDecoderLocation/);
+  assert.match(full, /\.m3d-grid/);
+  for (const v of ["model-viewer-4.4.0/model-viewer.min.js", "meshopt-1.3.0/meshopt_decoder.js"]) assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "public", "vendor", v)), `falta public/vendor/${v}`);
+  // Sin modelos no se añade ni el CSS ni el JS del visor.
+  delete d.multimedia;
+  const sin = leerHtml(await generar("prueba-3d", negocio("prueba-3d", d)));
+  assert.doesNotMatch(sin, /m3d-grid|meshoptDecoderLocation|id="modelos"/);
+  assert.ok(!fs.existsSync(path.join(r.dir, "media")));
+});
+
+test("modelos 3D: un GLB con Draco se pasa a meshopt; un archivo que no es GLB no se genera", async () => {
+  const d = base();
+  d.multimedia = { modelos: [PIEZA()] };
+  const opts = conMedia("prueba-3d-draco", d);
+  const f = path.join(opts.dirNegocios, "prueba-3d-draco", "media", "jarron.glb");
+  await crearGlb(f, { anillos: 40, gajos: 80, lado: 256, draco: true });
+  assert.ok(leerGlb(f).requeridas.includes("KHR_draco_mesh_compression"));
+  const r = await generar("prueba-3d-draco", opts);
+  const g = leerGlb(path.join(r.dir, "media", "jarron.glb"));
+  assert.ok(!g.requeridas.includes("KHR_draco_mesh_compression"), "el visor no tiene que bajar el decodificador de Draco de fuera");
+  assert.ok(g.requeridas.includes("EXT_meshopt_compression"));
+  assert.ok(g.triangulos <= 40 * 80 * 2 && g.triangulos >= 40 * 80 * 2 * 0.9, `geometría conservada (${g.triangulos})`);
+  fs.writeFileSync(f, "no soy un modelo");
+  await assert.rejects(generar("prueba-3d-draco", opts), /jarron\.glb: no es un archivo GLB/);
+  assert.ok(fs.existsSync(path.join(r.dir, "media", "jarron.glb")), "si falla, el GLB publicado no se toca");
+});
+
+test("modelos 3D: el validador pide GLB, póster, nombre y origen, y como mucho 3", () => {
+  const d = base();
+  d.multimedia = { modelos: [PIEZA({ archivo: "jarron.obj", poster: undefined, ar: "si", color: "rojo" }), PIEZA(), PIEZA({ id: "b" }), PIEZA({ id: "c", nombre: { en: "C", ms: "" }, origen: undefined })] };
+  const err = validar(d, SLUG).join("\n");
+  assert.match(err, /multimedia\.modelos: como mucho 3/);
+  assert.match(err, /modelos\[0\]\.archivo: formato no admitido \(\.glb\)/);
+  assert.match(err, /modelos\[0\]\.poster: obligatorio/);
+  assert.match(err, /modelos\[0\]\.ar: true o false/);
+  assert.match(err, /modelos\[0\]\.color: no existe/);
+  assert.match(err, /modelos\[1\]\.id: "jarron" repetido/);
+  assert.match(err, /modelos\[3\]\.origen: obligatorio/);
+  assert.match(err, /modelos\[3\]\.nombre: falta el texto en "ms"/);
+  d.multimedia = { modelos: [] };
+  assert.match(validar(d, SLUG).join("\n"), /multimedia\.modelos: si se pone, lista con al menos un modelo/);
+});

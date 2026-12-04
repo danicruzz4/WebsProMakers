@@ -2,6 +2,8 @@
 // Devuelve la lista de errores (vacía = correcto). No inventa nada: si falta un
 // texto o un idioma, es un error, no un relleno silencioso.
 
+import { MODELO } from "./limites.mjs";
+
 export const NICHOS = ["cafe", "restaurant", "hotel", "shop", "tours"];
 export const IDIOMAS = ["en", "ms", "zh", "es"];
 export const OBLIGATORIOS = ["en", "ms"];
@@ -87,19 +89,22 @@ export function validar(d, slug) {
     if (typeof v.nota !== "number" || v.nota < 0 || v.nota > 5) e("valoracion.nota", "número entre 0 y 5");
     if (!Number.isInteger(v.resenas) || v.resenas < 1) e("valoracion.resenas", "número entero de reseñas");
   }
-  if (d.multimedia != null) validarMultimedia(d.multimedia, e);
+  if (d.multimedia != null) validarMultimedia(d.multimedia, e, fotoMal);
   return err;
 }
 
-// ---------- multimedia (opcional): portada con movimiento o vídeo, recorrido 360° ----------
+// ---------- multimedia (opcional): portada con movimiento o vídeo, recorrido 360°, modelos 3D ----------
 // Los archivos van en negocios/<slug>/media/. Cada recurso dice de dónde sale (origen) para
 // poder comprobar licencias y que no se publica nada con marca de agua.
 export const VIDEO_EXT = [".mp4", ".mov", ".m4v", ".webm"];
 export const PANO_EXT = [".jpg", ".jpeg", ".png", ".webp"];
+export const MODELO_EXT = [".glb"];
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-function validarMultimedia(m, e) {
+function validarMultimedia(m, e, fotoMal) {
   if (typeof m !== "object" || Array.isArray(m)) return e("multimedia", "debe ser un objeto");
-  for (const k of Object.keys(m)) if (!["portada", "recorrido"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido)");
+  for (const k of Object.keys(m)) if (!["portada", "recorrido", "modelos"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido, modelos)");
+  if (m.modelos != null) validarModelos(m.modelos, e, fotoMal);
 
   const p = m.portada;
   if (p != null) {
@@ -138,6 +143,26 @@ function validarMultimedia(m, e) {
       if (!pt.texto) e(`${rp}.texto`, "obligatorio (texto del punto, por idioma)");
     }
     if (s.puntos != null && !Array.isArray(s.puntos)) e(`${ru}.puntos`, "debe ser una lista");
+  });
+}
+
+// Modelos 3D de productos o piezas reales: visor al pulsar, con foto (póster) de la misma pieza.
+function validarModelos(lista, e, fotoMal) {
+  if (!Array.isArray(lista) || !lista.length) return e("multimedia.modelos", "si se pone, lista con al menos un modelo");
+  if (lista.length > MODELO.maxModelos) e("multimedia.modelos", `como mucho ${MODELO.maxModelos} (el 3D es para la pieza estrella, no para todo el catálogo)`);
+  const vistos = new Set();
+  lista.forEach((mo, i) => {
+    const ru = `multimedia.modelos[${i}]`;
+    if (!mo || typeof mo !== "object" || Array.isArray(mo)) return e(ru, "debe ser un objeto");
+    for (const k of Object.keys(mo)) if (!["id", "archivo", "nombre", "descripcion", "poster", "ar", "origen"].includes(k)) e(`${ru}.${k}`, "no existe (valen: id, archivo, nombre, descripcion, poster, ar, origen)");
+    if (!ID.test(mo.id || "")) e(`${ru}.id`, "obligatorio: minúsculas, números y guiones (ej. silla-rattan)");
+    else if (vistos.has(mo.id)) e(`${ru}.id`, `"${mo.id}" repetido`);
+    vistos.add(mo.id);
+    archivoMedia(mo.archivo, `${ru}.archivo`, MODELO_EXT, e);
+    if (!mo.nombre) e(`${ru}.nombre`, "obligatorio (nombre de la pieza, por idioma)");
+    if (!mo.poster || fotoMal(mo.poster)) e(`${ru}.poster`, "obligatorio: foto real de la pieza en fotos/ (se ve hasta que se pulsa y si el 3D no carga)");
+    if (mo.ar != null && typeof mo.ar !== "boolean") e(`${ru}.ar`, "true o false (botón para verlo en tu espacio con el móvil)");
+    origen(mo.origen, `${ru}.origen`, e);
   });
 }
 

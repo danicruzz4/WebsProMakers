@@ -106,3 +106,46 @@ test("multimedia: pasa con vídeo y 360° correctos; falla sin visor o con víde
     fs.rmSync(vendor, { recursive: true, force: true });
   }
 });
+
+test("modelos 3D: pasa con el GLB del generador; falla sin visor, con GLB pesado o con Draco", async () => {
+  const { crearGlb } = await import("./fixtures/glb.mjs");
+  const neg = path.join(path.dirname(pub), "negocios"), slug = "prueba-3d";
+  fs.cpSync(path.join(neg, SLUG), path.join(neg, slug), { recursive: true });
+  const d = JSON.parse(fs.readFileSync(path.join(neg, slug, "datos.json"), "utf8"));
+  d.multimedia = { modelos: [{ id: "jarron", archivo: "jarron.glb", poster: "taza.jpg", nombre: { en: "Vase", ms: "Pasu", zh: "花瓶" }, origen: { herramienta: "cliente", ia: false, marca_agua: false } }] };
+  fs.writeFileSync(path.join(neg, slug, "datos.json"), JSON.stringify(d));
+  fs.mkdirSync(path.join(neg, slug, "media"), { recursive: true });
+  await crearGlb(path.join(neg, slug, "media", "jarron.glb"), { anillos: 30, gajos: 60, lado: 256 });
+  await generar(slug, { dirNegocios: neg, dirSalida: path.join(pub, "propuestas") });
+  const vendor = path.join(pub, "vendor"), glb = path.join(pub, "propuestas", slug, "media", "jarron.glb"), bueno = fs.readFileSync(glb);
+  const html = path.join(pub, "propuestas", slug, "index.html"), html1 = fs.readFileSync(html, "utf8");
+  fs.cpSync(path.join(RAIZ, "public", "vendor"), vendor, { recursive: true });
+  try {
+    let r = check();
+    assert.equal(r.code, 0, r.out);
+    fs.rmSync(path.join(vendor, "meshopt-1.3.0"), { recursive: true });
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /falta \/vendor\/meshopt-1\.3\.0\/meshopt_decoder\.js/);
+    fs.cpSync(path.join(RAIZ, "public", "vendor"), vendor, { recursive: true });
+    fs.writeFileSync(glb, Buffer.concat([bueno, Buffer.alloc(2.1 * 1024 * 1024)]));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /modelo 3D de más de 2048 KB/);
+    // GLB que exige Draco: el visor tendría que bajar el decodificador de gstatic.com
+    const j = Buffer.from(JSON.stringify({ asset: { version: "2.0" }, extensionsUsed: ["KHR_draco_mesh_compression"], extensionsRequired: ["KHR_draco_mesh_compression"] }).padEnd(120, " "));
+    const cab = Buffer.alloc(20); cab.write("glTF", 0, "ascii"); cab.writeUInt32LE(2, 4); cab.writeUInt32LE(20 + j.length, 8); cab.writeUInt32LE(j.length, 12); cab.writeUInt32LE(0x4e4f534a, 16);
+    fs.writeFileSync(glb, Buffer.concat([cab, j]));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /modelo 3D con KHR_draco_mesh_compression/);
+    fs.writeFileSync(glb, bueno);
+    fs.writeFileSync(html, html1.replace("</main>", '<model-viewer src="media/jarron.glb"></model-viewer></main>'));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /visor 3D en el HTML/);
+  } finally {
+    fs.rmSync(path.join(pub, "propuestas", slug), { recursive: true, force: true });
+    fs.rmSync(vendor, { recursive: true, force: true });
+  }
+});

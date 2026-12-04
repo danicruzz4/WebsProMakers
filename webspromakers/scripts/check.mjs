@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { VIDEO, PANO } from "./demo/limites.mjs";
+import { VIDEO, PANO, MODELO } from "./demo/limites.mjs";
 
 const ROOT = process.env.CHECK_ROOT ? path.resolve(process.env.CHECK_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 const SITE = "https://webspromakers-site.pages.dev/";
@@ -82,7 +82,30 @@ function problemasMultimedia(markup, cfg, resolve) {
     for (const f of ["pannellum.js", "pannellum.css"]) if (!fs.existsSync(resolve(r.vendor + f))) out.push(`falta ${r.vendor}${f} (visor 360°): tiene que estar en public/vendor/`);
     for (const e of r.escenas || []) archivo(e.src, "jpe?g", PANO.maxBytes, `panorámica 360° (${e.id})`);
   }
+  if (/<model-viewer\b|model-viewer[\w.-]*\.js"/.test(markup)) out.push("visor 3D en el HTML: model-viewer lo carga el JavaScript al pulsar (vuelve a generarla)");
+  const mo = cfg && cfg.modelos;
+  if (mo) {
+    for (const f of [mo.vendor + "model-viewer.min.js", mo.meshopt]) if (!fs.existsSync(resolve(f))) out.push(`falta ${f} (visor 3D): tiene que estar en public/vendor/`);
+    for (const it of mo.items || []) {
+      archivo(it.src, "glb", MODELO.maxBytes, "modelo 3D");
+      const f = resolve(it.src);
+      if (!/\.glb$/i.test(it.src) || !fs.existsSync(f)) continue;
+      const ext = extensionesGlb(f);
+      if (!ext) out.push(`modelo 3D que no es un GLB válido: ${it.src}`);
+      else for (const x of ["KHR_draco_mesh_compression", "KHR_texture_basisu"]) if (ext.includes(x)) out.push(`modelo 3D con ${x}: el visor tendría que bajar su decodificador de fuera (vuelve a generarla)`);
+    }
+  }
   return out;
+}
+
+// Extensiones que exige un GLB (cabecera JSON). null si no es un GLB.
+function extensionesGlb(f) {
+  try {
+    const b = fs.readFileSync(f);
+    if (b.toString("ascii", 0, 4) !== "glTF" || b.readUInt32LE(16) !== 0x4e4f534a) return null;
+    const j = JSON.parse(b.toString("utf8", 20, 20 + b.readUInt32LE(12)));
+    return j.extensionsRequired || [];
+  } catch { return null; }
 }
 
 // Entorno mínimo para ejecutar los scripts de la página y recoger sus textos.

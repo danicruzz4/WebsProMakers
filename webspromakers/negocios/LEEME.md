@@ -52,7 +52,7 @@ Ejemplo completo: `test/fixtures/negocios/prueba-cafe-ejemplo/datos.json` (negoc
 | `contacto.instagram`, `facebook`, `tiktok` | no | URL completa `https://…` |
 | `reserva` | no | `true` añade un formulario que manda la petición por WhatsApp. Necesita WhatsApp |
 | `notas_internas` | no | Fuentes de los datos y observaciones. No se publica |
-| `multimedia` | no | Portada con movimiento o vídeo y recorrido 360°. Ver abajo |
+| `multimedia` | no | Portada con movimiento o vídeo, recorrido 360° y modelos 3D. Ver abajo |
 
 Una foto puede ser el nombre de un archivo de `fotos/`, una URL `https://` (el generador la descarga) o `{ "archivo": "…", "alt": {…} }` si quieres un texto alternativo propio.
 
@@ -67,7 +67,12 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
     { "id": "piscina", "archivo": "piscina-360.jpg", "titulo": { "en": "Pool", "ms": "Kolam" }, "yaw": 0,
       "origen": { "herramienta": "insta360", "ia": false, "marca_agua": false },
       "puntos": [ { "yaw": 40, "pitch": -5, "ir_a": "habitacion", "texto": { "en": "Room", "ms": "Bilik" } } ] }
-  ] }
+  ] },
+  "modelos": [
+    { "id": "bolso-batik", "archivo": "bolso.glb", "poster": "bolso.jpg", "ar": true,
+      "nombre": { "en": "Batik bag", "ms": "Beg batik" },
+      "origen": { "herramienta": "cliente", "ia": false, "marca_agua": false } }
+  ]
 }
 ```
 
@@ -80,13 +85,20 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
 | `escenas[].id`, `titulo` | Identificador (`piscina`) y nombre por idioma. Con más de una escena salen botones para cambiar |
 | `escenas[].yaw` | Hacia dónde mira al abrir, de -180 a 180. Por defecto 0 (el centro de la foto) |
 | `escenas[].puntos[]` | Puntos para pasar a otra escena: `yaw` (-180 a 180), `pitch` (-90 a 90), `ir_a` (id de otra escena) y `texto` |
-| `origen` | Obligatorio en vídeo y panorámicas: `herramienta` (cliente, insta360, hailuo…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` |
+| `modelos[]` | Modelos 3D de la pieza estrella (como mucho 3): un producto, mueble o artesanía real. No para platos ni para todo el catálogo. Sale la sección "Míralo de cerca" justo después de la oferta, fuera del menú |
+| `modelos[].archivo` | GLB de `media/` (glTF binario, con texturas PNG o JPEG; vale con Draco). El generador lo limpia, lo baja a ≤ 100.000 triángulos si hace falta, pasa las texturas a WebP de 2048 px (1024 o 512 si no cabe) y lo comprime con meshopt: tiene que quedar en ≤ 2 MB o da error. No admite texturas KTX2 |
+| `modelos[].poster` | Obligatorio: foto real de la pieza en `fotos/`. Se ve hasta que se pulsa "Ver en 3D" y si el 3D no puede abrirse |
+| `modelos[].nombre`, `descripcion` | Nombre (obligatorio) y descripción corta (opcional), por idioma. El nombre es también el texto alternativo del visor |
+| `modelos[].ar` | Opcional (`true`/`false`): botón "Verlo en tu espacio" en móviles con realidad aumentada (iPhone con Quick Look y Android con WebXR; donde no hay, el botón no sale). Pruébalo en un móvil real antes de enseñarlo |
+| `origen` | Obligatorio en vídeo, panorámicas y modelos: `herramienta` (cliente, insta360, hailuo…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` |
 
 Reglas que el generador comprueba:
 - Nada con marca de agua.
 - El recorrido 360° no puede ser generado con IA (`ia: true` da error): tiene que enseñar el local de verdad.
+- Un modelo 3D con `ia: true` (p. ej. hecho con Meshy desde fotos del producto) se acepta con aviso: el dueño tiene que aprobarlo antes de enseñarlo.
 - Para el vídeo hace falta ffmpeg, que se instala con `npm install` (paquete `ffmpeg-static`). Si falta, el generador lo dice.
 
 Cómo se comporta en la web:
 - El vídeo se descarga después de cargar la página. Hasta entonces se ve la foto de portada, que es también el póster del vídeo (misma URL, una sola descarga): así Google mide el LCP con la foto y no con el vídeo. No se descarga con "reducir movimiento", ahorro de datos o conexión 2G/3G: se queda la foto. Se para al salir de pantalla y tiene botón de pausa.
 - El visor 360° (Pannellum, en `public/vendor/pannellum-2.5.7/`) y las panorámicas solo se descargan al pulsar "Ver en 360°".
+- El visor 3D (model-viewer 4.4.0 y el decodificador de meshopt, en `public/vendor/`) y el GLB solo se descargan al pulsar "Ver en 3D" (~300 KB comprimido + el modelo). Gira solo, salvo con "reducir movimiento". La rueda del ratón no hace zoom, para no atrapar el scroll. Sin WebGL o si el modelo falla, se queda la foto con un aviso.

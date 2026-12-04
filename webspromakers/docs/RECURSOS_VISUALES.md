@@ -1,6 +1,6 @@
 # Recursos visuales avanzados: análisis y plan
 
-Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. Campos en `negocios/LEEME.md`. Fases 2-4 sin empezar.
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador (ver 2A abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (Three.js, Spline, Meshy, selección automática) y fases 3-4 sin empezar.
 Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
 
 ---
@@ -181,6 +181,18 @@ Para lo que generéis vosotros en Hailuo, Spline, Meshy o una cámara 360°:
 Las fases 1 y 2 aplican solo a propuestas nuevas, vía generador. Las propuestas ya publicadas no se tocan.
 
 Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurso) para poner precios a Premium y Experience.
+
+### Fase 2A: lo hecho y lo medido (4-12-2026)
+
+- devDependencies nuevas (gratis, MIT): `@gltf-transform/core`, `extensions` y `functions` 4.5.1, `meshoptimizer` 1.3.0 y `draco3dgltf` 1.5.7 (solo para leer GLB con Draco). Solo se usan al generar; no llegan al visitante.
+- Autoalojado en `public/vendor/`: `model-viewer-4.4.0/` (Apache-2.0) y `meshopt-1.3.0/` (MIT), con sus licencias. Ninguna petición a servidores de terceros.
+- Código: `scripts/demo/modelos.mjs` (optimizador), `plantillas/_comun/secciones/modelos.html`, `modelos.css` y `motor-3d.js` (solo se añaden si hay modelos). Límites en `scripts/demo/limites.mjs` (`MODELO`).
+- Medido en la demo local del restaurante ficticio con un modelo de prueba rotulado (esfera de 160.000 triángulos, textura PNG de 2048 px):
+  - GLB: 12,9 MB → 635 KB, 95.000 triángulos.
+  - Móvil, 4G lenta y CPU ×4: LCP 5,45 s con la sección 3D frente a 5,42 s sin ella (ruido). 0 KB de librería y de modelo antes de pulsar. El HTML crece ~9 KB sin comprimir.
+  - Al pulsar, en local sin compresión: model-viewer 1.045 KB, decodificador 29 KB y GLB 635 KB; ~12 s hasta verlo con 4G lenta. Cloudflare sirve el JS comprimido (~290 KB gzip), así que en producción será bastante menos: **sin medir todavía**.
+  - Funciona: abrir, girar solo, foco con teclado, textos al cambiar de idioma, sin WebGL (se queda la foto con aviso, no baja nada), GLB que falla (aviso y se puede reintentar), "reducir movimiento" (no gira solo), la rueda del ratón no atrapa el scroll.
+  - **Sin probar**: realidad aumentada en un Android o iPhone reales (en el emulador el botón no sale, como debe), y el arrastre táctil real.
 
 ## 8. Cosas sin confirmar
 
