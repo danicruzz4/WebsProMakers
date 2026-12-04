@@ -509,6 +509,37 @@ button { font: inherit; color: inherit; }
   .venues td:nth-child(4)::before { content: none; }
 }
 
+/* ---------- recorrido al hacer scroll ---------- */
+.walk { position: relative; height: 420vh; margin-top: clamp(40px, 6vw, 72px); background: var(--lagoon-ink); }
+.walk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.walk-layer, .walk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: opacity; }
+.walk-layer img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 55%; will-change: transform; }
+.walk-shade { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(10,51,49,.35) 0%, rgba(10,51,49,0) 30%, rgba(10,51,49,0) 50%, rgba(10,51,49,.78) 100%); pointer-events: none; }
+.walk-copy { position: absolute; z-index: 11; left: 0; right: 0; bottom: clamp(96px, 16vh, 150px); max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); color: #fff; }
+.walk-txt { position: absolute; left: var(--gut); right: var(--gut); bottom: 0; max-width: 560px; opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.walk-txt.is-on { opacity: 1; transform: none; }
+.walk-txt h3 { color: #fff; font-size: clamp(32px, 5vw, 60px); margin-bottom: .2em; }
+.walk-txt p { font-size: clamp(16px, 1.6vw, 19px); color: #E9F0EC; margin: 0; }
+.walk-steps { position: absolute; z-index: 11; right: var(--gut); top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.walk-steps li { width: 4px; height: 34px; border-radius: 999px; background: rgba(255,255,255,.35); transition: background .3s; }
+.walk-steps li.is-on { background: var(--mango); }
+.walk-hint { position: absolute; z-index: 11; left: 50%; top: 28px; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 999px; background: rgba(10,51,49,.55); color: #fff; font-size: 14px; font-weight: 600; transition: opacity .4s; animation: hintBob 2s ease-in-out infinite; }
+.walk.is-started .walk-hint { opacity: 0; }
+@keyframes hintBob { 50% { transform: translate(-50%, 6px); } }
+.walk-end { position: absolute; z-index: 12; left: 0; right: 0; bottom: 36px; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; pointer-events: none; }
+.walk.is-end .walk-end { opacity: 1; transform: none; pointer-events: auto; }
+
+/* movimiento lento del hero (efecto Ken Burns) */
+@keyframes kb { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.09) translate(-1.5%, -1%); } }
+.is-loaded .hero-media img { animation: kb 24s 2.4s ease-in-out infinite alternate; }
+@media (max-width: 640px) {
+  .walk { height: 380vh; }
+  .walk-copy { bottom: 170px; }
+  .walk-end { bottom: 96px; }
+  .walk-steps { right: 12px; }
+  .walk-steps li { height: 24px; }
+}
+
 /* ==========================================================================
    FOTOS INTERACTIVAS: carrusel, galería y visor
    ========================================================================== */
@@ -582,5 +613,5 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .hero-media img { transform: none; }
+  .hero-media img, .is-loaded .hero-media img, .walk-hint { transform: none; animation: none !important; }
 }

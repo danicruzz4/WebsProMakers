@@ -21,6 +21,8 @@ Probado el 04/12/2026 en Chromium, escritorio 1440 px y móvil 390 px: los 4 flu
 | Panel: avisos | Aviso en pantalla al llegar una solicitud nueva y notificación de escritorio opcional (con la pestaña abierta) |
 | Panel: exportar | CSV compatible con Excel y Google Sheets |
 | Fotos interactivas | Galería con filtros (21 fotos), visor a pantalla completa (deslizar, flechas, teclado, miniaturas) y carrusel de 3 fotos en cada habitación. Sin librerías |
+| Recorrido al hacer scroll | Sección «de la playa al chalet»: al bajar, la imagen avanza con zoom y fundido (playa → jardines → chalet → habitación) y termina en el botón de reserva. Preparado para sustituir las fotos por un vídeo real del resort (`WALK.video` en `motion.js`): el scroll lo avanza fotograma a fotograma |
+| Movimiento del hero | Zoom lento continuo de la foto principal. Se desactiva si el usuario tiene «reducir movimiento» |
 | Diseño | Responsive, menú móvil, barra fija «Request a stay» en móvil, teclado y lector de pantalla, respeta «reducir movimiento» |
 
 ## Demostrativo (funciona, pero no sirve para producción tal cual)
