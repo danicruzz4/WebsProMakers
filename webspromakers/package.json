@@ -10,7 +10,8 @@
     "demo": "node scripts/demo.mjs",
     "test": "node --test test/",
     "vendor:three": "node scripts/vendor-three.mjs",
-    "meshy": "node scripts/meshy.mjs"
+    "meshy": "node scripts/meshy.mjs",
+    "recursos": "node scripts/recursos.mjs"
   },
   "engines": {
     "node": ">=20.11"

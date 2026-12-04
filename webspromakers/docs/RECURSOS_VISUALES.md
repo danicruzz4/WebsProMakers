@@ -1,6 +1,6 @@
 # Recursos visuales avanzados: análisis y plan
 
-Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha** (4-12-2026, commit 307b810): escenas de Spline. **Fase 2D preparada en local, sin publicar** (4-12-2026): Meshy, sin probar contra la API real (ver 2A-2D abajo). Campos en `negocios/LEEME.md`. Resto de la fase 2 (selección automática) y fases 3-4 sin empezar.
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. **Fase 2A hecha** (4-12-2026): visor 3D con model-viewer y GLB optimizado en el generador. **Fase 2B hecha** (4-12-2026): escena 3D con Three.js. **Fase 2C hecha** (4-12-2026, commit 307b810): escenas de Spline. **Fase 2D hecha** (4-12-2026, commit ad7b5b2): Meshy, sin probar contra la API real. **Fase 2E en local, sin publicar** (5-12-2026): selección automática de recursos con `npm run recursos` (ver 2A-2E abajo). Campos en `negocios/LEEME.md`. Fases 3-4 sin empezar.
 Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
 
 ---
@@ -87,16 +87,22 @@ Antes de cada web, en este orden. La pregunta clave: **¿este recurso ayuda a ve
 | Inmobiliaria | Recorrido 360° con puntos de interés | Vídeo de la propiedad | Modelo 3D arquitectónico (si el cliente lo tiene) | — |
 | Gimnasio, estética, spa | Vídeo de instalaciones | Animaciones de servicios | 3D | 360° salvo que el local sea su fuerte |
 | Excursiones | Vídeo de la experiencia (material del operador) | 360° del barco/lugar | — | 3D |
+| Clínica, servicios profesionales | Fotos buenas + movimiento CSS discreto | Vídeo corto del equipo | 360° si las instalaciones son un argumento | Vídeo de fondo, 3D, Spline |
+| Tienda online | Visor 3D con AR del producto estrella | Vídeo del producto | Escaparate en Spline (estilo moderno) | 360° (no hay local) |
+
+Esta matriz está ahora en código (`scripts/recursos/reglas.mjs`) y la aplica `npm run recursos` (fase 2E).
 
 ### Niveles comerciales (sin precios todavía)
 
+Desde la fase 2E se llaman básico (antes Estándar), avanzado (antes Premium) y premium (antes Experience).
+
 | Nivel | Qué lleva | Herramientas | Coste de producción |
 |---|---|---|---|
-| **Estándar** | Lo actual + portada con movimiento suave por CSS | sharp | 0 |
-| **Premium** | Vídeo de portada (del cliente o Hailuo de pago), animaciones avanzadas, 1 panorámica | ffmpeg, Pannellum, Hailuo | Hailuo: 1 mes de plan o pago por clip |
-| **Experience** | Recorrido 360° con varios puntos, visor 3D/AR de productos, escena Spline | + model-viewer, Three.js, gltf-transform, Meshy, Spline | Planes de pago de Meshy/Spline durante el proyecto |
+| **Básico** | Lo actual + portada con movimiento suave por CSS | sharp | 0 |
+| **Avanzado** | Un recurso pesado: vídeo de portada (del cliente, desde fotos reales con FFmpeg o Hailuo de pago), 360° o visor 3D | ffmpeg, Pannellum, Hailuo | Hailuo: 1 mes de plan o pago por clip |
+| **Premium** | Hasta tres: recorrido 360° con varios puntos, visor 3D/AR de productos, escena Three.js o Spline | + model-viewer, Three.js, gltf-transform, Meshy, Spline | Planes de pago de Meshy/Spline durante el proyecto |
 
-Para las **propuestas en frío** (demos que mandamos sin que nos lo pidan): solo nivel Estándar y, si el negocio tiene material propio, 360° o vídeo. No gastamos dinero en IA para un negocio que aún no ha dicho que sí.
+Para las **propuestas en frío** (demos que mandamos sin que nos lo pidan): como mucho nivel avanzado, solo con material propio o lo que se hace gratis aquí (movimiento CSS, vídeo desde fotos reales). No gastamos dinero en IA para un negocio que aún no ha dicho que sí.
 
 ## 5. Arquitectura técnica
 
@@ -222,7 +228,7 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - **Sin probar**: el arrastre con el dedo en un móvil real, una escena de Spline real y pesada, y el tiempo en producción.
 - Limitaciones de Spline: el visor pesa ~4 veces lo de Three.js; depende de servidores de Spline (si cambian o cierran una URL, sale la foto con aviso); en el plan gratuito lleva su logo; resolución a la densidad completa de la pantalla (×3 en muchos móviles), sin forma de limitarla desde fuera; con iframe no se puede parar fuera de pantalla, ni evitar que atrape el scroll, ni saber si falla; animaciones y zoom de la escena se deciden en Spline (en Export: Play Settings y Performance). No respeta "reducir movimiento" (las animaciones son de la escena). El iframe va sin `sandbox` (sin probar si la escena funciona con él). Un `.splinecode` dañado da el aviso a los 45 s, no al momento.
 
-### Fase 2D: modelos 3D con Meshy (4-12-2026, en local)
+### Fase 2D: modelos 3D con Meshy (4-12-2026, commit ad7b5b2)
 
 - Para qué: un modelo 3D de un producto real cuando el cliente no lo tiene, desde sus fotos (o desde texto, solo para objetos decorativos). El resultado va a los visores de 2A (model-viewer) y 2B (Three.js) por el mismo optimizador.
 - Sin instalar nada. `scripts/meshy.mjs` (`npm run meshy`) usa la API v2 (`api.meshy.ai/openapi/v2`): `image-to-3d`, `multi-image-to-3d`, `text-to-3d`, `tasks/{id}` y `balance`. Por defecto simula; para gastar hace falta `--ejecutar`, `MESHY_API_KEY` y `--max-creditos`. Guarda la tarea antes de esperar (se puede retomar sin pagar otra), descarga GLB y miniatura, y comprueba cómo queda para web.
@@ -238,6 +244,43 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - 7 tests contra un Meshy de mentira en local: simulación sin red, frenos (sin clave, sin límite, límite bajo, tarea ya hecha), flujo completo (petición, espera, descarga, ficha sin fotos ni clave), errores (tarea fallida, sin créditos, clave mala, descarga que no es GLB), orden real por terminal y crédito CC BY en la página.
   - Optimizador con un GLB tipo "calidad alta" (relieve irregular, 900.000 triángulos, textura PNG 2048 rotulada TEST): 24,2 MB → 583 KB y 95.000 triángulos en 1 s. Se ve en el visor de la demo del restaurante ficticio, con el crédito traducido, sin errores en consola.
   - **Sin probar**: una llamada real a Meshy, un modelo real de Meshy (forma, texturas, tiempo de generación) y si el plan gratuito deja descargar GLB a mano.
+
+### Fase 2E: selección automática de recursos (5-12-2026, en local)
+
+- Para qué: decidir para cada negocio qué multimedia usar (vídeo, 360°, model-viewer, Three.js, Spline, Meshy o solo movimiento CSS), explicar por qué, decir de dónde sale cada recurso y qué falta. Sin instalar nada.
+- Código: `scripts/recursos.mjs` (`npm run recursos -- <slug>`) y `scripts/recursos/`: `reglas.mjs` (matriz por sector, ajustes, niveles y pesos de las fases 1-2D), `analizar.mjs` (perfil desde `datos.json`, inventario de `fotos/` y `media/`, herramientas), `selector.mjs` (función pura) e `informe.mjs` (informe y bloque para `datos.json`). No toca el generador ni las plantillas. Campo opcional `perfil` en `datos.json`, que solo lee el selector.
+- Cómo decide: valor 0-5 del recurso en el sector + ajustes (turistas, datos limitados, estilo, gama, tienda online). Un recurso pesado entra si vale ≥ 4, cabe en el nivel (básico 0, avanzado 1, premium 3; 0 / 3 / 7 MB diferidos) y tiene fuente: material real, algo que se hace aquí gratis, o un pago autorizado y listo. Una sola escena 3D (Three.js o Spline). El vídeo sustituye al movimiento CSS. El nivel final es el de lo que aporta, no el techo del presupuesto.
+- Honestidad en código: 360° con IA, material de prueba (sintético, TEST) y vídeos o fotos de banco nunca cuentan como el negocio; el material sin origen sale con aviso para confirmarlo; Meshy solo con `autorizado_pago`, presupuesto medio o alto, fuera de una propuesta en frío y con clave; Hailuo no está integrado y nunca sale como fuente; el bloque para `datos.json` deja `RELLENAR` donde no se sabe el origen.
+- Decisiones en los cinco escenarios de prueba (negocios ficticios, `test/fixtures/recursos/escenarios.mjs`) y en la demo:
+
+| Sector | Perfil deducido | Techo → nivel | Incluye | Cuando haya material | Descarta | KB diferidos |
+|---|---|---|---|---|---|---|
+| Restaurante (Cenang, en chino) | turistas, elegante (serifa), gama media, en frío | avanzado → avanzado | vídeo desde 4 fotos reales (FFmpeg, gratis) | 360° (vale 4 por turistas) | 3D de platos, escena, Spline | ~1.229 |
+| Hotel (villas en Datai) | turistas, gama alta → elegante, presupuesto medio | premium → premium | 360° (3 panorámicas) + vídeo desde fotos | — | escena 3D (vale 3 sin maqueta), Spline | ~5.858 |
+| Inmobiliaria (Kuah) | turistas, sobrio, gama alta, presupuesto alto | premium → premium | 360° + maqueta 3D (Three.js) + vídeo del cliente | — | model-viewer, Spline | ~6.535 |
+| Clínica dental | local, sobrio, presupuesto bajo | avanzado → básico | movimiento CSS | — | vídeo (vale 1), 3D, Spline | 0 |
+| Tienda online de batik | online, moderno, presupuesto medio | premium → avanzado | vídeo desde fotos | visor 3D con AR (Meshy de pago sin autorizar, o Meshy web gratis CC BY), Spline | 360° (no hay local) | ~1.229 |
+| Demo del restaurante ficticio | fotos de Unsplash, panorámicas sintéticas | avanzado → básico | movimiento CSS | vídeo (pedirlo al negocio) | todo lo demás, con 9 avisos (material de banco o de prueba, 4 recursos que no aportan) | 0 |
+
+- Variación: la combinación cambia con el material, el público y el presupuesto, no al azar (el mismo negocio da siempre el mismo plan). Ejemplos de los tests: restaurante con foto 360° en frío → solo vídeo (el 360° queda en "otro nivel"); con presupuesto → vídeo + 360°; sin fotos buenas → movimiento CSS; con datos limitados → movimiento CSS.
+- Rendimiento medido (móvil 390×844, 4G lenta, CPU ×4, contexto limpio en cada medida, servidor local sin compresión). Las combinaciones que salen del selector, generadas sobre la demo del restaurante ficticio en el scratchpad (no en `public/propuestas/`):
+
+| Combinación | Sale para | `load` | LCP (elemento) | KB antes de `load` | Pesado antes de `load` | HTML |
+|---|---|---|---|---|---|---|
+| Sin multimedia | referencia | 5,08 s | 0,93 s (título) | 689 | 0 | 74 KB |
+| Movimiento CSS | clínica, demo | 5,12 s | 0,95 s (título) | 759 | 0 | 75 KB |
+| Vídeo | restaurante, tienda | 9,90 / 5,44 s | 0,92 s (título) | 806 | 0 | 75 KB |
+| Vídeo + 360° | hotel | 6,25 s | 0,96 s (título) | 832 | 0 | 78 KB |
+| Vídeo + 360° + escena 3D | inmobiliaria | 5,44 s | 5,38 s (póster del vídeo) | 774 | 0 | 95 KB |
+| Las cinco a la vez (sin selector) | — | 5,85 s | 1,01 s (título) | 803 | 0 | 115 KB |
+
+  - En ninguna combinación baja nada pesado antes de `load`. El vídeo de móvil (1.225 KB) empieza después (5,7-5,8 s), y solo en algunas medidas: en otras Chrome dio la conexión como "3g" y no se bajó, como está previsto. Pannellum, model-viewer, Three.js, Spline y los GLB: 0 bytes sin pulsar.
+  - La foto de portada termina de bajar entre 3,6 y 5,4 s en todas: es ruido de la red simulada, no de la combinación. El 9,90 s de la primera medida con vídeo no se repitió (5,44 s).
+  - LCP: casi siempre es el título (~0,95 s). Si el vídeo se monta antes de que Chrome cierre el LCP, cuenta su póster (la foto de portada, 5,38 s): es la misma foto y llega a la vez, así que la carga real no empeora, pero la cifra sale peor. Ya se vio en la fase 2B.
+  - Lo que ahorra el selector: HTML (115 → 75 KB sin comprimir en un restaurante) y hasta ~7 MB que se bajarían al pulsar recursos que no venden. Consola sin errores ni avisos.
+- Tests: 8 en `test/recursos.test.mjs` (cinco sectores con recomendaciones distintas, variaciones del mismo sector, pagos, honestidad, herramientas, perfil, inventario y la orden por terminal).
+- **Sin probar**: con negocios reales (solo escenarios ficticios), y medidas en un móvil real y en producción (Cloudflare comprime; aquí no). Inmobiliaria y clínica no tienen plantilla: el selector decide, pero para crear su demo hace falta antes la plantilla (CLAUDE.md: preguntar antes de un nicho nuevo).
+- Limitaciones: el perfil deducido es aproximado (palabras clave, idiomas, precios y fuentes); si se equivoca, se corrige con `perfil`. Sin precios, la gama queda "desconocida". El vídeo desde fotos se hace con la receta de FFmpeg de la Skill, no con una orden del proyecto. El selector no juzga la calidad de las fotos (luz, encuadre), solo tamaño y orientación. Los pesos son los límites de cada recurso, no el peso real de cada archivo.
 
 ## 8. Cosas sin confirmar
 

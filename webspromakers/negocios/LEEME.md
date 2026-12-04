@@ -53,6 +53,7 @@ Ejemplo completo: `test/fixtures/negocios/prueba-cafe-ejemplo/datos.json` (negoc
 | `reserva` | no | `true` añade un formulario que manda la petición por WhatsApp. Necesita WhatsApp |
 | `notas_internas` | no | Fuentes de los datos y observaciones. No se publica |
 | `multimedia` | no | Portada con movimiento o vídeo, recorrido 360°, modelos 3D y escena 3D. Ver abajo |
+| `perfil` | no | Datos para que `npm run recursos` elija la multimedia (sector, público, estilo, presupuesto…). No se publica ni lo usa el generador. Ver "Selección automática de recursos" |
 
 Una foto puede ser el nombre de un archivo de `fotos/`, una URL `https://` (el generador la descarga) o `{ "archivo": "…", "alt": {…} }` si quieres un texto alternativo propio.
 
@@ -175,3 +176,63 @@ Cómo configurar la clave de forma segura (solo cuando haya plan de pago):
 
 Otros formatos: Meshy puede dar GLB directamente (es lo que pide el script). Un modelo en OBJ, FBX o USDZ (de Meshy o de otro sitio) se pasa a GLB con Blender (gratis: File → Export → glTF Binary) o con la API de Meshy (Remesh, de pago).
 
+## Selección automática de recursos (npm run recursos)
+
+Decide qué multimedia conviene a un negocio, por qué, de dónde sale cada recurso y qué falta. Solo lee `negocios/<slug>/` y escribe un informe: no cambia `datos.json`, no descarga nada y no gasta créditos.
+
+```bash
+npm run recursos -- <slug>                    # informe en la terminal
+npm run recursos -- <slug> --nivel premium    # forzar el nivel (una propuesta en frío no pasa de avanzado)
+npm run recursos -- <slug> --perfil p.json    # perfil desde un archivo (manda sobre el de datos.json)
+npm run recursos -- <slug> --json             # el plan completo en JSON
+```
+
+Cómo decide:
+1. **Perfil** del negocio, deducido de `datos.json` y corregible con `perfil`: sector (por el nicho y por palabras del nombre y los textos), si es tienda online, público (turistas si la página va en chino o la zona es turística), gama (precio medio de la oferta), estilo (fuentes con serifa o fondo oscuro → elegante; clínicas, inmobiliarias y servicios → sobrio) y presupuesto.
+2. **Inventario** del material real: fotos horizontales de ≥ 1600 px, fotos 360° (2:1, ≥ 2048 px), vídeos, GLB y escenas de Spline de `fotos/` y `media/`, y lo que ya hay en `multimedia`. Detecta fotos de banco (Unsplash, Pexels… en las URL o en `notas_internas`) y material de prueba.
+3. **Herramientas** que hay de verdad: FFmpeg, visores en `public/vendor/` y si hay clave de Meshy (solo si existe, nunca su valor).
+4. **Valor** de cada recurso (0-5) según el sector, con ajustes por público, estilo, gama y venta online. Por debajo de 4 (3 en el movimiento CSS) no aporta y se descarta.
+5. **Nivel**: el techo lo pone el presupuesto y el nivel final es el de lo que de verdad aporta (una clínica con presupuesto se queda en básico si nada más ayuda).
+
+| Nivel | Recursos pesados | Peso diferido máximo | Para |
+|---|---|---|---|
+| básico | 0: fotos + movimiento CSS (0 KB) | 0 KB | presupuesto 0 o negocios donde nada más aporta |
+| avanzado | 1 (vídeo, 360° o visor 3D) | ~3 MB | propuestas en frío con material propio, presupuesto bajo |
+| premium | hasta 3, y escena 3D o Spline | ~7 MB | presupuesto medio o alto, con el cliente ya dentro |
+
+Cada recurso sale con su decisión: **incluir** (aporta y el material está o se hace aquí gratis), **cuando haya material** (aporta, pero faltan archivos, un servicio o trabajo a mano), **otro nivel** (aporta, pero no cabe en el nivel) o **descartar** (no aporta). Para cada uno dice de dónde sale: material listo, se hace aquí gratis (movimiento CSS, vídeo desde 3-4 fotos reales con FFmpeg), de pago (Meshy, solo si `autorizado_pago` y hay clave), trabajo a mano (Spline, Meshy web gratis) o falta material (qué pedir y en qué formato).
+
+Reglas que no se saltan:
+- Nunca da por bueno un 360° hecho con IA ni material de prueba como si fuera el local.
+- Con fotos de banco no propone un vídeo desde fotos: parecería el local sin serlo.
+- Nada de pago sin `autorizado_pago: true`, presupuesto medio o alto y que no sea una propuesta en frío. Sin presupuesto indicado, se supone ninguno y propuesta en frío.
+- Avisa si `multimedia` ya tiene algo que no aporta a ese negocio (por ejemplo un plato en 3D).
+- El bloque que propone para `datos.json` pone `RELLENAR` en lo que no se puede saber (origen, títulos, póster): el generador no lo acepta hasta completarlo.
+
+`perfil` (todo opcional):
+
+```json
+"perfil": {
+  "sector": "restaurante",
+  "tipo": "marisquería",
+  "online": false,
+  "publico": { "turistas": true, "chino": true, "datos_limitados": false },
+  "estilo": "elegante",
+  "gama": "media",
+  "presupuesto": "ninguno",
+  "en_frio": true,
+  "autorizado_pago": false
+}
+```
+
+| Campo | Valores |
+|---|---|
+| `sector` | restaurante, cafe, hotel, inmobiliaria, clinica, tienda, tours, belleza, gimnasio, servicios, eventos, otro |
+| `estilo` | elegante, moderno, casual, sobrio |
+| `gama` | economica, media, alta |
+| `presupuesto` | ninguno, bajo, medio, alto |
+| `en_frio` | `true` si el negocio aún no ha pedido nada (por defecto) |
+| `autorizado_pago` | `true` solo si el cliente ha aprobado pagar un servicio (por defecto `false`) |
+| `publico.datos_limitados` | `true` si el público suele ir con roaming o conexión mala: baja el valor del vídeo y del 3D |
+
+Las reglas (valores por sector, ajustes y niveles) están en `scripts/recursos/reglas.mjs`. Si se cambian, hay que cambiar también la matriz de `docs/RECURSOS_VISUALES.md` y la Skill.
