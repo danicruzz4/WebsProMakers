@@ -510,10 +510,14 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- recorrido al hacer scroll ---------- */
-.walk { position: relative; height: 420vh; margin-top: clamp(40px, 6vw, 72px); background: var(--lagoon-ink); }
+.walk { position: relative; height: calc(var(--walk-scenes, 6) * 90vh + 100vh); margin-top: clamp(40px, 6vw, 72px); background: var(--lagoon-ink); }
 .walk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .walk-layer, .walk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: opacity; }
-.walk-layer img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 55%; will-change: transform; }
+.walk-cam { position: absolute; inset: -14px; will-change: transform; }
+.walk-layer img { width: 100%; height: 100%; object-fit: cover; will-change: transform, filter; }
+.walk-vignette { position: absolute; inset: 0; z-index: 10; pointer-events: none; box-shadow: inset 0 0 160px 30px rgba(6,30,29,.45); }
+.walk-bar { position: absolute; z-index: 11; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.15); }
+.walk-bar span { display: block; height: 100%; background: var(--mango); transform-origin: 0 50%; transform: scaleX(0); }
 .walk-shade { position: absolute; inset: 0; z-index: 10; background: linear-gradient(180deg, rgba(10,51,49,.35) 0%, rgba(10,51,49,0) 30%, rgba(10,51,49,0) 50%, rgba(10,51,49,.78) 100%); pointer-events: none; }
 .walk-copy { position: absolute; z-index: 11; left: 0; right: 0; bottom: clamp(96px, 16vh, 150px); max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); color: #fff; }
 .walk-txt { position: absolute; left: var(--gut); right: var(--gut); bottom: 0; max-width: 560px; opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
@@ -533,7 +537,7 @@ button { font: inherit; color: inherit; }
 @keyframes kb { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.09) translate(-1.5%, -1%); } }
 .is-loaded .hero-media img { animation: kb 24s 2.4s ease-in-out infinite alternate; }
 @media (max-width: 640px) {
-  .walk { height: 380vh; }
+  .walk { height: calc(var(--walk-scenes, 6) * 75vh + 100vh); }
   .walk-copy { bottom: 170px; }
   .walk-end { bottom: 96px; }
   .walk-steps { right: 12px; }
