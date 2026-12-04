@@ -1,0 +1,14 @@
+  {{#if recorrido}}<section class="section" id="recorrido">
+    <div class="wrap">
+      <p class="kicker">{{ui "nav.recorrido"}}</p>
+      <h2>{{ui "recorrido.titulo"}}</h2>
+      <p class="pano-sub">{{ui "recorrido.sub"}}</p>
+      <div class="pano" data-pano>
+        <button class="pano-btn ph" type="button" data-pano-abrir>{{{recorrido.vistaHtml}}}<span class="pano-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-5.5 0-10 2.2-10 5 0 2.3 3.1 4.2 7.3 4.8l-1.6 1.6 1.4 1.4 4-4-4-4-1.4 1.4 1.5 1.5C6.1 12.2 4 11.1 4 10c0-1.5 3.6-3 8-3s8 1.5 8 3c0 .9-1.5 1.9-4 2.5v2c3.5-.7 6-2.4 6-4.5 0-2.8-4.5-5-10-5z"/></svg>{{ui "recorrido.ver"}}</span></button>
+      </div>
+      {{#if recorrido.varias}}<div class="pano-escenas" role="group" data-i18n-aria="{{uik "recorrido.espacios"}}" aria-label="{{uit "recorrido.espacios"}}">
+        {{#each recorrido.escenas}}<button type="button" data-pano-escena="{{id}}" aria-pressed="{{#if activa}}true{{else}}false{{/if}}">{{tr titulo}}</button>
+        {{/each}}
+      </div>{{/if}}
+    </div>
+  </section>{{/if}}

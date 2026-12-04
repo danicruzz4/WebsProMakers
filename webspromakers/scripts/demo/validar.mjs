@@ -87,7 +87,69 @@ export function validar(d, slug) {
     if (typeof v.nota !== "number" || v.nota < 0 || v.nota > 5) e("valoracion.nota", "número entre 0 y 5");
     if (!Number.isInteger(v.resenas) || v.resenas < 1) e("valoracion.resenas", "número entero de reseñas");
   }
+  if (d.multimedia != null) validarMultimedia(d.multimedia, e);
   return err;
+}
+
+// ---------- multimedia (opcional): portada con movimiento o vídeo, recorrido 360° ----------
+// Los archivos van en negocios/<slug>/media/. Cada recurso dice de dónde sale (origen) para
+// poder comprobar licencias y que no se publica nada con marca de agua.
+export const VIDEO_EXT = [".mp4", ".mov", ".m4v", ".webm"];
+export const PANO_EXT = [".jpg", ".jpeg", ".png", ".webp"];
+
+function validarMultimedia(m, e) {
+  if (typeof m !== "object" || Array.isArray(m)) return e("multimedia", "debe ser un objeto");
+  for (const k of Object.keys(m)) if (!["portada", "recorrido"].includes(k)) e(`multimedia.${k}`, "no existe (valen: portada, recorrido)");
+
+  const p = m.portada;
+  if (p != null) {
+    if (!["movimiento", "video"].includes(p.tipo)) e("multimedia.portada.tipo", '"movimiento" (la foto se mueve despacio, sin descargar nada más) o "video"');
+    if (p.tipo === "video") {
+      archivoMedia(p.archivo, "multimedia.portada.archivo", VIDEO_EXT, e);
+      origen(p.origen, "multimedia.portada.origen", e);
+    }
+  }
+
+  const r = m.recorrido;
+  if (r == null) return;
+  if (!Array.isArray(r.escenas) || !r.escenas.length) return e("multimedia.recorrido.escenas", "hace falta al menos una escena");
+  const ids = new Set(r.escenas.map((s) => s && s.id).filter(Boolean));
+  const vistos = new Set();
+  r.escenas.forEach((s, i) => {
+    const ru = `multimedia.recorrido.escenas[${i}]`;
+    if (!s || typeof s !== "object") return e(ru, "debe ser un objeto");
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s.id || "")) e(`${ru}.id`, "obligatorio: minúsculas, números y guiones (ej. piscina)");
+    else if (vistos.has(s.id)) e(`${ru}.id`, `"${s.id}" repetido`);
+    vistos.add(s.id);
+    if (!s.titulo) e(`${ru}.titulo`, "obligatorio (nombre del espacio, por idioma)");
+    archivoMedia(s.archivo, `${ru}.archivo`, PANO_EXT, e);
+    origen(s.origen, `${ru}.origen`, e);
+    if (s.origen && s.origen.ia === true) e(`${ru}.origen.ia`, "el recorrido 360° tiene que ser del local real: no vale una panorámica generada con IA");
+    if (s.yaw != null && !angulo(s.yaw, 180)) e(`${ru}.yaw`, "número entre -180 y 180 (hacia dónde mira al abrir)");
+    for (const [j, pt] of (Array.isArray(s.puntos) ? s.puntos : []).entries()) {
+      const rp = `${ru}.puntos[${j}]`;
+      if (!angulo(pt.yaw, 180)) e(`${rp}.yaw`, "número entre -180 y 180");
+      if (!angulo(pt.pitch, 90)) e(`${rp}.pitch`, "número entre -90 y 90");
+      if (!ids.has(pt.ir_a) || pt.ir_a === s.id) e(`${rp}.ir_a`, `tiene que ser el id de otra escena (${[...ids].filter((x) => x !== s.id).join(", ") || "no hay otras"})`);
+      if (!pt.texto) e(`${rp}.texto`, "obligatorio (texto del punto, por idioma)");
+    }
+    if (s.puntos != null && !Array.isArray(s.puntos)) e(`${ru}.puntos`, "debe ser una lista");
+  });
+}
+
+const angulo = (v, max) => typeof v === "number" && v >= -max && v <= max;
+
+function archivoMedia(a, ruta, ext, e) {
+  if (!texto(a)) return e(ruta, "obligatorio: nombre de un archivo de media/");
+  if (/[\\/]|\.\./.test(a) || /^[a-z]+:/i.test(a)) return e(ruta, "solo el nombre del archivo de media/ (sin carpetas ni URL)");
+  if (!ext.includes(a.slice(a.lastIndexOf(".")).toLowerCase())) e(ruta, `formato no admitido (${ext.join(", ")})`);
+}
+
+function origen(o, ruta, e) {
+  if (!o || typeof o !== "object") return e(ruta, 'obligatorio: { "herramienta": "cliente" | "hailuo" | …, "ia": true/false, "marca_agua": false }');
+  if (!texto(o.herramienta)) e(`${ruta}.herramienta`, "obligatoria (con qué se hizo: cliente, insta360, hailuo…)");
+  if (typeof o.ia !== "boolean") e(`${ruta}.ia`, "obligatorio: true si está generado o retocado con IA");
+  if (o.marca_agua !== false) e(`${ruta}.marca_agua`, "tiene que ser false: no se publica nada con marca de agua (se descarga con un plan sin marca)");
 }
 
 const texto = (s) => typeof s === "string" && s.trim().length > 0;

@@ -1,0 +1,203 @@
+# Recursos visuales avanzados: análisis y plan
+
+Estado: **fase 1 hecha** (4-12-2026): movimiento CSS, vídeo de portada y recorrido 360°. Campos en `negocios/LEEME.md`. Fases 2-4 sin empezar.
+Ninguna herramienta de IA está conectada. Lo marcado "comprobado" lo he medido yo; lo marcado "según fuentes" sale de webs de terceros y hay que confirmarlo en la web oficial antes de pagar nada.
+
+---
+
+## 1. Entorno actual
+
+| Cosa | Estado |
+|---|---|
+| Node / npm | 26.14.0 / 11.21.3 |
+| Dependencias | Solo `sharp` (fotos → WebP). Nada de 3D, vídeo ni panorámicas |
+| ffmpeg (vídeo) | **No instalado**. Tampoco Homebrew |
+| Optimizador GLB (gltf-transform, gltfpack) | No instalado |
+| Generador | `npm run demo <slug>` lee `negocios/<slug>/datos.json` y crea la propuesta. Es el sitio natural para meter los recursos nuevos |
+| Publicación | Cloudflare Pages, estático. Límite de 25 MiB por archivo |
+
+Conclusión: hoy podemos hacer panorámicas 360° y "vídeo falso" con CSS sin instalar nada. Para vídeo real y 3D hacen falta 2 herramientas de desarrollo gratuitas (fase 1 y 2).
+
+## 2. Las herramientas, una a una
+
+### Peso real de las librerías web (comprobado, gzip)
+
+| Librería | Versión | Licencia | Peso que descarga el visitante |
+|---|---|---|---|
+| Pannellum (360°) | 2.5.7 | MIT | **~21 KB** (JS + CSS) |
+| Three.js + cargador GLB + controles | 0.187.0 | MIT | **~230 KB** |
+| model-viewer (Google, visor de productos 3D) | 4.4.0 | Apache-2.0 | **~290 KB** (incluye Three.js y AR) |
+| Spline viewer | 2.0.229 | Sin licencia publicada en npm | **~1.000 KB** + la escena |
+
+Spline pesa 4 veces más que Three.js. En móvil con 4G de Langkawi eso son varios segundos. Solo tiene sentido cargándolo al pulsar.
+
+### Tabla resumen
+
+| Herramienta | Para qué | ¿Gratis? | ¿API? | ¿MCP? | Exporta | Automatizable gratis |
+|---|---|---|---|---|---|---|
+| **Hailuo AI** (MiniMax) | Vídeo desde foto | Créditos de prueba que caducan; **marca de agua y sin uso comercial** (según fuentes) | Sí, de pago por segundo (~0,08 $/s a 768p, según fuentes) | **Sí, oficial**: `minimax-mcp` (Python) y `MiniMax-MCP-JS`. Necesita clave de API de pago | MP4 | **No** |
+| **Spline** | Escenas 3D interactivas | Sí, pero **logo de Spline** en lo exportado | No hay API REST pública | **Sí, oficial**: `https://mcp.spline.design/mcp`, con cupo diario según plan (cupo del plan gratis: no publicado) | Visor web (`.splinecode`), iframe, código en planes de pago | Parcial (sin comprobar) |
+| **Skybox AI** (Blockade Labs) | Panorámicas 360° generadas con IA | Vista previa; la descarga en gratis es dudosa y **sin licencia comercial** (según fuentes) | Sí, desde el plan de 60 $/mes (web oficial) | No he encontrado | JPG/PNG equirectangular, HDRI/EXR en pago | **No** |
+| **Pannellum** | Visor 360° | **Sí, open source** | No hace falta | No hace falta | — | **Sí** |
+| **Meshy AI** | Modelos 3D desde texto o foto | 100 créditos/mes; modelos con **licencia CC BY 4.0 (hay que citar a Meshy)**; descargas de los modelos nuevos quizá no incluidas | Sí, **solo planes de pago** (Pro ~20 $/mes, según fuentes) | La documentación menciona un MCP; depende de la API de pago | GLB, FBX, OBJ, USDZ, STL | **No** |
+| **Three.js** | Motor 3D propio | **Sí, open source** | No hace falta | No hace falta | — | **Sí** |
+
+Además, gratis y sin cuenta (no estaban en tu lista, pero cubren huecos):
+- **model-viewer**: visor de productos 3D listo, con "ver en tu casa" (AR) en móvil. Mejor que programar Three.js para el caso tienda.
+- **gltf-transform**: comprime modelos GLB (MIT). Un modelo de 26 MB puede quedar en menos de 1 MB.
+- **ffmpeg**: convierte y comprime vídeo a MP4/WebM. Es lo que nos falta para cualquier vídeo, venga de Hailuo o del móvil del dueño.
+
+### Qué se puede conectar a Claude Code de verdad
+
+| Integración | Tipo | Coste | Estado |
+|---|---|---|---|
+| Pannellum, Three.js, model-viewer | Código en nuestras plantillas | 0 | Lo programo yo. Sin cuentas |
+| ffmpeg, gltf-transform, sharp | Herramientas de línea de comandos desde el generador | 0 | Hay que instalarlas (fase 1 y 2) |
+| MiniMax MCP (Hailuo) | Servidor MCP local con vuestra clave | Pago por vídeo | Sin probar. Solo si hay presupuesto |
+| Spline MCP | Conector remoto con inicio de sesión | Cupo según plan | Sin probar. Sirve para crear/editar escenas, no para quitar el logo |
+| Meshy MCP / API | API con clave | Plan de pago | Sin probar |
+| Skybox AI | API con clave | 60 $/mes mínimo | Sin probar. No lo recomiendo (ver abajo) |
+
+Ninguna integración de IA es automática y gratis a la vez. Las de IA son manuales (vosotros generáis en la web) o de pago (MCP/API).
+
+## 3. Regla de honestidad (importante)
+
+Nuestra regla es "prohibido inventar". Aplicada a la IA:
+- **Hailuo**: solo para dar movimiento a fotos reales del negocio (cámara, vapor, agua, luz). Nunca añadir platos, gente, vistas o instalaciones que no existen.
+- **Skybox AI**: **nunca** para representar el local. Una panorámica inventada de un hotel es publicidad engañosa. Solo fondos decorativos genéricos (un cielo, una playa abstracta) y aun así poco útil. Para enseñar el local, foto 360° real + Pannellum.
+- **Meshy**: solo modelos de productos reales, a partir de fotos del producto, y con el visto bueno del dueño antes de publicarlo.
+- Todo recurso generado con IA queda apuntado en `datos.json` (herramienta, plan, licencia, marca de agua sí/no).
+
+## 4. Sistema de decisión
+
+Antes de cada web, en este orden. La pregunta clave: **¿este recurso ayuda a vender o solo adorna?**
+
+1. Sector y objetivo de la web (reservas, pedidos, visitas a tienda…).
+2. Material disponible: fotos, vídeos, foto 360°, productos físicos.
+3. Coste de carga en móvil y coste de producción.
+4. Propuesta de recursos en tabla para que la aprobéis. No se implementa nada sin ese visto bueno.
+
+### Matriz por sector
+
+| Sector | 1ª opción | 2ª opción | Solo si lo justifica | Evitar |
+|---|---|---|---|---|
+| Restaurante, bar, café | Portada con movimiento (CSS o vídeo de platos reales) | 360° del local si hay foto 360° real | Spline decorativo | Modelos 3D de platos (pesan y no venden más que una buena foto) |
+| Hotel, villa | 360° de habitaciones y piscina con recorrido | Vídeo de portada | Elemento 3D decorativo | Skybox inventado |
+| Tienda | Visor 3D con AR del producto estrella | Vídeo de producto | Colección animada | 3D de todo el catálogo |
+| Inmobiliaria | Recorrido 360° con puntos de interés | Vídeo de la propiedad | Modelo 3D arquitectónico (si el cliente lo tiene) | — |
+| Gimnasio, estética, spa | Vídeo de instalaciones | Animaciones de servicios | 3D | 360° salvo que el local sea su fuerte |
+| Excursiones | Vídeo de la experiencia (material del operador) | 360° del barco/lugar | — | 3D |
+
+### Niveles comerciales (sin precios todavía)
+
+| Nivel | Qué lleva | Herramientas | Coste de producción |
+|---|---|---|---|
+| **Estándar** | Lo actual + portada con movimiento suave por CSS | sharp | 0 |
+| **Premium** | Vídeo de portada (del cliente o Hailuo de pago), animaciones avanzadas, 1 panorámica | ffmpeg, Pannellum, Hailuo | Hailuo: 1 mes de plan o pago por clip |
+| **Experience** | Recorrido 360° con varios puntos, visor 3D/AR de productos, escena Spline | + model-viewer, Three.js, gltf-transform, Meshy, Spline | Planes de pago de Meshy/Spline durante el proyecto |
+
+Para las **propuestas en frío** (demos que mandamos sin que nos lo pidan): solo nivel Estándar y, si el negocio tiene material propio, 360° o vídeo. No gastamos dinero en IA para un negocio que aún no ha dicho que sí.
+
+## 5. Arquitectura técnica
+
+Encaja en el generador actual. No cambia nada de lo que ya funciona: si `datos.json` no trae el campo nuevo, la propuesta sale igual que hoy.
+
+### Archivos nuevos
+
+```
+negocios/<slug>/media/          ← vídeos, panorámicas y modelos originales (como fotos/)
+plantillas/_comun/multimedia/   ← componentes (HTML + JS + CSS)
+  cinematic-background          ← movimiento suave sobre una foto, solo CSS (0 KB extra)
+  hero-video                    ← vídeo de portada con póster
+  panorama-360                  ← Pannellum, una o varias escenas con puntos
+  product-3d                    ← model-viewer, girar/ampliar/AR
+  interactive-3d                ← Three.js, para escenas a medida
+  spline-scene                  ← Spline, solo al pulsar
+public/vendor/                  ← Pannellum, model-viewer, Three.js alojados por nosotros
+scripts/demo/media.mjs          ← optimiza vídeo (ffmpeg), panorámicas (sharp) y GLB (gltf-transform)
+```
+
+Las librerías se sirven desde nuestro dominio, no desde un CDN externo: más fiable, sin rastreo de terceros y con caché de Cloudflare.
+
+### Campo nuevo en `datos.json` (borrador)
+
+```json
+"multimedia": {
+  "portada": {
+    "tipo": "video",
+    "archivo": "media/portada.mp4",
+    "poster": "f01.jpg",
+    "origen": { "herramienta": "hailuo", "plan": "standard", "marca_agua": false }
+  },
+  "panoramas": [
+    { "archivo": "media/piscina-360.jpg", "titulo": { "en": "Pool", "ms": "Kolam" },
+      "puntos": [ { "yaw": 40, "pitch": -5, "ir_a": "habitacion", "texto": { "en": "Room", "ms": "Bilik" } } ] }
+  ],
+  "modelos": [
+    { "archivo": "media/bolso.glb", "poster": "g01.jpg", "ar": true, "nombre": { "en": "Batik bag", "ms": "Beg batik" } }
+  ],
+  "spline": { "url": "https://prod.spline.design/…/scene.splinecode", "poster": "f02.jpg" }
+}
+```
+
+Los colores y fuentes salen de `colores` y `fuentes` del negocio, como el resto de la página. Cada componente usa las mismas variables CSS.
+
+### Reglas de rendimiento (las comprobará `npm run check`)
+
+| Recurso | Límite | Cómo carga |
+|---|---|---|
+| Vídeo de portada | MP4 H.264 sin audio, máx. 12 s: 720 px ≤ 1,2 MB (móvil) y 1280 px ≤ 2,5 MB (ordenador). Solo MP4: lo reproduce cualquier móvil | Póster WebP primero. El vídeo solo arranca si **no** hay "movimiento reducido", "ahorro de datos" ni conexión lenta. Si no, se queda la foto |
+| Movimiento CSS | 0 KB | Desactivado con movimiento reducido |
+| Panorámica | 4096×2048 máx. (límite de muchos móviles), JPEG ≤ 1,5 MB | Foto fija con botón "Ver en 360°". Pannellum se descarga al pulsar |
+| Modelo GLB | ≤ 2 MB tras compresión | Póster WebP. model-viewer carga al verlo en pantalla o al pulsar |
+| Spline | ~1 MB + escena | **Solo al pulsar**. En móvil, por defecto, se queda el póster |
+| Todo | — | Sin JavaScript sigue viéndose la foto. Accesible con teclado y texto alternativo |
+
+La regla general: la primera pantalla nunca espera a un recurso pesado.
+
+## 6. Procedimiento para recursos hechos a mano
+
+Para lo que generéis vosotros en Hailuo, Spline, Meshy o una cámara 360°:
+
+1. **Generar** con estos ajustes:
+   - Hailuo: foto real del negocio, 16:9 (portada en ordenador) y 9:16 (móvil) si se puede, 6–10 s, movimiento de cámara suave. Descarga sin marca de agua (requiere plan de pago).
+   - Foto 360°: cámara 360 o app que dé **imagen equirectangular 2:1** (las panorámicas normales del móvil no valen para 360° completo).
+   - Meshy: foto del producto con fondo limpio. Descargar en **GLB**.
+   - Spline: exportar "Public URL / Viewer" y copiar la URL `.splinecode`. Con plan gratis sale el logo de Spline.
+2. **Guardar** el archivo en `negocios/<slug>/media/` con nombre claro (`portada.mp4`, `piscina-360.jpg`, `bolso.glb`).
+3. **Decirme** "media de <slug>: …" y qué herramienta y plan usasteis.
+4. Yo añado el bloque `multimedia` a `datos.json`, ejecuto `npm run demo <slug>` (que comprime todo) y `npm run check`, y lo pruebo en móvil antes de publicar.
+
+## 7. Plan por fases
+
+| Fase | Qué | Instala | Coste | Necesita vuestro OK |
+|---|---|---|---|---|
+| **0** | Este análisis | Nada | 0 | — |
+| **1** | Movimiento CSS, vídeo de portada con póster, visor 360° con Pannellum, carga diferida y reglas en `check` | `ffmpeg-static` (dev, licencia GPL, binario de decenas de MB en vuestro Mac, no se publica) + Pannellum en `public/vendor/` (21 KB) | 0 | Sí: toca `plantillas/`, `scripts/demo*` y `check` |
+| **2** | Visor 3D de productos (model-viewer, con AR) y escena Three.js base | `@gltf-transform/cli` (dev) + model-viewer y Three.js en `public/vendor/` | 0 | Sí |
+| **3** | Prueba real con 1 negocio de cada tipo: medir tiempo de carga en móvil (Lighthouse) y horas de trabajo | Nada | 0 | Sí: elegir los negocios |
+| **4** | Integraciones de pago, una a una y solo con un cliente que lo pague: MiniMax MCP (Hailuo), Meshy, Spline MCP | Según la herramienta. Claves en variables de entorno, nunca en el repo | El plan de cada herramienta | Sí, cada una |
+
+Las fases 1 y 2 aplican solo a propuestas nuevas, vía generador. Las propuestas ya publicadas no se tocan.
+
+Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurso) para poner precios a Premium y Experience.
+
+## 8. Cosas sin confirmar
+
+- Precios exactos y créditos de Hailuo, Spline, Meshy y Skybox: las fuentes no coinciden. Revisar la web oficial el día que se vaya a pagar.
+- Si el plan gratis de Spline permite usar su MCP y cuánto.
+- Si Skybox deja descargar en el plan gratis.
+- Si el plan gratis de Meshy deja descargar los modelos de las versiones nuevas.
+- Licencia de uso del Spline viewer (no figura en npm).
+
+## Fuentes
+
+- MiniMax MCP oficial: https://github.com/MiniMax-AI/MiniMax-MCP-JS · https://pypi.org/project/minimax-mcp/
+- Términos de pago de Hailuo: https://hailuoai.video/doc/payment-policy.html
+- Precios Hailuo (terceros): https://magichour.ai/blog/hailuo-23-pricing · https://wavespeed.ai/blog/cost-and-billing/hailuo-ai-pricing-2026/
+- Spline MCP oficial: https://docs.spline.design/generate/spline-mcp-server · precios: https://www.spline.design/pricing
+- MCP de Spline de terceros (archivado, no usar): https://github.com/aydinfer/spline-mcp-server
+- Skybox AI planes: https://skybox.blockadelabs.com/plans · https://skybox.blockadelabs.com/membership
+- Meshy precios y API: https://docs.meshy.ai/api/pricing · https://help.meshy.ai/en/articles/12062933-meshy-pricing-plans-free-pro-studio-enterprise
+- Pannellum: https://npmjs.com/package/pannellum
+- model-viewer y rendimiento: https://modelviewer.dev/examples/lighthouse2.html

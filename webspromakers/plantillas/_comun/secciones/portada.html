@@ -10,6 +10,7 @@
         </div>
         {{#if d.valoracion}}<div class="rating"><b>{{valoracionTxt}}</b><span class="stars" aria-hidden="true">★★★★★</span><span>{{d.valoracion.resenas}} {{ui "resenas"}}</span></div>{{/if}}
       </div>
-      <div class="hero-pic ph">{{{portadaHtml}}}</div>
+      <div class="hero-pic ph{{#if heroMov}} hero-pic--mov{{/if}}"{{#if heroVideo}} data-video-movil="{{heroVideo.movil}}" data-video-grande="{{heroVideo.grande}}"{{/if}}>{{{portadaHtml}}}{{#if heroAnim}}{{#if heroFoto}}{{else}}{{> anim-btn}}{{/if}}{{/if}}</div>
     </div>
+    {{#if heroAnim}}{{#if heroFoto}}{{> anim-btn}}{{/if}}{{/if}}
   </section>

@@ -209,3 +209,134 @@ test("contraste de colores insuficiente es un error", async () => {
   d.colores.texto = "#f3e4cb";
   await assert.rejects(generar("prueba-contraste", negocio("prueba-contraste", d)), (e) => e.errores.some((x) => x.startsWith("colores: texto sobre fondo")));
 });
+
+// ---------- multimedia ----------
+const FFMPEG = (await import("ffmpeg-static")).default;
+const { spawnSync } = await import("node:child_process");
+
+// Vídeo de prueba: 15 s a 1920×1080 con movimiento (obliga a recortar y comprimir).
+function crearVideo(f) {
+  const r = spawnSync(FFMPEG, ["-hide_banner", "-y", "-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=30", "-t", "15", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", f], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+}
+// Panorámica de prueba 2:1 con algo de detalle.
+async function crearPano(f, w = 4096, h = 2048, color = { r: 40, g: 120, b: 160 }) {
+  const raya = await sharp({ create: { width: w, height: Math.round(h / 8), channels: 3, background: { r: 230, g: 200, b: 120 } } }).png().toBuffer();
+  await sharp({ create: { width: w, height: h, channels: 3, background: color } }).composite([{ input: raya, top: Math.round(h / 2), left: 0 }]).jpeg({ quality: 90 }).toFile(f);
+}
+const ORIGEN = { herramienta: "cliente", ia: false, marca_agua: false };
+function conMedia(slug, d) {
+  const opts = negocio(slug, d);
+  fs.mkdirSync(path.join(opts.dirNegocios, slug, "media"), { recursive: true });
+  return opts;
+}
+
+test("portada con vídeo: MP4 sin audio para móvil y ordenador, dentro del límite, cargado por JavaScript", async () => {
+  const d = base();
+  d.multimedia = { portada: { tipo: "video", archivo: "portada.mp4", origen: { herramienta: "hailuo", ia: true, marca_agua: false } } };
+  const opts = conMedia("prueba-video", d);
+  crearVideo(path.join(opts.dirNegocios, "prueba-video", "media", "portada.mp4"));
+  const r = await generar("prueba-video", opts);
+  const html = marcado(leerHtml(r));
+  const { VIDEO } = await import("../scripts/demo/media.mjs");
+  for (const tam of ["movil", "grande"]) {
+    const f = path.join(r.dir, "media", `portada-${tam}.mp4`);
+    assert.ok(fs.statSync(f).size <= VIDEO[tam].maxBytes, `portada-${tam}.mp4 pesa demasiado`);
+    const log = spawnSync(FFMPEG, ["-hide_banner", "-i", f], { encoding: "utf8" }).stderr;
+    assert.doesNotMatch(log, /Audio:/, "sin audio");
+    assert.match(log, new RegExp(`, ${VIDEO[tam].ancho}x\\d+`), `ancho ${VIDEO[tam].ancho}`);
+    const s = log.match(/Duration: 00:00:(\d+)/)[1];
+    assert.ok(+s <= VIDEO.maxSegundos);
+  }
+  assert.match(html, /data-video-movil="media\/portada-movil\.mp4" data-video-grande="media\/portada-grande\.mp4"/);
+  assert.doesNotMatch(html, /<video/, "el vídeo no va en el HTML: lo añade el JS tras cargar la página");
+  assert.match(html, /<img srcset="[^"]+" sizes="[^"]+" src="img\/portada-movil\.webp"[^>]*fetchpriority="high"/, "la foto sigue siendo la portada (LCP)");
+  assert.match(html, /data-anim-btn[^>]*aria-label="Pause animation"/);
+  assert.ok(r.avisos.some((a) => /recortado a 12 s/.test(a)));
+});
+
+test("portada con movimiento: solo CSS, sin archivos nuevos", async () => {
+  const d = base();
+  d.multimedia = { portada: { tipo: "movimiento" } };
+  const r = await generar("prueba-mov", negocio("prueba-mov", d));
+  const html = leerHtml(r);
+  assert.match(marcado(html), /class="hero-pic ph hero-pic--mov"/);
+  assert.match(html, /@keyframes wpm-kb/);
+  assert.match(html, /prefers-reduced-motion: reduce/);
+  assert.ok(!fs.existsSync(path.join(r.dir, "media")));
+});
+
+test("recorrido 360°: panorámicas comprimidas, vista previa y visor solo al pulsar", async () => {
+  const d = base();
+  d.multimedia = { recorrido: { escenas: [
+    { id: "terraza", archivo: "terraza.jpg", titulo: { en: "Terrace", ms: "Teres", zh: "露台" }, yaw: 20, origen: { herramienta: "insta360", ia: false, marca_agua: false },
+      puntos: [{ yaw: 90, pitch: -5, ir_a: "sala", texto: { en: "Go inside", ms: "Masuk ke dalam", zh: "进入室内" } }] },
+    { id: "sala", archivo: "sala.jpg", titulo: { en: "Dining room", ms: "Ruang makan", zh: "餐厅" }, origen: ORIGEN, puntos: [{ yaw: -90, pitch: 0, ir_a: "terraza", texto: { en: "Terrace", ms: "Teres", zh: "露台" } }] }
+  ] } };
+  const opts = conMedia("prueba-360", d);
+  await crearPano(path.join(opts.dirNegocios, "prueba-360", "media", "terraza.jpg"), 6000, 3000);
+  await crearPano(path.join(opts.dirNegocios, "prueba-360", "media", "sala.jpg"), 4096, 2048, { r: 120, g: 60, b: 40 });
+  const r = await generar("prueba-360", opts);
+  const full = leerHtml(r), html = marcado(full);
+  const { PANO } = await import("../scripts/demo/media.mjs");
+  for (const id of ["terraza", "sala"]) {
+    const m = await sharp(path.join(r.dir, "media", id + ".jpg")).metadata();
+    assert.equal(m.width, 4096);
+    assert.equal(m.height, 2048);
+    assert.ok(fs.statSync(path.join(r.dir, "media", id + ".jpg")).size <= PANO.maxBytes);
+  }
+  assert.ok(fs.statSync(path.join(r.dir, "media", "terraza-vista.webp")).size <= MAX_BYTES);
+  const ids = [...html.matchAll(/<section class="section[^"]*" id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids.slice(ids.indexOf("galeria"), ids.indexOf("galeria") + 2), ["galeria", "recorrido"], "va después de la galería");
+  assert.match(html, /href="#recorrido"/);
+  assert.match(html, /<img src="media\/terraza-vista\.webp"[^>]*loading="lazy"/);
+  assert.match(html, /data-pano-escena="terraza" aria-pressed="true"/);
+  assert.match(html, /data-pano-escena="sala" aria-pressed="false"/);
+  assert.doesNotMatch(full, /<(?:script|link)[^>]+pannellum/, "Pannellum no se carga de entrada");
+  const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
+  assert.equal(cfg.recorrido.vendor, "/vendor/pannellum-2.5.7/");
+  assert.deepEqual(cfg.recorrido.escenas.map((e) => [e.id, e.src, e.yaw]), [["terraza", "media/terraza.jpg", 20], ["sala", "media/sala.jpg", 0]]);
+  assert.match(cfg.recorrido.escenas[0].puntos[0].texto, /^p\.\d+$/, "el texto del punto se traduce");
+  // Al volver a generar sin multimedia, la carpeta media/ desaparece.
+  delete d.multimedia;
+  await generar("prueba-360", negocio("prueba-360", d));
+  assert.ok(!fs.existsSync(path.join(r.dir, "media")));
+});
+
+test("multimedia: no se publica nada con marca de agua ni un 360° inventado con IA", () => {
+  const d = base();
+  d.multimedia = {
+    portada: { tipo: "video", archivo: "../x.mp4", origen: { herramienta: "hailuo", ia: true, marca_agua: true } },
+    recorrido: { escenas: [{ id: "uno", archivo: "uno.jpg", titulo: { en: "One", ms: "Satu" }, origen: { herramienta: "skybox", ia: true, marca_agua: false }, puntos: [{ yaw: 300, pitch: 0, ir_a: "dos", texto: { en: "x", ms: "x", zh: "x" } }] }] },
+    sonido: true
+  };
+  const err = validar(d, SLUG).join("\n");
+  assert.match(err, /multimedia\.sonido: no existe/);
+  assert.match(err, /multimedia\.portada\.archivo: solo el nombre del archivo/);
+  assert.match(err, /multimedia\.portada\.origen\.marca_agua: tiene que ser false/);
+  assert.match(err, /escenas\[0\]\.origen\.ia: el recorrido 360° tiene que ser del local real/);
+  assert.match(err, /escenas\[0\]\.puntos\[0\]\.yaw: número entre -180 y 180/);
+  assert.match(err, /escenas\[0\]\.puntos\[0\]\.ir_a: tiene que ser el id de otra escena/);
+  assert.match(err, /escenas\[0\]\.titulo: falta el texto en "zh"/);
+});
+
+test("multimedia: una panorámica que no es 2:1 no se genera", async () => {
+  const d = base();
+  d.multimedia = { recorrido: { escenas: [{ id: "mala", archivo: "mala.jpg", titulo: { en: "Bad", ms: "Buruk", zh: "坏" }, origen: ORIGEN }] } };
+  const opts = conMedia("prueba-360-mala", d);
+  await crearPano(path.join(opts.dirNegocios, "prueba-360-mala", "media", "mala.jpg"), 4000, 3000);
+  await assert.rejects(generar("prueba-360-mala", opts), /no es una panorámica 360° equirectangular/);
+});
+
+test("multimedia: si una regeneración falla, la media/ publicada no se toca", async () => {
+  const d = base();
+  d.multimedia = { recorrido: { escenas: [{ id: "sala", archivo: "sala.jpg", titulo: { en: "Room", ms: "Bilik", zh: "房间" }, origen: ORIGEN }] } };
+  const opts = conMedia("prueba-360-fallo", d);
+  const f = path.join(opts.dirNegocios, "prueba-360-fallo", "media", "sala.jpg");
+  await crearPano(f);
+  const r = await generar("prueba-360-fallo", opts);
+  await crearPano(f, 4000, 3000);
+  await assert.rejects(generar("prueba-360-fallo", opts), /no es una panorámica 360°/);
+  assert.ok(fs.existsSync(path.join(r.dir, "media", "sala.jpg")));
+  assert.ok(!fs.existsSync(path.join(r.dir, "media.nuevo")));
+});

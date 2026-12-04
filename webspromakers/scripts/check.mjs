@@ -7,12 +7,15 @@
 // - Propuestas (todas): noindex, banner de propuesta, Open Graph (og:title, og:description,
 //   og:image con URL https), fotos WebP locales < 200 KB y enlaces de WhatsApp que funcionen
 //   (wa.me/<número internacional>, sin botones de demo ni botones sin número).
-//   En las generadas (propuestas/<slug>/), además: viewport, lazy, barra de acciones y mapa al pulsar.
+//   En las generadas (propuestas/<slug>/), además: viewport, lazy, barra de acciones y mapa al pulsar,
+//   y si llevan multimedia: vídeo de portada MP4 dentro del límite de peso y recorrido 360° con
+//   Pannellum alojado en public/vendor/ y panorámicas JPEG dentro del límite.
 // Si hay algún problema, termina con error (exit 1).
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { VIDEO, PANO } from "./demo/limites.mjs";
 
 const ROOT = process.env.CHECK_ROOT ? path.resolve(process.env.CHECK_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 const SITE = "https://webspromakers-site.pages.dev/";
@@ -60,6 +63,26 @@ function problemasFotos(html, markup, resolve) {
     if (fs.existsSync(f) && fs.statSync(f).size > MAX_FOTO) out.add(`foto de más de 200 KB: ${r} (${Math.round(fs.statSync(f).size / 1024)} KB)`);
   }
   return [...out];
+}
+
+// Multimedia de una propuesta generada (vídeo de portada y recorrido 360°). Devuelve la lista de problemas.
+function problemasMultimedia(markup, cfg, resolve) {
+  const out = [];
+  const kb = (n) => Math.round(n / 1024);
+  const archivo = (ruta, ext, max, que) => {
+    if (!new RegExp(`\\.(${ext})$`, "i").test(ruta)) return out.push(`${que} con formato no admitido: ${ruta} (${ext.replace("|", ", ")})`);
+    const f = resolve(ruta);
+    if (!fs.existsSync(f)) return out.push(`falta ${que}: ${ruta}`);
+    if (fs.statSync(f).size > max) out.push(`${que} de más de ${kb(max)} KB: ${ruta} (${kb(fs.statSync(f).size)} KB)`);
+  };
+  for (const m of markup.matchAll(/\sdata-video-(movil|grande)="([^"]+)"/g)) archivo(m[2], "mp4", VIDEO[m[1]].maxBytes, `vídeo de portada (${m[1]})`);
+  if (/<video\b/.test(markup)) out.push("vídeo en el HTML: el de portada lo pone el JavaScript después de cargar la página (vuelve a generarla)");
+  const r = cfg && cfg.recorrido;
+  if (r) {
+    for (const f of ["pannellum.js", "pannellum.css"]) if (!fs.existsSync(resolve(r.vendor + f))) out.push(`falta ${r.vendor}${f} (visor 360°): tiene que estar en public/vendor/`);
+    for (const e of r.escenas || []) archivo(e.src, "jpe?g", PANO.maxBytes, `panorámica 360° (${e.id})`);
+  }
+  return out;
 }
 
 // Entorno mínimo para ejecutar los scripts de la página y recoger sus textos.
@@ -142,6 +165,7 @@ for (const page of pages) {
         if (!/<meta property="og:image:alt" content="[^"]+">/.test(html)) warn("propuesta sin og:image:alt (vista previa de WhatsApp): vuelve a generarla");
         if (!/<nav class="acciones/.test(markup)) warn("propuesta sin barra de WhatsApp/llamar/cómo llegar: vuelve a generarla");
         if (/<iframe/.test(markup)) warn("mapa cargado de entrada: debe cargarse al pulsar (vuelve a generarla)");
+        problemasMultimedia(markup, sandbox.WPM_CONFIG, resolve).forEach(warn);
       }
     }
   }

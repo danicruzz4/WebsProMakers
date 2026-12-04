@@ -52,5 +52,40 @@ Ejemplo completo: `test/fixtures/negocios/prueba-cafe-ejemplo/datos.json` (negoc
 | `contacto.instagram`, `facebook`, `tiktok` | no | URL completa `https://…` |
 | `reserva` | no | `true` añade un formulario que manda la petición por WhatsApp. Necesita WhatsApp |
 | `notas_internas` | no | Fuentes de los datos y observaciones. No se publica |
+| `multimedia` | no | Portada con movimiento o vídeo y recorrido 360°. Ver abajo |
 
 Una foto puede ser el nombre de un archivo de `fotos/`, una URL `https://` (el generador la descarga) o `{ "archivo": "…", "alt": {…} }` si quieres un texto alternativo propio.
+
+## Multimedia (opcional)
+
+Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se sube tal cual. Cuándo usar cada cosa: `docs/RECURSOS_VISUALES.md`.
+
+```json
+"multimedia": {
+  "portada": { "tipo": "movimiento" },
+  "recorrido": { "escenas": [
+    { "id": "piscina", "archivo": "piscina-360.jpg", "titulo": { "en": "Pool", "ms": "Kolam" }, "yaw": 0,
+      "origen": { "herramienta": "insta360", "ia": false, "marca_agua": false },
+      "puntos": [ { "yaw": 40, "pitch": -5, "ir_a": "habitacion", "texto": { "en": "Room", "ms": "Bilik" } } ] }
+  ] }
+}
+```
+
+| Campo | Qué es |
+|---|---|
+| `portada.tipo` | `"movimiento"`: la foto de portada se acerca despacio (solo CSS, no descarga nada). `"video"`: vídeo de portada |
+| `portada.archivo` | Solo con `"video"`: MP4, MOV, M4V o WebM de `media/`. Sale sin sonido, recortado a 12 s, en MP4 de 720 px (≤ 1,2 MB, móvil) y 1280 px (≤ 2,5 MB, ordenador). La foto de portada se sigue viendo primero |
+| `recorrido.escenas[]` | Fotos 360° **reales** del local: imagen equirectangular (el doble de ancho que de alto, mínimo 2048 px). Sale en JPEG de 4096 px como máximo (≤ 1,5 MB) |
+| `escenas[].id`, `titulo` | Identificador (`piscina`) y nombre por idioma. Con más de una escena salen botones para cambiar |
+| `escenas[].yaw` | Hacia dónde mira al abrir, de -180 a 180. Por defecto 0 (el centro de la foto) |
+| `escenas[].puntos[]` | Puntos para pasar a otra escena: `yaw` (-180 a 180), `pitch` (-90 a 90), `ir_a` (id de otra escena) y `texto` |
+| `origen` | Obligatorio en vídeo y panorámicas: `herramienta` (cliente, insta360, hailuo…), `ia` (true si está generado o retocado con IA) y `marca_agua`, que tiene que ser `false` |
+
+Reglas que el generador comprueba:
+- Nada con marca de agua.
+- El recorrido 360° no puede ser generado con IA (`ia: true` da error): tiene que enseñar el local de verdad.
+- Para el vídeo hace falta ffmpeg, que se instala con `npm install` (paquete `ffmpeg-static`). Si falta, el generador lo dice.
+
+Cómo se comporta en la web:
+- El vídeo se descarga después de cargar la página. No se descarga con "reducir movimiento", ahorro de datos o conexión 2G/3G: se queda la foto. Se para al salir de pantalla y tiene botón de pausa.
+- El visor 360° (Pannellum, en `public/vendor/pannellum-2.5.7/`) y las panorámicas solo se descargan al pulsar "Ver en 360°".

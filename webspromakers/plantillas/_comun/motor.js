@@ -90,7 +90,96 @@
   document.addEventListener("focusin", function (e) { if (e.target.closest("form")) document.body.classList.add("escribiendo"); });
   document.addEventListener("focusout", function (e) { if (e.target.closest("form")) document.body.classList.remove("escribiendo"); });
 
+  /* portada con vídeo: se carga después de la página, para no retrasar la foto de portada.
+     Con "reducir movimiento", ahorro de datos o conexión lenta no se descarga: se queda la foto. */
+  function bindPortada() {
+    var pic = document.querySelector(".hero-pic"), btn = document.querySelector("[data-anim-btn]");
+    if (!pic) return;
+    var video = null, pausado = false;
+    var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var red = navigator.connection || {};
+    var lenta = !!red.saveData || /2g|3g/.test(red.effectiveType || "");
+    function pausar(p) {
+      pausado = p;
+      document.body.classList.toggle("anim-pausa", p);
+      if (btn) btn.setAttribute("aria-pressed", p ? "true" : "false");
+      if (video) { if (p) video.pause(); else video.play().catch(function () {}); }
+    }
+    if (btn) btn.addEventListener("click", function () { pausar(!pausado); });
+    var src = pic.getAttribute("data-video-movil");
+    if (!src) return;
+    if (quieto || lenta) { if (btn) btn.hidden = true; return; }
+    function cargar() {
+      var grande = window.matchMedia("(min-width: 761px)").matches;
+      video = document.createElement("video");
+      video.muted = true; video.loop = true; video.playsInline = true; video.autoplay = !pausado;
+      video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("aria-hidden", "true");
+      video.addEventListener("playing", function () { video.classList.add("is-on"); });
+      video.addEventListener("error", function () { if (video) video.remove(); video = null; if (btn) btn.hidden = true; });
+      video.src = pic.getAttribute(grande ? "data-video-grande" : "data-video-movil");
+      var img = pic.querySelector("img");
+      pic.insertBefore(video, img ? img.nextSibling : pic.firstChild);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+        if (!video) return;
+        if (es[0].isIntersecting) { if (!pausado) video.play().catch(function () {}); } else video.pause();
+      }).observe(pic);
+    }
+    var luego = function () { setTimeout(cargar, 300); };
+    if (document.readyState === "complete") luego(); else window.addEventListener("load", luego);
+  }
+
+  /* recorrido 360°: Pannellum (21 KB) y las panorámicas solo se descargan al pulsar */
+  function bindPano() {
+    var R = CFG.recorrido, box = document.querySelector("[data-pano]");
+    if (!R || !box) return;
+    var viewer = null, cargando = false, actual = R.escenas[0].id, btns = $all("[data-pano-escena]"), vista = box.innerHTML;
+    function marcar(id) {
+      actual = id;
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pano-escena") === id ? "true" : "false"); });
+    }
+    function crear() {
+      var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, escenas = {};
+      R.escenas.forEach(function (e) {
+        escenas[e.id] = { type: "equirectangular", panorama: e.src, yaw: e.yaw, hotSpots: e.puntos.map(function (p) {
+          return { pitch: p.pitch, yaw: p.yaw, type: "scene", sceneId: p.ir_a, text: p.texto ? t(p.texto) : p.textoPlano };
+        }) };
+      });
+      var div = document.createElement("div");
+      div.className = "pano-visor";
+      div.tabIndex = 0; // las flechas del teclado mueven la panorámica
+      box.innerHTML = "";
+      box.appendChild(div);
+      var base = { firstScene: actual, autoLoad: true, compass: false, mouseZoom: false, hfov: 100, sceneFadeDuration: quieto ? 0 : 700, strings: { loadingLabel: t("ui.recorrido.cargando") } };
+      if (!quieto) { base.autoRotate = -2; base.autoRotateInactivityDelay = 5000; }
+      try {
+        viewer = window.pannellum.viewer(div, { "default": base, scenes: escenas });
+        viewer.on("scenechange", marcar);
+        div.focus({ preventScroll: true });
+      } catch (err) {
+        // Sin visor (p. ej. móvil sin WebGL): vuelve la foto de vista previa.
+        viewer = null; cargando = false; box.innerHTML = vista;
+      }
+    }
+    function abrir(id) {
+      if (id) marcar(id);
+      if (viewer) { if (id && viewer.getScene() !== id) viewer.loadScene(id); return; }
+      if (cargando) return;
+      cargando = true;
+      if (window.pannellum) return crear();
+      var css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = R.vendor + "pannellum.css";
+      document.head.appendChild(css);
+      var s = document.createElement("script");
+      s.src = R.vendor + "pannellum.js";
+      s.onload = crear;
+      s.onerror = function () { cargando = false; s.remove(); };
+      document.head.appendChild(s);
+    }
+    box.addEventListener("click", function (e) { if (e.target.closest("[data-pano-abrir]")) abrir(); });
+    btns.forEach(function (b) { b.addEventListener("click", function () { abrir(b.getAttribute("data-pano-escena")); }); });
+  }
+
   document.body.insertAdjacentHTML("afterbegin", window.PP_SPRITE || "");
   W.boot();
-  bindTabs(); bindNav(); bindForms();
+  bindTabs(); bindNav(); bindForms(); bindPortada(); bindPano();
 })();

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { validar, placeholders } from "./demo/validar.mjs";
 import { crearMotor, esc, esIdiomas } from "./demo/plantilla.mjs";
 import { procesar, og } from "./demo/fotos.mjs";
+import { procesarMedia } from "./demo/media.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://webspromakers-site.pages.dev";
@@ -18,6 +19,7 @@ const IDIOMAS_INFO = {
   zh: { code: "zh", label: "中文", short: "中文", html: "zh-CN" },
   es: { code: "es", label: "Español", short: "ES", html: "es" }
 };
+export const PANNELLUM = "/vendor/pannellum-2.5.7/"; // alojado en public/vendor/: no se borra nunca una versión usada
 const OG_LOCALE = { en: "en_US", ms: "ms_MY", zh: "zh_CN", es: "es_ES" };
 const UNA_SOLA_VARIANTE = ["Archivo Black", "DM Serif Display"];
 const leer = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
@@ -78,6 +80,10 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const dirOut = path.join(dirSalida, slug);
   const { fotos, errores: errFotos } = await procesar(pedidas, path.join(dirNegocio, "fotos"), path.join(dirOut, "img"));
   if (errFotos.length) throw new ErrorDatos(errFotos.map((e) => "fotos: " + e));
+  const mm = d.multimedia || {};
+  const media = await procesarMedia(mm, path.join(dirNegocio, "media"), path.join(dirOut, "media"));
+  if (media.errores.length) throw new ErrorDatos(media.errores.map((e) => "multimedia: " + e));
+  avisos.push(...media.avisos);
 
   const motor = crearMotor({ parciales: {}, ui, idiomas, principal });
   const attrI18n = (obj, attr) => (esIdiomas(obj) ? ` data-i18n-${attr}="${motor.registrar(obj)}"` : "");
@@ -119,11 +125,21 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const opciones = d.oferta.categorias.flatMap((c) => c.items).map((it) => ({ html: `<option${esIdiomas(it.nombre) ? ` data-i18n="${motor.registrar(it.nombre)}"` : ""}>${esc(texto(it.nombre))}</option>` }));
   const hayPrecios = d.oferta.categorias.some((c) => c.items.some((it) => it.precio != null));
 
+  // ---------- multimedia ----------
+  const heroVideo = media.video ? { movil: media.video.movil.src, grande: media.video.grande.src } : null;
+  const heroMov = !heroVideo && mm.portada?.tipo === "movimiento";
+  const escenas = mm.recorrido ? mm.recorrido.escenas : [];
+  const recorrido = escenas.length ? {
+    escenas: escenas.map((s, i) => ({ id: s.id, titulo: s.titulo, activa: i === 0 })),
+    varias: escenas.length > 1,
+    vistaHtml: (() => { const v = media.panoramas.get(escenas[0].id).vista, alt = escenas[0].titulo; return `<img src="${v.src}" width="${v.w}" height="${v.h}" alt="${esc(texto(alt))}"${attrI18n(alt, "alt")} loading="lazy" decoding="async">`; })()
+  } : null;
+
   const k = d.contacto;
   const wa = !!k.whatsapp;
   const reserva = !!d.reserva && wa;
   const secciones = ordenSecciones(nicho);
-  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, reserva, visita: true };
+  const enNav = { sobre: !!d.textos.sobre_texto, oferta: true, galeria: galeria.length > 0, recorrido: escenas.length > 0, reserva, visita: true };
   const nav = secciones.filter((id) => enNav[id]).map((id) => ({ id, clave: motor.uiClave("nav." + id), texto: ui["nav." + id][principal] }));
   const redes = [["instagram", "Instagram", "ig"], ["facebook", "Facebook", "fb"], ["tiktok", "TikTok", "tt"]].filter(([r]) => k[r]).map(([r, nombre, icono]) => ({ url: k[r], nombre, icono }));
 
@@ -137,7 +153,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
 
   const ctx = {
     d, slug, url, titulo, banner, nav, redes, galeria, categorias, opciones, reservaFoto, sobreFotos: sobreFotos.length ? sobreFotos : null,
-    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios,
+    portadaHtml, logoHtml, heroFoto, wa, reserva, hayPrecios, heroVideo, heroMov, heroAnim: !!(heroVideo || heroMov), recorrido,
     variasCategorias: categorias.length > 1,
     variosIdiomas: idiomas.length > 1,
     idiomaCorto: IDIOMAS_INFO[principal].short,
@@ -167,7 +183,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     formulario: leer("plantillas", "_comun", `form-${nicho.formulario}.html`),
     cuerpo: ["portada", ...secciones].map((n) => `{{> ${n}}}`).join("\n\n")
   };
-  for (const n of [...SECCIONES, "portada", "cabecera", "pie", "barra"]) parciales[n] = leer("plantillas", "_comun", "secciones", `${n}.html`);
+  for (const n of [...SECCIONES, "portada", "anim-btn", "cabecera", "pie", "barra"]) parciales[n] = leer("plantillas", "_comun", "secciones", `${n}.html`);
   const motorPagina = crearMotorConParciales(motor, parciales);
   let html = motorPagina.render(leer("plantillas", "_comun", "pagina.html"), ctx);
   // Fondo alterno según el orden real de las secciones (cambia por nicho y si falta alguna).
@@ -179,12 +195,20 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   motor.uiClave("form.intro");
   motor.uiClave("mapa");
   for (const key of Object.keys(ui).filter((x) => x.startsWith("val."))) for (const l of idiomas) motor.dict[l][key] = ui[key][l];
+  if (recorrido) motor.uiClave("recorrido.cargando");
 
   const config = {
     contact: { whatsapp: k.whatsapp || "", phone: k.telefono || "", email: k.email || "" },
     social: { instagram: k.instagram || "", facebook: k.facebook || "", tiktok: k.tiktok || "" },
     map: { query: k.mapa },
     languages: idiomas.map((l) => ({ code: l, label: IDIOMAS_INFO[l].label, short: IDIOMAS_INFO[l].short }))
+  };
+  if (recorrido) config.recorrido = {
+    vendor: PANNELLUM,
+    escenas: escenas.map((s) => ({
+      id: s.id, src: media.panoramas.get(s.id).src, yaw: s.yaw || 0,
+      puntos: (s.puntos || []).map((p) => ({ yaw: p.yaw, pitch: p.pitch, ir_a: p.ir_a, texto: esIdiomas(p.texto) ? motor.registrar(p.texto) : null, textoPlano: esIdiomas(p.texto) ? null : String(p.texto) }))
+    }))
   };
   const sprite = leer("public", "assets", "js", "demo.js").match(/var SPRITE = ('[\s\S]*?');\n/);
   if (!sprite) throw new Error("no encuentro los iconos (SPRITE) en public/assets/js/demo.js");
@@ -218,6 +242,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
     url, dir: dirOut, avisos,
     placeholders: placeholders(d),
     fotos: [...fotos.values()].map((x) => ({ src: x.src, kb: Math.ceil(x.bytes / 1024) })),
+    media: [...(media.video ? [media.video.movil, media.video.grande] : []), ...[...media.panoramas.values()].map((x) => ({ src: x.src, kb: x.kb }))],
     bytesHtml: Buffer.byteLength(html)
   };
 }
@@ -232,9 +257,11 @@ function crearMotorConParciales(motor, parciales) {
 }
 
 // Secciones que puede ordenar cada nicho. La portada va siempre primero; la cabecera, el pie y la barra de acciones, siempre.
-export const SECCIONES = ["destacados", "sobre", "oferta", "galeria", "reserva", "visita"];
+export const SECCIONES = ["destacados", "sobre", "oferta", "galeria", "recorrido", "reserva", "visita"];
 export function ordenSecciones(nicho) {
-  const lista = nicho.secciones || SECCIONES;
+  let lista = nicho.secciones || SECCIONES;
+  // El recorrido 360° solo sale si el negocio tiene panorámicas. Si el nicho no dice dónde va: después de la galería (o de la oferta).
+  if (!lista.includes("recorrido")) { lista = [...lista]; lista.splice(lista.indexOf(lista.includes("galeria") ? "galeria" : "oferta") + 1, 0, "recorrido"); }
   const malas = lista.filter((n) => !SECCIONES.includes(n));
   if (malas.length) throw new Error(`nicho.json: secciones desconocidas: ${malas.join(", ")} (valen: ${SECCIONES.join(", ")})`);
   for (const n of ["oferta", "visita"]) if (!lista.includes(n)) throw new Error(`nicho.json: falta la sección obligatoria "${n}"`);
@@ -298,6 +325,7 @@ if (esCli) {
     console.log(`✓ Propuesta generada: ${path.relative(ROOT, r.dir)}/`);
     console.log(`  Enlace (tras el push): ${r.url}`);
     console.log(`  HTML: ${Math.round(r.bytesHtml / 1024)} KB · fotos: ${r.fotos.map((x) => `${x.src} ${x.kb} KB`).join(", ")}`);
+    if (r.media.length) console.log(`  Multimedia: ${r.media.map((x) => `${x.src} ${x.kb} KB`).join(", ")}`);
     if (r.placeholders.length) console.log("  Placeholders marcados:\n" + r.placeholders.map((p) => "    - " + p).join("\n"));
     if (r.avisos.length) console.log("  Datos que faltan:\n" + r.avisos.map((a) => "    - " + a).join("\n"));
   } catch (e) {

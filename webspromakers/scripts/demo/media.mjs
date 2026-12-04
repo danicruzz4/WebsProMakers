@@ -1,0 +1,111 @@
+// Recursos multimedia de la propuesta: de negocios/<slug>/media/ a public/propuestas/<slug>/media/.
+// - Vídeo de portada → MP4 (H.264) sin audio, en dos tamaños: móvil y ordenador.
+// - Panorámicas 360° → JPEG equirectangular de 4096 px como máximo + vista previa WebP.
+// La carpeta media/ de la propuesta es solo del generador: se vacía y se vuelve a llenar.
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import sharp from "sharp";
+import { aWebp } from "./fotos.mjs";
+
+import { VIDEO, PANO } from "./limites.mjs";
+export { VIDEO, PANO };
+
+let rutaFfmpeg;
+async function ffmpeg() {
+  if (rutaFfmpeg) return rutaFfmpeg;
+  let ruta;
+  try { ruta = (await import("ffmpeg-static")).default; } catch { ruta = null; }
+  if (!ruta || !fs.existsSync(ruta)) throw new Error("falta ffmpeg para procesar el vídeo: ejecuta npm install (instala ffmpeg-static)");
+  return (rutaFfmpeg = ruta);
+}
+
+function correr(bin, args) {
+  const r = spawnSync(bin, args, { encoding: "utf8", maxBuffer: 1 << 26 });
+  return { ok: r.status === 0, log: (r.stderr || "") + (r.stdout || "") };
+}
+
+// Duración en segundos y si hay pista de vídeo (lo que dice ffmpeg al leer el archivo).
+function info(bin, f) {
+  const { log } = correr(bin, ["-hide_banner", "-i", f]);
+  const m = log.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+  // Una carátula de un archivo de audio también sale como "Video" (attached pic): no cuenta.
+  return { segundos: m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : null, video: /Stream #[^\n]*Video:(?![^\n]*attached pic)/.test(log) };
+}
+
+// Codifica bajando la calidad (CRF más alto) hasta quedar por debajo del límite.
+function codificar(bin, entrada, salida, { ancho, maxBytes }, segundos) {
+  for (const crf of [26, 29, 32, 35]) {
+    const args = ["-hide_banner", "-y", "-i", entrada, "-t", String(segundos), "-an",
+      "-vf", `scale='min(${ancho},iw)':-2,fps=30`, "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p",
+      "-preset", "slow", "-crf", String(crf), "-movflags", "+faststart", salida];
+    const r = correr(bin, args);
+    if (!r.ok) throw new Error(`ffmpeg no ha podido convertir el vídeo: ${r.log.trim().split("\n").slice(-2).join(" ")}`);
+    if (fs.statSync(salida).size <= maxBytes) return fs.statSync(salida).size;
+  }
+  throw new Error(`no se consigue bajar el vídeo de ${Math.round(maxBytes / 1024)} KB a ${ancho} px: recórtalo o usa un clip con menos movimiento`);
+}
+
+async function video(p, dirMedia, dirOut, avisos) {
+  const bin = await ffmpeg();
+  const entrada = path.join(dirMedia, p.archivo);
+  if (!fs.existsSync(entrada)) throw new Error(`falta el vídeo media/${p.archivo}`);
+  const { segundos, video: hayVideo } = info(bin, entrada);
+  if (!hayVideo) throw new Error(`media/${p.archivo} no es un vídeo que ffmpeg sepa leer`);
+  if (segundos == null) throw new Error(`no se puede leer la duración de media/${p.archivo}`);
+  if (segundos > VIDEO.maxSegundos) avisos.push(`vídeo de portada recortado a ${VIDEO.maxSegundos} s (dura ${Math.round(segundos)} s)`);
+  const t = Math.min(segundos, VIDEO.maxSegundos);
+  const out = {};
+  for (const [tam, cfg] of Object.entries({ movil: VIDEO.movil, grande: VIDEO.grande })) {
+    const nombre = `portada-${tam}.mp4`;
+    const bytes = codificar(bin, entrada, path.join(dirOut, nombre), cfg, t);
+    out[tam] = { src: `media/${nombre}`, kb: Math.ceil(bytes / 1024) };
+  }
+  return out;
+}
+
+async function panorama(s, dirMedia, dirOut) {
+  const entrada = path.join(dirMedia, s.archivo);
+  if (!fs.existsSync(entrada)) throw new Error(`falta la panorámica media/${s.archivo}`);
+  const buf = fs.readFileSync(entrada);
+  const meta = await sharp(buf).metadata();
+  const w = meta.autoOrient?.width ?? meta.width, h = meta.autoOrient?.height ?? meta.height;
+  if (!w || !h || Math.abs(w / h - 2) > 0.02) throw new Error(`media/${s.archivo} no es una panorámica 360° equirectangular: tiene que medir el doble de ancho que de alto (mide ${w}×${h})`);
+  if (w < 2048) throw new Error(`media/${s.archivo} es demasiado pequeña para 360° (${w} px de ancho, mínimo 2048)`);
+  let data, ancho = Math.min(w, PANO.maxAncho);
+  for (let intento = 0; intento < 3 && !data; intento++, ancho = Math.round(ancho * 0.8)) {
+    for (const q of [82, 74, 66, 58]) {
+      const d = await sharp(buf).rotate().resize({ width: ancho }).jpeg({ quality: q, mozjpeg: true, progressive: true }).toBuffer();
+      if (d.length <= PANO.maxBytes) { data = d; break; }
+    }
+  }
+  if (!data) throw new Error(`no se consigue bajar media/${s.archivo} de ${Math.round(PANO.maxBytes / 1024)} KB`);
+  fs.writeFileSync(path.join(dirOut, `${s.id}.jpg`), data);
+  // Vista previa: el centro de la panorámica (hacia donde mira al abrir con yaw 0), en 16:9.
+  const pw = Math.round(w * 0.3), ph = Math.min(h, Math.round(pw * 9 / 16));
+  const recorte = await sharp(buf).rotate().extract({ left: Math.round((w - pw) / 2), top: Math.round((h - ph) / 2), width: pw, height: ph }).toBuffer();
+  const prev = await aWebp(recorte, 1000);
+  fs.writeFileSync(path.join(dirOut, `${s.id}-vista.webp`), prev.data);
+  return { src: `media/${s.id}.jpg`, kb: Math.ceil(data.length / 1024), vista: { src: `media/${s.id}-vista.webp`, w: prev.w, h: prev.h } };
+}
+
+// Procesa todo el bloque multimedia. Devuelve { video, panoramas: Map(id -> …), errores, avisos }.
+export async function procesarMedia(m, dirMedia, dirOut) {
+  const errores = [], avisos = [], panoramas = new Map();
+  let vid = null;
+  const hayAlgo = m && ((m.portada && m.portada.tipo === "video") || (m.recorrido && m.recorrido.escenas));
+  if (!hayAlgo) { fs.rmSync(dirOut, { recursive: true, force: true }); return { video: null, panoramas, errores, avisos }; }
+  // Se genera en una carpeta aparte: si algo falla, la media/ anterior (la que usa el index.html publicado) no se toca.
+  const tmp = dirOut + ".nuevo";
+  fs.rmSync(tmp, { recursive: true, force: true });
+  fs.mkdirSync(tmp, { recursive: true });
+  if (m.portada && m.portada.tipo === "video") {
+    try { vid = await video(m.portada, dirMedia, tmp, avisos); } catch (e) { errores.push(e.message); }
+  }
+  for (const s of (m.recorrido && m.recorrido.escenas) || []) {
+    try { panoramas.set(s.id, await panorama(s, dirMedia, tmp)); } catch (e) { errores.push(e.message); }
+  }
+  if (errores.length) fs.rmSync(tmp, { recursive: true, force: true });
+  else { fs.rmSync(dirOut, { recursive: true, force: true }); fs.renameSync(tmp, dirOut); }
+  return { video: vid, panoramas, errores, avisos };
+}

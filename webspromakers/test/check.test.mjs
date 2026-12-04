@@ -72,3 +72,37 @@ test("falla con enlaces de WhatsApp que no funcionan", () => {
   conCambio((h) => h.replace("</main>", '<button data-demo="wa">x</button></main>'), /botón de WhatsApp de demo/);
   conCambio((h) => h.replace('"whatsapp":"60120000000"', '"whatsapp":""'), /botones de WhatsApp sin número válido/);
 });
+
+test("multimedia: pasa con vídeo y 360° correctos; falla sin visor o con vídeo pesado", async () => {
+  const { spawnSync: run } = await import("node:child_process");
+  const FFMPEG = (await import("ffmpeg-static")).default;
+  const neg = path.join(path.dirname(pub), "negocios"), slug = "prueba-multimedia";
+  fs.cpSync(path.join(neg, SLUG), path.join(neg, slug), { recursive: true });
+  const d = JSON.parse(fs.readFileSync(path.join(neg, slug, "datos.json"), "utf8"));
+  const origen = { herramienta: "cliente", ia: false, marca_agua: false };
+  d.multimedia = { portada: { tipo: "video", archivo: "p.mp4", origen }, recorrido: { escenas: [{ id: "sala", archivo: "sala.jpg", titulo: { en: "Room", ms: "Bilik", zh: "房间" }, origen }] } };
+  fs.writeFileSync(path.join(neg, slug, "datos.json"), JSON.stringify(d));
+  fs.mkdirSync(path.join(neg, slug, "media"), { recursive: true });
+  assert.equal(run(FFMPEG, ["-y", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30", "-t", "3", "-pix_fmt", "yuv420p", path.join(neg, slug, "media", "p.mp4")]).status, 0);
+  await sharp({ create: { width: 4096, height: 2048, channels: 3, background: { r: 90, g: 140, b: 180 } } }).jpeg().toFile(path.join(neg, slug, "media", "sala.jpg"));
+  await generar(slug, { dirNegocios: neg, dirSalida: path.join(pub, "propuestas") });
+  const vendor = path.join(pub, "vendor");
+  fs.cpSync(path.join(RAIZ, "public", "vendor"), vendor, { recursive: true });
+  try {
+    let r = check();
+    assert.equal(r.code, 0, r.out);
+    fs.rmSync(vendor, { recursive: true });
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /falta \/vendor\/pannellum-2\.5\.7\/pannellum\.js/);
+    fs.cpSync(path.join(RAIZ, "public", "vendor"), vendor, { recursive: true });
+    const vid = path.join(pub, "propuestas", slug, "media", "portada-movil.mp4");
+    fs.writeFileSync(vid, Buffer.alloc(1.3 * 1024 * 1024));
+    r = check();
+    assert.equal(r.code, 1);
+    assert.match(r.out, /vídeo de portada \(movil\) de más de 1229 KB/);
+  } finally {
+    fs.rmSync(path.join(pub, "propuestas", slug), { recursive: true, force: true });
+    fs.rmSync(vendor, { recursive: true, force: true });
+  }
+});
