@@ -81,7 +81,8 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const { fotos, errores: errFotos } = await procesar(pedidas, path.join(dirNegocio, "fotos"), path.join(dirOut, "img"));
   if (errFotos.length) throw new ErrorDatos(errFotos.map((e) => "fotos: " + e));
   const mm = d.multimedia || {};
-  const media = await procesarMedia(mm, path.join(dirNegocio, "media"), path.join(dirOut, "media"));
+  // Formato de la portada en el móvil (base.css): a pantalla completa en vertical (~9:16) o .hero-pic con aspect-ratio 4/3.4.
+  const media = await procesarMedia(mm, path.join(dirNegocio, "media"), path.join(dirOut, "media"), { proporcionMovil: heroFoto ? 9 / 16 : 4 / 3.4 });
   if (media.errores.length) throw new ErrorDatos(media.errores.map((e) => "multimedia: " + e));
   avisos.push(...media.avisos);
 
@@ -132,6 +133,7 @@ export async function generar(slug, { dirNegocios = path.join(ROOT, "negocios"),
   const recorrido = escenas.length ? {
     escenas: escenas.map((s, i) => ({ id: s.id, titulo: s.titulo, activa: i === 0 })),
     varias: escenas.length > 1,
+    sub: mm.recorrido.subtitulo || null,
     vistaHtml: (() => { const v = media.panoramas.get(escenas[0].id).vista, alt = escenas[0].titulo; return `<img src="${v.src}" width="${v.w}" height="${v.h}" alt="${esc(texto(alt))}"${attrI18n(alt, "alt")} loading="lazy" decoding="async">`; })()
   } : null;
 

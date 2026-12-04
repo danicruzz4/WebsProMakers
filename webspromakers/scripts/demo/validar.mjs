@@ -112,6 +112,10 @@ function validarMultimedia(m, e) {
 
   const r = m.recorrido;
   if (r == null) return;
+  if (typeof r !== "object" || Array.isArray(r)) return e("multimedia.recorrido", "debe ser un objeto");
+  for (const k of Object.keys(r)) if (!["escenas", "subtitulo"].includes(k)) e(`multimedia.recorrido.${k}`, "no existe (valen: escenas, subtitulo)");
+  const sub = r.subtitulo;
+  if (sub != null && !texto(sub) && (typeof sub !== "object" || Array.isArray(sub))) e("multimedia.recorrido.subtitulo", "si se pone, texto por idioma (o un texto) que no esté vacío");
   if (!Array.isArray(r.escenas) || !r.escenas.length) return e("multimedia.recorrido.escenas", "hace falta al menos una escena");
   const ids = new Set(r.escenas.map((s) => s && s.id).filter(Boolean));
   const vistos = new Set();

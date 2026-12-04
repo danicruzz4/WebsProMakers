@@ -231,6 +231,12 @@ function conMedia(slug, d) {
   return opts;
 }
 
+// Ancho y alto del vídeo según ffmpeg.
+function medidas(f) {
+  const m = spawnSync(FFMPEG, ["-hide_banner", "-i", f], { encoding: "utf8" }).stderr.match(/Video:.*?, (\d+)x(\d+)/);
+  return [+m[1], +m[2]];
+}
+
 test("portada con vídeo: MP4 sin audio para móvil y ordenador, dentro del límite, cargado por JavaScript", async () => {
   const d = base();
   d.multimedia = { portada: { tipo: "video", archivo: "portada.mp4", origen: { herramienta: "hailuo", ia: true, marca_agua: false } } };
@@ -244,7 +250,10 @@ test("portada con vídeo: MP4 sin audio para móvil y ordenador, dentro del lím
     assert.ok(fs.statSync(f).size <= VIDEO[tam].maxBytes, `portada-${tam}.mp4 pesa demasiado`);
     const log = spawnSync(FFMPEG, ["-hide_banner", "-i", f], { encoding: "utf8" }).stderr;
     assert.doesNotMatch(log, /Audio:/, "sin audio");
-    assert.match(log, new RegExp(`, ${VIDEO[tam].ancho}x\\d+`), `ancho ${VIDEO[tam].ancho}`);
+    const [w, h] = medidas(f);
+    // Ordenador: 16:9 a 1280 px. Móvil (nicho cafe, portada partida 4:3,4): recortado a ese formato.
+    if (tam === "grande") assert.deepEqual([w, h], [1280, 720]);
+    else { assert.ok(w <= VIDEO.movil.ancho && w % 2 === 0, `ancho ${w}`); assert.ok(Math.abs(w / h - 4 / 3.4) < 0.02, `${w}x${h} no es 4:3,4`); }
     const s = log.match(/Duration: 00:00:(\d+)/)[1];
     assert.ok(+s <= VIDEO.maxSegundos);
   }
@@ -253,6 +262,12 @@ test("portada con vídeo: MP4 sin audio para móvil y ordenador, dentro del lím
   assert.match(html, /<img srcset="[^"]+" sizes="[^"]+" src="img\/portada-movil\.webp"[^>]*fetchpriority="high"/, "la foto sigue siendo la portada (LCP)");
   assert.match(html, /data-anim-btn[^>]*aria-label="Pause animation"/);
   assert.ok(r.avisos.some((a) => /recortado a 12 s/.test(a)));
+  // Portada a pantalla completa (restaurant): el vídeo de móvil sale en vertical 9:16.
+  d.nicho = "restaurant";
+  const r2 = await generar("prueba-video", negocio("prueba-video", d));
+  const [w, h] = medidas(path.join(r2.dir, "media", "portada-movil.mp4"));
+  assert.ok(w <= VIDEO.movil.ancho && Math.abs(w / h - 9 / 16) < 0.02, `${w}x${h} no es 9:16`);
+  assert.deepEqual(medidas(path.join(r2.dir, "media", "portada-grande.mp4")), [1280, 720]);
 });
 
 test("portada con movimiento: solo CSS, sin archivos nuevos", async () => {
@@ -272,7 +287,7 @@ test("recorrido 360°: panorámicas comprimidas, vista previa y visor solo al pu
     { id: "terraza", archivo: "terraza.jpg", titulo: { en: "Terrace", ms: "Teres", zh: "露台" }, yaw: 20, origen: { herramienta: "insta360", ia: false, marca_agua: false },
       puntos: [{ yaw: 90, pitch: -5, ir_a: "sala", texto: { en: "Go inside", ms: "Masuk ke dalam", zh: "进入室内" } }] },
     { id: "sala", archivo: "sala.jpg", titulo: { en: "Dining room", ms: "Ruang makan", zh: "餐厅" }, origen: ORIGEN, puntos: [{ yaw: -90, pitch: 0, ir_a: "terraza", texto: { en: "Terrace", ms: "Teres", zh: "露台" } }] }
-  ] } };
+  ], subtitulo: { en: "Drag to look around.", ms: "Seret untuk melihat sekeliling.", zh: "拖动查看四周。" } } };
   const opts = conMedia("prueba-360", d);
   await crearPano(path.join(opts.dirNegocios, "prueba-360", "media", "terraza.jpg"), 6000, 3000);
   await crearPano(path.join(opts.dirNegocios, "prueba-360", "media", "sala.jpg"), 4096, 2048, { r: 120, g: 60, b: 40 });
@@ -292,6 +307,8 @@ test("recorrido 360°: panorámicas comprimidas, vista previa y visor solo al pu
   assert.match(html, /<img src="media\/terraza-vista\.webp"[^>]*loading="lazy"/);
   assert.match(html, /data-pano-escena="terraza" aria-pressed="true"/);
   assert.match(html, /data-pano-escena="sala" aria-pressed="false"/);
+  assert.match(html, /<p class="pano-sub">[^<]*Drag to look around\.[^<]*<\/p>|<p class="pano-sub"><[^>]+>Drag to look around\.</, "subtítulo propio");
+  assert.doesNotMatch(html, /Real 360° photos of the place/);
   assert.doesNotMatch(full, /<(?:script|link)[^>]+pannellum/, "Pannellum no se carga de entrada");
   const cfg = JSON.parse(full.match(/window\.WPM_CONFIG = (\{.*?\});\n/)[1]);
   assert.equal(cfg.recorrido.vendor, "/vendor/pannellum-2.5.7/");
@@ -310,6 +327,8 @@ test("multimedia: no se publica nada con marca de agua ni un 360° inventado con
     recorrido: { escenas: [{ id: "uno", archivo: "uno.jpg", titulo: { en: "One", ms: "Satu" }, origen: { herramienta: "skybox", ia: true, marca_agua: false }, puntos: [{ yaw: 300, pitch: 0, ir_a: "dos", texto: { en: "x", ms: "x", zh: "x" } }] }] },
     sonido: true
   };
+  d.multimedia.recorrido.titulo = "x";
+  d.multimedia.recorrido.subtitulo = { en: "Look", ms: "" };
   const err = validar(d, SLUG).join("\n");
   assert.match(err, /multimedia\.sonido: no existe/);
   assert.match(err, /multimedia\.portada\.archivo: solo el nombre del archivo/);
@@ -318,6 +337,8 @@ test("multimedia: no se publica nada con marca de agua ni un 360° inventado con
   assert.match(err, /escenas\[0\]\.puntos\[0\]\.yaw: número entre -180 y 180/);
   assert.match(err, /escenas\[0\]\.puntos\[0\]\.ir_a: tiene que ser el id de otra escena/);
   assert.match(err, /escenas\[0\]\.titulo: falta el texto en "zh"/);
+  assert.match(err, /multimedia\.recorrido\.titulo: no existe \(valen: escenas, subtitulo\)/);
+  assert.match(err, /multimedia\.recorrido\.subtitulo: falta el texto en "ms"/);
 });
 
 test("multimedia: una panorámica que no es 2:1 no se genera", async () => {

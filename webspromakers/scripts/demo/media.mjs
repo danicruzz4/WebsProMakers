@@ -1,5 +1,7 @@
 // Recursos multimedia de la propuesta: de negocios/<slug>/media/ a public/propuestas/<slug>/media/.
-// - Vídeo de portada → MP4 (H.264) sin audio, en dos tamaños: móvil y ordenador.
+// - Vídeo de portada → MP4 (H.264) sin audio, en dos tamaños: móvil y ordenador. El de móvil se
+//   recorta al formato que tiene la portada en el móvil (vertical si ocupa toda la pantalla): un vídeo
+//   horizontal en una pantalla vertical se amplía unas 5 veces y se ve borroso.
 // - Panorámicas 360° → JPEG equirectangular de 4096 px como máximo + vista previa WebP.
 // La carpeta media/ de la propuesta es solo del generador: se vacía y se vuelve a llenar.
 import fs from "node:fs";
@@ -34,10 +36,12 @@ function info(bin, f) {
 }
 
 // Codifica bajando la calidad (CRF más alto) hasta quedar por debajo del límite.
-function codificar(bin, entrada, salida, { ancho, maxBytes }, segundos) {
+// proporcion (ancho/alto, opcional): recorta el centro a ese formato antes de escalar.
+function codificar(bin, entrada, salida, { ancho, maxBytes }, segundos, proporcion) {
+  const recorte = proporcion ? `crop='min(iw,ih*${proporcion})':'min(ih,iw/${proporcion})',` : "";
   for (const crf of [26, 29, 32, 35]) {
     const args = ["-hide_banner", "-y", "-i", entrada, "-t", String(segundos), "-an",
-      "-vf", `scale='min(${ancho},iw)':-2,fps=30`, "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p",
+      "-vf", `${recorte}scale='trunc(min(${ancho},iw)/2)*2':-2,fps=30`, "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p",
       "-preset", "slow", "-crf", String(crf), "-movflags", "+faststart", salida];
     const r = correr(bin, args);
     if (!r.ok) throw new Error(`ffmpeg no ha podido convertir el vídeo: ${r.log.trim().split("\n").slice(-2).join(" ")}`);
@@ -46,7 +50,7 @@ function codificar(bin, entrada, salida, { ancho, maxBytes }, segundos) {
   throw new Error(`no se consigue bajar el vídeo de ${Math.round(maxBytes / 1024)} KB a ${ancho} px: recórtalo o usa un clip con menos movimiento`);
 }
 
-async function video(p, dirMedia, dirOut, avisos) {
+async function video(p, dirMedia, dirOut, avisos, proporcionMovil) {
   const bin = await ffmpeg();
   const entrada = path.join(dirMedia, p.archivo);
   if (!fs.existsSync(entrada)) throw new Error(`falta el vídeo media/${p.archivo}`);
@@ -58,7 +62,7 @@ async function video(p, dirMedia, dirOut, avisos) {
   const out = {};
   for (const [tam, cfg] of Object.entries({ movil: VIDEO.movil, grande: VIDEO.grande })) {
     const nombre = `portada-${tam}.mp4`;
-    const bytes = codificar(bin, entrada, path.join(dirOut, nombre), cfg, t);
+    const bytes = codificar(bin, entrada, path.join(dirOut, nombre), cfg, t, tam === "movil" ? proporcionMovil : null);
     out[tam] = { src: `media/${nombre}`, kb: Math.ceil(bytes / 1024) };
   }
   return out;
@@ -90,7 +94,8 @@ async function panorama(s, dirMedia, dirOut) {
 }
 
 // Procesa todo el bloque multimedia. Devuelve { video, panoramas: Map(id -> …), errores, avisos }.
-export async function procesarMedia(m, dirMedia, dirOut) {
+// opciones.proporcionMovil: ancho/alto de la portada en el móvil (para recortar el vídeo de móvil).
+export async function procesarMedia(m, dirMedia, dirOut, { proporcionMovil = null } = {}) {
   const errores = [], avisos = [], panoramas = new Map();
   let vid = null;
   const hayAlgo = m && ((m.portada && m.portada.tipo === "video") || (m.recorrido && m.recorrido.escenas));
@@ -100,7 +105,7 @@ export async function procesarMedia(m, dirMedia, dirOut) {
   fs.rmSync(tmp, { recursive: true, force: true });
   fs.mkdirSync(tmp, { recursive: true });
   if (m.portada && m.portada.tipo === "video") {
-    try { vid = await video(m.portada, dirMedia, tmp, avisos); } catch (e) { errores.push(e.message); }
+    try { vid = await video(m.portada, dirMedia, tmp, avisos, proporcionMovil); } catch (e) { errores.push(e.message); }
   }
   for (const s of (m.recorrido && m.recorrido.escenas) || []) {
     try { panoramas.set(s.id, await panorama(s, dirMedia, tmp)); } catch (e) { errores.push(e.message); }

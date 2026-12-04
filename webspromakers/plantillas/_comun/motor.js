@@ -144,11 +144,26 @@
       actual = id;
       btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pano-escena") === id ? "true" : "false"); });
     }
-    function crear() {
-      var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, escenas = {};
+    // Pannellum lee el texto de cada punto al pintarlo: al cambiar de idioma se actualiza aquí y se
+    // vuelven a pintar los puntos de la escena que se está viendo (las demás lo cogen al abrirse).
+    var escenas = {};
+    function textos() {
+      if (!viewer) return; // si aún no está abierto, crear() ya pone los textos en el idioma actual
       R.escenas.forEach(function (e) {
-        escenas[e.id] = { type: "equirectangular", panorama: e.src, yaw: e.yaw, hotSpots: e.puntos.map(function (p) {
-          return { pitch: p.pitch, yaw: p.yaw, type: "scene", sceneId: p.ir_a, text: p.texto ? t(p.texto) : p.textoPlano };
+        escenas[e.id].hotSpots.forEach(function (h) { if (h.clave) h.text = t(h.clave); });
+      });
+      var id = viewer.getScene();
+      escenas[id].hotSpots.slice().forEach(function (h) {
+        if (!h.clave) return;
+        viewer.removeHotSpot(h.id);
+        viewer.addHotSpot(h);
+      });
+    }
+    function crear() {
+      var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      R.escenas.forEach(function (e) {
+        escenas[e.id] = { type: "equirectangular", panorama: e.src, yaw: e.yaw, hotSpots: e.puntos.map(function (p, i) {
+          return { id: e.id + "-" + i, clave: p.texto, pitch: p.pitch, yaw: p.yaw, type: "scene", sceneId: p.ir_a, text: p.texto ? t(p.texto) : p.textoPlano };
         }) };
       });
       var div = document.createElement("div");
@@ -184,6 +199,7 @@
     }
     box.addEventListener("click", function (e) { if (e.target.closest("[data-pano-abrir]")) abrir(); });
     btns.forEach(function (b) { b.addEventListener("click", function () { abrir(b.getAttribute("data-pano-escena")); }); });
+    document.addEventListener("wpm:lang", textos);
   }
 
   document.body.insertAdjacentHTML("afterbegin", window.PP_SPRITE || "");

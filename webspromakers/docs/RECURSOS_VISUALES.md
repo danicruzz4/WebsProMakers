@@ -146,7 +146,7 @@ Los colores y fuentes salen de `colores` y `fuentes` del negocio, como el resto 
 
 | Recurso | Límite | Cómo carga |
 |---|---|---|
-| Vídeo de portada | MP4 H.264 sin audio, máx. 12 s: 720 px ≤ 1,2 MB (móvil) y 1280 px ≤ 2,5 MB (ordenador). Solo MP4: lo reproduce cualquier móvil | Póster WebP primero. El vídeo solo arranca si **no** hay "movimiento reducido", "ahorro de datos" ni conexión lenta. Si no, se queda la foto |
+| Vídeo de portada | MP4 H.264 sin audio, máx. 12 s: 1280 px ≤ 2,5 MB (ordenador) y ≤ 1,2 MB para móvil, recortado al formato de la portada en el móvil (9:16 a pantalla completa, 4:3,4 en las demás) y de 720 px de ancho como máximo. Solo MP4: lo reproduce cualquier móvil | Póster WebP primero. El vídeo solo arranca si **no** hay "movimiento reducido", "ahorro de datos" ni conexión lenta. Si no, se queda la foto |
 | Movimiento CSS | 0 KB | Desactivado con movimiento reducido |
 | Panorámica | 4096×2048 máx. (límite de muchos móviles), JPEG ≤ 1,5 MB | Foto fija con botón "Ver en 360°". Pannellum se descarga al pulsar |
 | Modelo GLB | ≤ 2 MB tras compresión | Póster WebP. model-viewer carga al verlo en pantalla o al pulsar |

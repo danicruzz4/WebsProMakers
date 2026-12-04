@@ -74,8 +74,9 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
 | Campo | Qué es |
 |---|---|
 | `portada.tipo` | `"movimiento"`: la foto de portada se acerca despacio (solo CSS, no descarga nada). `"video"`: vídeo de portada |
-| `portada.archivo` | Solo con `"video"`: MP4, MOV, M4V o WebM de `media/`. Sale sin sonido, recortado a 12 s, en MP4 de 720 px (≤ 1,2 MB, móvil) y 1280 px (≤ 2,5 MB, ordenador). La foto de portada se sigue viendo primero |
+| `portada.archivo` | Solo con `"video"`: MP4, MOV, M4V o WebM de `media/`. Sale sin sonido, recortado a 12 s, en MP4 de 1280 px (≤ 2,5 MB, ordenador) y otro para móvil (≤ 1,2 MB, 720 px de ancho como máximo) recortado por el centro al formato de la portada en el móvil: vertical 9:16 en las portadas a pantalla completa (restaurant, hotel, tours) y 4:3,4 en las demás. Deja lo importante en el centro del encuadre. La foto de portada se sigue viendo primero |
 | `recorrido.escenas[]` | Fotos 360° **reales** del local: imagen equirectangular (el doble de ancho que de alto, mínimo 2048 px). Sale en JPEG de 4096 px como máximo (≤ 1,5 MB) |
+| `recorrido.subtitulo` | Opcional, por idioma. Cambia el texto bajo el título (por defecto "Arrastra para mirar alrededor. Fotos 360° reales del lugar."). Solo para demos internas o un texto mejor, nunca para decir algo que no es verdad |
 | `escenas[].id`, `titulo` | Identificador (`piscina`) y nombre por idioma. Con más de una escena salen botones para cambiar |
 | `escenas[].yaw` | Hacia dónde mira al abrir, de -180 a 180. Por defecto 0 (el centro de la foto) |
 | `escenas[].puntos[]` | Puntos para pasar a otra escena: `yaw` (-180 a 180), `pitch` (-90 a 90), `ir_a` (id de otra escena) y `texto` |
