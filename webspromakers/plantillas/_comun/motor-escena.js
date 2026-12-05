@@ -218,9 +218,9 @@
     }, function () { fallo(); });
   }
 
-  // La rueda del ratón no hace zoom (no atrapa el scroll de la página): se corta antes de llegar al visor.
-  // En el móvil se acerca con dos dedos.
-  box.addEventListener("wheel", function (e) { e.stopPropagation(); }, { capture: true });
+  // La rueda sola no hace zoom (no atrapa el scroll de la página): se corta antes de llegar al visor.
+  // Se acerca con dos dedos en el móvil, pellizcando el trackpad o con Ctrl + rueda (los dos llegan con ctrlKey).
+  box.addEventListener("wheel", function (e) { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
   box.addEventListener("click", function (e) {
     var b = e.target.closest("[data-escena-abrir]");
     if (!b) return;

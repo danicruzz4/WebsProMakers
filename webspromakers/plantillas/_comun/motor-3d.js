@@ -57,7 +57,12 @@
       v.setAttribute("loading", "eager");
       v.setAttribute("camera-controls", "");
       v.setAttribute("touch-action", "pan-y");  // en el móvil, arrastrar en vertical sigue moviendo la página
-      v.setAttribute("disable-zoom", "");       // la rueda del ratón no se queda atrapada en el visor
+      // Zoom: pellizco en el móvil y en el trackpad, o Ctrl + rueda. La rueda sola sigue bajando por la página:
+      // se corta en captura antes de llegar al visor (está dentro del shadow DOM). El pellizco del trackpad llega con ctrlKey.
+      v.addEventListener("wheel", function (e) { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
+      // Tope del zoom: al llegar al radio mínimo model-viewer sigue cerrando el ángulo (por defecto hasta 12°) y se
+      // ven los píxeles de la textura. Con 30° (el ángulo inicial) se para a ~1,8× con la textura limpia.
+      v.setAttribute("min-field-of-view", "30deg");
       v.setAttribute("interaction-prompt", "none");
       v.setAttribute("shadow-intensity", "1");
       if (img && img.currentSrc) v.setAttribute("poster", img.currentSrc);

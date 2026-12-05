@@ -197,7 +197,7 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
   - GLB: 12,9 MB → 635 KB, 95.000 triángulos.
   - Móvil, 4G lenta y CPU ×4: LCP 5,45 s con la sección 3D frente a 5,42 s sin ella (ruido). 0 KB de librería y de modelo antes de pulsar. El HTML crece ~9 KB sin comprimir.
   - Al pulsar, en local sin compresión: model-viewer 1.045 KB, decodificador 29 KB y GLB 635 KB; ~12 s hasta verlo con 4G lenta. Cloudflare sirve el JS comprimido (~290 KB gzip), así que en producción será bastante menos: **sin medir todavía**.
-  - Funciona: abrir, girar solo, foco con teclado, textos al cambiar de idioma, sin WebGL (se queda la foto con aviso, no baja nada), GLB que falla (aviso y se puede reintentar), "reducir movimiento" (no gira solo), la rueda del ratón no atrapa el scroll.
+  - Funciona: abrir, girar solo, foco con teclado, textos al cambiar de idioma, sin WebGL (se queda la foto con aviso, no baja nada), GLB que falla (aviso y se puede reintentar), "reducir movimiento" (no gira solo), la rueda del ratón no atrapa el scroll; zoom con Ctrl + rueda y pellizco (desde la demo de Kalari).
   - **Sin probar**: realidad aumentada en un Android o iPhone reales (en el emulador el botón no sale, como debe), y el arrastre táctil real.
 
 ### Fase 2B: escena 3D con Three.js (4-12-2026)
@@ -209,7 +209,7 @@ Tras la fase 3 tendremos datos reales (peso, segundos de carga, horas por recurs
 - Medido en la demo local del restaurante ficticio con una escena de prueba rotulada (comedor esquemático: 212 KB → 35 KB):
   - Móvil, 4G lenta y CPU ×4: LCP 5,09 s con la escena frente a 5,13 s sin ella (y 5,27 / 4,68 s en una primera pareja de medidas en la que el elemento LCP cambió de imagen a vídeo: ruido). La foto de portada llega a la vez (5,06 / 5,08 s). 0 KB de Three.js y de GLB antes de pulsar. El HTML crece ~15 KB sin comprimir.
   - Al pulsar, en local sin compresión (655 KB de JS + 35 KB de GLB): 5,6 s hasta verla con 4G lenta. En producción va comprimido (~165 KB): será bastante menos, **sin medir todavía**.
-  - Funciona: abrir, vistas (también antes de cargar: abre en esa vista), arrastrar con ratón, rueda que baja la página, etiquetas traducidas y escondidas tras las paredes, flechas del teclado, encuadre en móvil vertical (se abre el ángulo), 0 fotogramas cuando está quieta o fuera de pantalla, "reducir movimiento" (sin giro y vistas sin animación), sin WebGL (no baja nada), GLB o Three.js que fallan (aviso y reintento; Three.js no se baja dos veces), pérdida del contexto WebGL (vuelve la foto). Consola sin errores.
+  - Funciona: abrir, vistas (también antes de cargar: abre en esa vista), arrastrar con ratón, rueda que baja la página, Ctrl + rueda que acerca, etiquetas traducidas y escondidas tras las paredes, flechas del teclado, encuadre en móvil vertical (se abre el ángulo), 0 fotogramas cuando está quieta o fuera de pantalla, "reducir movimiento" (sin giro y vistas sin animación), sin WebGL (no baja nada), GLB o Three.js que fallan (aviso y reintento; Three.js no se baja dos veces), pérdida del contexto WebGL (vuelve la foto). Consola sin errores.
   - **Sin probar**: arrastre con el dedo en un móvil real y rendimiento con una escena real grande (cerca de 100.000 triángulos con texturas).
 
 ### Fase 2C: escenas de Spline (4-12-2026)

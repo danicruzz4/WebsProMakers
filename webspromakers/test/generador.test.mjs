@@ -397,6 +397,10 @@ test("modelos 3D: GLB simplificado y comprimido, sección tras la oferta y visor
   assert.match(cfg.modelos.items[0].alt, /^p\.\d+$/, "el alt del visor se traduce");
   assert.match(full, /meshoptDecoderLocation/);
   assert.match(full, /\.m3d-grid/);
+  // Zoom con pellizco o Ctrl + rueda, con tope; la rueda sola sigue bajando por la página.
+  assert.doesNotMatch(full, /disable-zoom/);
+  assert.match(full, /v\.addEventListener\("wheel", function \(e\) \{ if \(!e\.ctrlKey\) e\.stopPropagation\(\); \}, \{ capture: true \}\)/);
+  assert.match(full, /"min-field-of-view", "30deg"/);
   for (const v of ["model-viewer-4.4.0/model-viewer.min.js", "meshopt-1.3.0/meshopt_decoder.js"]) assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "public", "vendor", v)), `falta public/vendor/${v}`);
   // Sin modelos no se añade ni el CSS ni el JS del visor.
   delete d.multimedia;
@@ -470,6 +474,7 @@ test("escena 3D: GLB optimizado, sección tras el recorrido y Three.js solo al p
   assert.match(cfg.escena.puntos[0].texto, /^p\.\d+$/, "el texto del punto se traduce");
   assert.match(full, /import\(C\.vendor \+/, "Three.js se importa al pulsar");
   assert.match(full, /\.esc-box/);
+  assert.match(full, /box\.addEventListener\("wheel", function \(e\) \{ if \(!e\.ctrlKey\) e\.stopPropagation\(\); \}, \{ capture: true \}\)/, "la rueda sola no llega a la escena; con Ctrl, sí");
   assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "public", "vendor", "three-0.187.0", "escena.min.js")), "falta el paquete de Three.js (npm run vendor:three)");
   // Con recorrido 360°, la escena va justo después.
   assert.deepEqual(ordenSecciones({}).slice(-5), ["recorrido", "escena", "spline", "reserva", "visita"]);
