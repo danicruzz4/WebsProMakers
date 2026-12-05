@@ -30,6 +30,22 @@
   <style>
 {{{css}}}
   </style>
+  <!-- Con otro idioma elegido (?lang= o guardado) la página no se enseña hasta que core.js lo pone: si no, se ve en el
+       idioma principal y medio segundo después cambia y los textos saltan. core.js siempre avisa con "wpm:lang" al
+       arrancar, aunque el código no exista en esta propuesta. Si el JavaScript falla, se enseña igual a los 2,5 s (con temporizador
+       y con animación: "reducir movimiento" quita las animaciones, por eso lleva !important). -->
+  <style>html.idioma-pendiente body { visibility: hidden; animation: idioma-ver 0s 2.5s forwards !important; } @keyframes idioma-ver { to { visibility: visible; } }</style>
+  <script>(function () { // en la misma línea que <script>: el script principal es el único que empieza con un salto de línea
+    try {
+      var html = document.documentElement, principal = html.lang.split("-")[0];
+      var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("wpm-lang");
+      if (!l || l === principal) return;
+      var ver = function () { html.classList.remove("idioma-pendiente"); };
+      html.classList.add("idioma-pendiente");
+      document.addEventListener("wpm:lang", ver, { once: true });
+      setTimeout(ver, 2500);
+    } catch (e) {}
+  })();</script>
 </head>
 <body>
 <div class="demo-banner"><span data-i18n="{{k banner}}">{{banner}}</span><a href="https://webspromakers-site.pages.dev/" target="_blank" rel="noopener">{{ui "banner.link"}}</a></div>

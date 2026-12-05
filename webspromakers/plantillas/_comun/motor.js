@@ -209,6 +209,24 @@
       s.onerror = function () { cargando = false; s.remove(); };
       document.head.appendChild(s);
     }
+    // Pannellum cancela todos los toques, así que con el dedo encima la página no bajaba. Como en los visores 3D
+    // (touch-action: pan-y): un gesto de un dedo más vertical que horizontal baja la página y no le llega a
+    // Pannellum; horizontal o con dos dedos (zoom), mueve la panorámica. A pantalla completa no hay página que
+    // bajar: todo va al visor.
+    var x0 = 0, y0 = 0, modo = "";
+    box.addEventListener("touchstart", function (e) {
+      modo = e.touches.length > 1 || document.fullscreenElement || document.webkitFullscreenElement ? "visor" : "";
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { capture: true, passive: true });
+    box.addEventListener("touchmove", function (e) {
+      if (e.touches.length > 1) modo = "visor";
+      if (!modo) {
+        var dx = Math.abs(e.touches[0].clientX - x0), dy = Math.abs(e.touches[0].clientY - y0);
+        if (dx > 6 || dy > 6) modo = dy > dx ? "pagina" : "visor";
+      }
+      // Mientras no está decidido tampoco le llega: si Pannellum cancelara el primer movimiento, la página ya no bajaría.
+      if (modo !== "visor") e.stopPropagation();
+    }, { capture: true, passive: true });
     box.addEventListener("click", function (e) { if (e.target.closest("[data-pano-abrir]")) abrir(); });
     btns.forEach(function (b) { b.addEventListener("click", function () { abrir(b.getAttribute("data-pano-escena")); }); });
     document.addEventListener("wpm:lang", textos);

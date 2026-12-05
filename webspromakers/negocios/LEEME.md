@@ -103,7 +103,7 @@ Los archivos van en `negocios/<slug>/media/`. El generador los comprime; nada se
 | `modelos[].ar` | Opcional (`true`/`false`): botón "Verlo en tu espacio" en móviles con realidad aumentada (iPhone con Quick Look y Android con WebXR; donde no hay, el botón no sale). Pruébalo en un móvil real antes de enseñarlo |
 | `escena` | Escena 3D con Three.js: un espacio o conjunto que el visitante recorre girando la cámara (villa, local, barco, maqueta de una obra). Una por propuesta. Sale "Explóralo en 3D" después del recorrido 360° (o de la galería), fuera del menú |
 | `escena.archivo` | GLB de `media/`. Pasa por el mismo optimizador que los modelos (≤ 100.000 triángulos, texturas WebP, meshopt, ≤ 2 MB). Unidades del modelo en metros, con el suelo en y = 0 |
-| `escena.poster` | Obligatorio: foto o captura real de la escena en `fotos/`, mejor horizontal. Se ve hasta que se pulsa y si el 3D no puede abrirse |
+| `escena.poster` | Obligatorio: foto o captura real de la escena en `fotos/`. Mejor una captura 16:9 de la vista de entrada, con el mismo fondo: en el móvil se ve entera (caja 4:3) y así al abrir la escena nada cambia de tamaño. Se ve hasta que se pulsa y si el 3D no puede abrirse |
 | `escena.titulo`, `subtitulo` | Opcionales, por idioma. Por defecto "Explóralo en 3D" y "Arrastra de lado para girarla, pellizca para acercarte o elige una vista." |
 | `escena.vistas[]` | Opcional (máx. 6): botones que llevan la cámara a un sitio. `nombre` por idioma, `camara` [x, y, z] (dónde está) y `objetivo` [x, y, z] (a dónde mira). La primera es la de entrada. Sin vistas, la cámara encuadra la escena entera |
 | `escena.puntos[]` | Opcional (máx. 8): etiquetas sobre la escena. `posicion` [x, y, z] y `texto` por idioma. Se esconden si quedan detrás de una pared |

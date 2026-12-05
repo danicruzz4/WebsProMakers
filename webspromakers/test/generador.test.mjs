@@ -102,6 +102,27 @@ test("todos los textos están en todos los idiomas y el JS de la página arranca
   vm.runInNewContext(js, sb);
   assert.equal(sb.WPM.lang(), "en");
   assert.equal(sb.WPM.t("p.1", "zh"), dict.zh["p.1"]);
+
+  // Con otro idioma (?lang= o guardado), el script de <head> esconde la página hasta que core.js avisa con "wpm:lang".
+  const cabeza = html.slice(0, html.indexOf("</head>")).match(/<script>(\(function[\s\S]*?)<\/script>/)[1];
+  const probar = (search, guardado) => {
+    const clases = new Set(), oyentes = {}, relojes = [];
+    const doc = { documentElement: { lang: "en", classList: { add: (c) => clases.add(c), remove: (c) => clases.delete(c) } }, addEventListener: (n, f) => { oyentes[n] = f; } };
+    vm.runInNewContext(cabeza, { document: doc, location: { search }, localStorage: { getItem: () => guardado }, URLSearchParams, setTimeout: (f, ms) => relojes.push([f, ms]) });
+    return { clases, oyentes, relojes };
+  };
+  assert.equal(probar("", null).clases.size, 0, "en el idioma principal no se esconde nada");
+  assert.equal(probar("?lang=en", "zh").clases.size, 0, "?lang= manda sobre el guardado");
+  const zh = probar("", "zh");
+  assert.ok(zh.clases.has("idioma-pendiente"), "con chino guardado se espera al idioma");
+  zh.oyentes["wpm:lang"]();
+  assert.equal(zh.clases.size, 0, "se enseña al ponerse el idioma");
+  // Si core.js falla, se enseña a los 2,5 s: con temporizador y con una animación que "reducir movimiento" no quita.
+  const roto = probar("?lang=zh", null);
+  assert.equal(roto.relojes[0][1], 2500);
+  roto.relojes[0][0]();
+  assert.equal(roto.clases.size, 0);
+  assert.match(html, /html\.idioma-pendiente body \{ visibility: hidden; animation: idioma-ver 0s 2\.5s forwards !important; \}/);
 });
 
 test("si falta un idioma en un texto, no genera y dice dónde", async () => {
@@ -316,6 +337,24 @@ test("recorrido 360°: panorámicas comprimidas, vista previa y visor solo al pu
   assert.equal(cfg.recorrido.vendor, "/vendor/pannellum-2.5.7/");
   assert.deepEqual(cfg.recorrido.escenas.map((e) => [e.id, e.src, e.yaw]), [["terraza", "media/terraza.jpg", 20], ["sala", "media/sala.jpg", 0]]);
   assert.match(cfg.recorrido.escenas[0].puntos[0].texto, /^p\.\d+$/, "el texto del punto se traduce");
+  // Gestos sobre el visor: vertical de un dedo baja la página (Pannellum no lo recibe); horizontal, dos dedos o a
+  // pantalla completa, mueve la panorámica. Mientras el dedo no se ha movido 6 px, no le llega a Pannellum.
+  const oyentes = {}, el = { setAttribute() {}, getAttribute() { return null; }, addEventListener() {}, classList: { add() {}, toggle() {}, remove() {} } };
+  const caja = { ...el, innerHTML: "", addEventListener: (n, f, o) => { if (o && o.capture) oyentes[n] = f; } };
+  const doc = { readyState: "complete", addEventListener() {}, querySelector: (s) => (s === "[data-pano]" ? caja : null), querySelectorAll() { return []; }, documentElement: { ...el }, body: { ...el, insertAdjacentHTML() {} }, dispatchEvent() {} };
+  const sb = { document: doc, location: { search: "" }, localStorage: { getItem() { return null; }, setItem() {} }, URLSearchParams, CustomEvent: class {}, matchMedia: () => ({ matches: true }), addEventListener() {}, scrollY: 0 };
+  sb.window = sb;
+  vm.runInNewContext(full.match(/<script>\n([\s\S]*?)\n<\/script>/)[1], sb);
+  const gesto = (pasos, dedos = 1) => {
+    const t = (x, y) => Array.from({ length: dedos }, () => ({ clientX: x, clientY: y }));
+    oyentes.touchstart({ touches: t(100, 100) });
+    return pasos.map(([x, y]) => { let parada = false; oyentes.touchmove({ touches: t(100 + x, 100 + y), stopPropagation() { parada = true; } }); return parada; });
+  };
+  assert.deepEqual(gesto([[0, 3], [1, 20], [2, 60]]), [true, true, true], "vertical: baja la página");
+  assert.deepEqual(gesto([[3, 0], [20, 1], [60, 2]]), [true, false, false], "horizontal: gira la panorámica");
+  assert.deepEqual(gesto([[0, 20]], 2), [false], "dos dedos: zoom");
+  doc.fullscreenElement = {};
+  assert.deepEqual(gesto([[0, 20]]), [false], "a pantalla completa todo va al visor");
   // Al volver a generar sin multimedia, la carpeta media/ desaparece.
   delete d.multimedia;
   await generar("prueba-360", negocio("prueba-360", d));

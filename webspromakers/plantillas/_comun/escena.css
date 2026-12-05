@@ -1,5 +1,9 @@
 /* Escena 3D (Three.js): solo se añade si la propuesta tiene escena. Reutiliza .pano-btn, .pano-cta, .pano-sub y .pano-escenas. */
-.esc-box { position: relative; margin-top: 26px; aspect-ratio: 4/5; max-height: 78vh; width: 100%; border-radius: var(--r); overflow: hidden; background: var(--bg2); }
+/* Móvil 4:3: el motor encuadra la escena para 16:9 (ensancha el campo vertical si la caja es más alta), así que una caja
+   más alta solo añade franjas vacías encima y debajo. El póster se ve entero (contain) para que al abrir la escena
+   lo que se ve no cambie de tamaño; por eso conviene que sea una captura 16:9 de la vista de entrada. */
+.esc-box { position: relative; margin-top: 26px; aspect-ratio: 4/3; max-height: 78vh; width: 100%; border-radius: var(--r); overflow: hidden; background: var(--bg2); }
+@media (max-width: 719px) { .esc-box .pano-btn img { object-fit: contain; } .esc-box .pano-btn.ph { background: none; } }
 @media (min-width: 720px) { .esc-box { aspect-ratio: 16/9; } }
 .esc-box > .pano-btn { position: absolute; inset: 0; z-index: 2; }
 .esc-box > .pano-btn[hidden] { display: none; }
